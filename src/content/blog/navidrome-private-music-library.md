@@ -4,7 +4,7 @@ description: '在 SV7 家庭服务器上搭建 Navidrome，将 115 作为音乐�
 category: '家庭服务器'
 tags: ['Navidrome', 'NaviBeat', '115', 'beets', 'Codex', 'FLAC', 'SV7', '家庭影音']
 pubDate: '2026-12-16'
-heroImage: '/uploads/navidrome-music-library-cover.svg'
+heroImage: 'https://chogori.xyz/uploads/navidrome-music-library-cover.svg'
 ---
 
 之前搭建影视库时，我逐渐形成了一个原则：媒体文件和元数据才是长期资产，服务端和播放器都应该可以替换。十二月开始整理本地音乐之后，我发现这个原则同样适用，而且音乐库对元数据的要求甚至比影视库更高。
@@ -19,7 +19,7 @@ Apple Music 仍然是我日常使用的流媒体服务。搭建私人音乐库�
 
 和之前的 Emby 影视系统不同，音乐库更多依赖文件内的标签。文件名主要用于人工管理，专辑归属、艺人、年份和曲序则需要由正确的元数据表达。
 
-![私人音乐库架构：Mac 本地入库、115 资产层、SV7 Navidrome 服务层与 Apple 客户端](/uploads/navidrome-music-library-architecture.svg)
+<img src="/uploads/navidrome-music-library-architecture.svg" alt="私人音乐库架构：Mac 本地入库、115 资产层、SV7 Navidrome 服务层与 Apple 客户端" loading="lazy" decoding="async" />
 
 各层职责如下：
 
@@ -61,7 +61,7 @@ services:
 
 最初我也考虑过使用 Music Tag Web 一类的图形化标签工具，但现在实际使用的方案是以 beets 为基础，由 Codex 在线匹配发行信息并执行入库工作。对于中文音乐以及存在多个发行版本的专辑，单纯依赖自动匹配并不能保证结果正确。
 
-![音乐入库流水线：本地暂存、发行核对、标签清洗、质量验收、115 上传及增量索引](/uploads/navidrome-music-library-pipeline.svg)
+<img src="/uploads/navidrome-music-library-pipeline.svg" alt="音乐入库流水线：本地暂存、发行核对、标签清洗、质量验收、115 上传及增量索引" loading="lazy" decoding="async" />
 
 每批资源首先进入本地待入库目录。确定对应的发行版本之后，再根据 MusicBrainz、Discogs 等资料核对曲目、碟号、发行年份及专辑类型。自动匹配不确定的项目不应该直接覆盖原有信息，尤其是华语专辑的再版、精选集和演唱会。
 
