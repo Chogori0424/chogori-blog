@@ -1,0 +1,157 @@
+<div id="tiantian" hidden>
+	<button class="cat" type="button" aria-label="和甜甜玩" title="点一点甜甜，或拖动换个位置"></button>
+	<button class="hide" type="button" aria-label="隐藏甜甜">×</button>
+	<span role="status" hidden></span>
+</div>
+
+<script>
+	const pet = document.querySelector<HTMLElement>('#tiantian')!;
+	const cat = pet.querySelector<HTMLButtonElement>('.cat')!;
+	const bubble = pet.querySelector('span')!;
+	const toggle = document.querySelector<HTMLButtonElement>('#tiantian-toggle');
+	const small = matchMedia('(max-width: 720px)');
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+	const key = () => small.matches ? 'tiantian.mobile' : 'tiantian.desktop';
+	const read = (name: string) => {
+		try { return localStorage.getItem(key() + name); } catch { return null; }
+	};
+	function save(name: string, value: string) {
+		try { localStorage.setItem(key() + name, value); } catch { /* 隐私模式下仍可互动 */ }
+	}
+
+	// 每行依次为待机、右跑、左跑、挥爪、跳跃、失落、等待、踩奶、观察。
+	const times = [
+		[280,110,110,140,140,320], [120,120,120,120,120,120,120,220],
+		[120,120,120,120,120,120,120,220], [140,140,140,280],
+		[140,140,140,140,280], [140,140,140,140,140,140,140,240],
+		[150,150,150,150,150,260], [120,120,120,120,120,220], [150,150,150,150,150,280],
+	];
+	let timer = 0, messageTimer = 0, action = 0, step = 0;
+	let drag: { id: number; x: number; y: number; left: number; top: number } | undefined;
+	let moved = false;
+	function frame(row: number, col: number) {
+		cat.style.backgroundPosition = (100 * col / 7) + '% ' + (10 * row) + '%';
+	}
+	function play(row = 0) {
+		clearTimeout(timer);
+		action = row;
+		if (pet.hidden || document.hidden || reduce.matches) return frame(0, 6);
+		let i = 0;
+		function tick() {
+			frame(row, i);
+			timer = window.setTimeout(() => {
+				if (++i < times[row].length) tick();
+				else if (drag && moved && (row === 1 || row === 2)) play(row);
+				else play();
+			}, times[row][i]);
+		}
+		tick();
+	}
+	function place(x: number, y: number) {
+		const left = Math.max(8, Math.min(x, innerWidth - pet.offsetWidth - 8));
+		const top = Math.max(8, Math.min(y, innerHeight - pet.offsetHeight - 12));
+		pet.style.left = left + 'px';
+		pet.style.top = top + 'px';
+		bubble.style.top = top < 50 ? '100%' : '0';
+	}
+	function position() {
+		if (pet.hidden) return;
+		const [x, y] = (read('.position') || '').split(',').map(Number);
+		if (Number.isFinite(x) && Number.isFinite(y)) place(x, y);
+		else place(small.matches ? 8 : 20, innerHeight - pet.offsetHeight - 24);
+	}
+	function show(visible: boolean) {
+		pet.hidden = !visible;
+		bubble.hidden = true;
+		if (toggle) {
+			toggle.hidden = false;
+			toggle.textContent = visible ? '隐藏甜甜' : '显示甜甜';
+		}
+		position();
+		play();
+	}
+	function restore() {
+		const value = read('.visible');
+		show(value === null ? !small.matches : value === '1');
+	}
+	function switchPet() {
+		save('.visible', pet.hidden ? '1' : '0');
+		show(pet.hidden);
+	}
+	toggle?.addEventListener('click', switchPet);
+	pet.querySelector('.hide')!.addEventListener('click', switchPet);
+	cat.addEventListener('pointerdown', e => {
+		if (!e.isPrimary || e.button !== 0) return;
+		moved = false;
+		drag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: pet.offsetLeft, top: pet.offsetTop };
+		cat.setPointerCapture(e.pointerId);
+	});
+	cat.addEventListener('pointermove', e => {
+		if (!drag || e.pointerId !== drag.id) return;
+		const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+		if (!moved && Math.hypot(dx, dy) < 5) return;
+		moved = true;
+		bubble.hidden = true;
+		const row = e.movementX < 0 ? 2 : e.movementX > 0 ? 1 : action;
+		if (row !== action) play(row);
+		place(drag.left + dx, drag.top + dy);
+	});
+	cat.addEventListener('lostpointercapture', e => {
+		if (drag?.id !== e.pointerId) return;
+		drag = undefined;
+		if (moved) {
+			save('.position', [pet.offsetLeft, pet.offsetTop].join(','));
+			play();
+		}
+	});
+	const reactions = [[3,'喵，我是甜甜'],[4,'接住我！'],[7,'踩踩，踩踩'],[8,'让我看看'],[6,'摸摸头？'],[5,'再陪我一会儿']] as const;
+	cat.addEventListener('click', e => {
+		if (e.detail && moved) return;
+		const [row, message] = reactions[step++ % reactions.length];
+		play(row);
+		bubble.textContent = message;
+		bubble.hidden = false;
+		clearTimeout(messageTimer);
+		messageTimer = window.setTimeout(() => bubble.hidden = true, 1700);
+	});
+	// 顺时针从正上方开始，停止移动后恢复待机。
+	window.addEventListener('pointermove', e => {
+		if (pet.hidden || drag || reduce.matches || e.pointerType !== 'mouse' || action > 0) return;
+		const dx = e.clientX - pet.offsetLeft - pet.offsetWidth / 2;
+		const dy = e.clientY - pet.offsetTop - pet.offsetHeight * .45;
+		if (Math.hypot(dx, dy) < 12) return;
+		const n = (Math.round(Math.atan2(dx, -dy) * 8 / Math.PI) + 16) % 16;
+		clearTimeout(timer);
+		frame(n < 8 ? 9 : 10, n % 8);
+		timer = window.setTimeout(() => play(), 950);
+	}, { passive: true });
+	window.addEventListener('resize', position);
+	small.addEventListener('change', restore);
+	reduce.addEventListener('change', () => play());
+	document.addEventListener('visibilitychange', () => play());
+	restore();
+</script>
+
+<style>
+	#tiantian { position: fixed; z-index: 45; width: 120px; aspect-ratio: 12 / 13; user-select: none; }
+	button { border: 0; padding: 0; cursor: pointer; }
+	.cat {
+		display: block; width: 100%; height: 100%; touch-action: none;
+		background: transparent url('/images/tiantian.webp') no-repeat 0 0 / 800% 1100%;
+		cursor: grab; filter: drop-shadow(0 3px 3px #40200e20);
+	}
+	.cat:active { cursor: grabbing; }
+	.hide, span {
+		position: absolute; border-radius: 16px; background: var(--color-footer);
+		color: var(--color-text); border: 1px solid var(--color-border);
+	}
+	.hide { right: 0; top: 0; width: 26px; height: 26px; font-size: 18px; line-height: 1; }
+	span { left: 0; padding: 4px 8px; font-size: 12px; white-space: nowrap; pointer-events: none; }
+	@media (hover: hover) {
+		#tiantian:not(:hover):not(:focus-within) .hide { opacity: 0; pointer-events: none; }
+	}
+	@media (max-width: 720px) {
+		#tiantian { width: 84px; }
+		.hide { right: -4px; top: -4px; }
+	}
+</style>
