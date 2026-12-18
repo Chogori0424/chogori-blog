@@ -1,146 +1,99 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { getCategoryByName } from '../consts';
+import { getCategoryByName, getReadingMinutes } from '../consts';
+import { hasCover } from '../lib/cover';
+import FormattedDate from './FormattedDate.astro';
 import PostCover from './PostCover.astro';
 
 interface Props {
 	post: CollectionEntry<'blog'>;
-	/** row：左右图文（首页）；stack：上图下文（网格） */
-	layout?: 'row' | 'stack';
-	/** row 布局时图片放右侧 */
-	reverse?: boolean;
-	/** 更大的标题，用于分类页的置顶文章 */
 	featured?: boolean;
-	headingLevel?: 'h2' | 'h3';
+	archive?: boolean;
 }
 
-const { post, layout = 'stack', reverse = false, featured = false, headingLevel = 'h3' } = Astro.props;
-const { title, description, category, pubDate } = post.data;
-const href = `/blog/${post.id}/`;
+const { post, featured = false, archive = false } = Astro.props;
+const { title, description, category, pubDate, heroImage } = post.data;
 const meta = getCategoryByName(category);
-const dateText = pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
-const Heading = headingLevel;
+const image = hasCover(heroImage) ? heroImage : undefined;
 ---
 
-<article
-	class:list={['post-card', 'lift', 'zoom-cover', `post-card--${layout}`, { 'is-reverse': reverse, 'is-featured': featured }]}
-	data-reveal
->
-	<a class="post-card-cover" href={href} tabindex="-1" aria-hidden="true">
-		<PostCover post={post} />
-	</a>
-	<div class="post-card-body">
-		<a class="pill" href={meta ? `/categories/${meta.slug}/` : '/categories'}>{category}</a>
-		<Heading class="post-card-title"><a href={href}>{title}</a></Heading>
-		{description && <p class="post-card-excerpt">{description}</p>}
-		<time class="post-card-date" datetime={pubDate.toISOString().slice(0, 10)}>{dateText}</time>
+<article class:list={['post-card', { featured, archive, illustrated: image }]}>
+	{image && (
+		<div class="cover">
+			<PostCover image={image} width={featured ? 1080 : 320} eager={featured} />
+		</div>
+	)}
+	<div class="body">
+		<div class="meta">
+			<a class="category" href={meta ? `/categories/${meta.slug}/` : '/categories'}>{category}</a>
+			<FormattedDate date={pubDate} />
+			{featured && <span>{getReadingMinutes(post.body)} 分钟阅读</span>}
+		</div>
+		<h3><a href={`/blog/${post.id}/`}>{title}</a></h3>
+		{description && <p>{description}</p>}
+		{featured && <span class="more" aria-hidden="true">阅读全文 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>}
 	</div>
 </article>
 
 <style>
 	.post-card {
 		position: relative;
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-		min-width: 0;
-		overflow: hidden;
-		border-radius: var(--radius-card);
-		background: var(--color-card-bg);
-		box-shadow: var(--card-shadow);
+		display: grid;
+		grid-template-columns: minmax(0,1fr);
+		align-items: center;
+		gap: 24px;
+		padding: 26px 0;
+		border-bottom: 1px solid var(--color-border);
 	}
-	.post-card--row {
-		flex-direction: row;
-		flex-wrap: wrap;
-	}
-	.post-card--row.is-reverse {
-		flex-direction: row-reverse;
-	}
-	.post-card-cover {
-		display: block;
-		overflow: hidden;
-		aspect-ratio: 16 / 9;
-	}
-	.post-card--row .post-card-cover {
-		flex: 1 1 420px;
-		aspect-ratio: auto;
-		min-height: 300px;
-	}
-	.post-card--row.is-featured .post-card-cover {
-		flex: 3 1 480px;
-		min-height: 360px;
-	}
-	.post-card-body {
-		display: flex;
-		flex: 1;
-		flex-direction: column;
-		justify-content: center;
-		gap: 12px;
-		min-width: 0;
-		padding: 28px;
-	}
-	.post-card--row .post-card-body {
-		flex: 1 1 420px;
-		padding: 40px;
-	}
-	.post-card--row.is-featured .post-card-body {
-		flex: 2 1 340px;
-	}
-	.post-card-title {
+	.illustrated { grid-template-columns: 148px minmax(0,1fr); }
+	.cover { aspect-ratio: 16/9; border-radius: var(--radius-container); overflow: hidden; }
+	.body { display: grid; gap: 8px; min-width: 0; }
+	.meta { display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; color: var(--color-text-muted); font-size: 13px; }
+	.category { position: relative; z-index: 1; color: var(--color-accent-text); font-weight: 600; }
+	.category:hover { text-decoration: underline; }
+	h3 { margin: 0; font-size: 1.25rem; line-height: 1.42; text-wrap: pretty; overflow-wrap: anywhere; }
+	h3 a { color: inherit; outline: none; }
+	h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-container); }
+	h3 a:focus-visible::after { outline: 3px solid var(--color-brand); }
+	h3 a:is(:hover,:focus-visible) { color: var(--color-link); }
+	p {
 		margin: 0;
-		font-size: 1.3rem;
-		line-height: 1.4;
-		letter-spacing: 0;
-	}
-	.post-card--row .post-card-title {
-		font-size: clamp(1.4rem, 2.2vw, 1.75rem);
-		line-height: 1.35;
-	}
-	.post-card-title a {
-		color: var(--color-text);
-	}
-	/* 整张卡片可点：标题链接的点击区域铺满卡片 */
-	.post-card-title a::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: 0;
-	}
-	.post-card .pill {
-		position: relative;
-		z-index: 1;
-	}
-	.post-card-excerpt {
 		display: -webkit-box;
-		margin: 0;
-		overflow: hidden;
-		color: var(--color-text-muted);
-		font-size: 0.95rem;
-		line-height: 1.75;
+		-webkit-line-clamp: 2;
 		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 3;
-		line-clamp: 3;
+		overflow: hidden;
+		color: var(--color-text-secondary);
+		font-size: .95rem;
+		line-height: 1.75;
 	}
-	.post-card-date {
-		color: var(--color-text-muted);
-		font-size: 0.85rem;
+	.featured {
+		padding: 18px;
+		gap: clamp(20px,3vw,42px);
+		background: var(--color-bg-secondary);
+		border: 0;
+		border-radius: var(--radius-card);
+		margin-bottom: 8px;
 	}
-	@media (max-width: 720px) {
-		.post-card--row,
-		.post-card--row.is-reverse {
-			flex-direction: column;
-			flex-wrap: nowrap;
-		}
-		.post-card--row .post-card-cover,
-		.post-card--row.is-featured .post-card-cover {
-			flex: none;
-			width: 100%;
-			min-height: 0;
-			aspect-ratio: 16 / 9;
-		}
-		.post-card--row .post-card-body {
-			flex: none;
-			padding: 22px;
-		}
+	.featured.illustrated { grid-template-columns: 46% minmax(0,1fr); }
+	.featured .body { padding: 10px 16px; gap: 14px; }
+	.illustrated.featured .body { padding-left: 0; }
+	.featured h3 { font-size: clamp(1.4rem,2.1vw,1.8rem); line-height: 1.34; text-wrap: pretty; }
+	.featured p { text-wrap: pretty; -webkit-line-clamp: 3; }
+	.more { display: flex; align-items: center; gap: 6px; color: var(--color-link); font-size: 15px; font-weight: 500; }
+	.archive { padding-block: 18px; }
+	.archive h3 { font-size: 1.12rem; }
+	.archive p { -webkit-line-clamp: 1; font-size: .9rem; }
+	.archive .body { gap: 5px; }
+	@media (max-width: 760px) {
+		.post-card { grid-template-columns: minmax(0,1fr); padding: 20px 0; }
+		.post-card:not(.featured) .cover, .archive p, .more { display: none; }
+		.post-card:not(.featured) .meta { order: 1; }
+		h3 { font-size: 1.1rem; }
+		.post-card.featured { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 16px; border-radius: 18px; }
+		.featured .body { order: -1; padding: 0; gap: 10px; }
+		.featured h3 { font-size: 1.3rem; }
+		.featured p { -webkit-line-clamp: 2; font-size: .9rem; }
+		.meta { gap: 4px 10px; font-size: 12px; }
+		.cover { border-radius: 12px; }
 	}
 </style>

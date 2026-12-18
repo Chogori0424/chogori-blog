@@ -1,4 +1,5 @@
 ---
+import '../styles/liquid.css';
 import { SITE_TITLE } from '../consts';
 import Avatar from './Avatar.astro';
 import HeaderLink from './HeaderLink.astro';
@@ -15,12 +16,13 @@ const links = [
 ---
 
 <header class="site-header" id="site-header">
-	<nav class="site-nav glass" aria-label="主导航">
+	<nav class="site-nav" data-liquid data-lens="nav-rim" aria-label="主导航">
 		<a class="site-brand" href="/">
 			<Avatar variant="site" />
 			<span>{SITE_TITLE}</span>
 		</a>
 		<div class="nav-links">
+			<span class="nav-pill" aria-hidden="true"></span>
 			{links.map((link) => <HeaderLink href={link.href}>{link.label}</HeaderLink>)}
 		</div>
 		<div class="nav-actions">
@@ -45,18 +47,19 @@ const links = [
 			</button>
 		</div>
 	</nav>
-	<div class="mobile-menu glass" id="mobile-menu" hidden>
+	<div class="mobile-menu" data-liquid id="mobile-menu" hidden>
 		{links.map((link) => <HeaderLink href={link.href}>{link.label}</HeaderLink>)}
 	</div>
 </header>
 <ScrollMemoryButton />
 
 <script>
+	import '../lib/liquid';
 	const header = document.getElementById('site-header');
 	const menuButton = header?.querySelector<HTMLButtonElement>('.menu-button');
 	const menu = document.getElementById('mobile-menu');
 
-	// 滚动后导航栏收窄、玻璃加深
+	// 滚动到正文时加深玻璃底色
 	const syncScrolled = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
 	syncScrolled();
 	window.addEventListener('scroll', syncScrolled, { passive: true });
@@ -68,9 +71,13 @@ const links = [
 		menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
 		menuButton.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
 	};
+	matchMedia('(min-width: 761px)').addEventListener('change', () => setMenu(false));
 	menuButton?.addEventListener('click', () => setMenu(menu?.hidden ?? true));
 	document.addEventListener('keydown', (event) => {
-		if (event.key === 'Escape') setMenu(false);
+		if (event.key === 'Escape' && menu && !menu.hidden) {
+			setMenu(false);
+			menuButton?.focus();
+		}
 	});
 	document.addEventListener('click', (event) => {
 		if (header && !header.contains(event.target as Node)) setMenu(false);
@@ -85,16 +92,11 @@ const links = [
 		z-index: 50;
 		width: min(var(--content-width), calc(100% - 24px));
 		transform: translateX(-50%);
-		transition: width 0.45s var(--ease-out), top 0.45s var(--ease-out);
-	}
-	.site-header.is-scrolled {
-		top: 8px;
-		width: min(980px, calc(100% - 24px));
 	}
 	.site-nav {
-		display: flex;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
 		align-items: center;
-		justify-content: space-between;
 		gap: 12px;
 		min-height: 56px;
 		padding: 6px 6px 6px 12px;
@@ -103,11 +105,12 @@ const links = [
 			background-color 0.35s ease,
 			box-shadow 0.35s ease;
 	}
-	.is-scrolled .site-nav {
-		background: var(--glass-bg-strong);
+	.is-scrolled .site-nav:not(.over-photo) {
+		--wash: .88;
 	}
 	.site-brand {
 		display: inline-flex;
+		justify-self: start;
 		align-items: center;
 		gap: 10px;
 		min-width: 0;
@@ -122,10 +125,11 @@ const links = [
 	.nav-links {
 		display: flex;
 		align-items: center;
-		gap: 2px;
+		gap: 0;
 	}
 	.nav-actions {
 		display: flex;
+		justify-self: end;
 		align-items: center;
 		gap: 2px;
 	}
@@ -166,8 +170,9 @@ const links = [
 		margin-top: 8px;
 		padding: 8px;
 		border-radius: var(--radius-card);
-		background: var(--glass-bg-strong);
-		animation: menu-in 0.3s var(--ease-out);
+		--wash: .88;
+		transform-origin: top right;
+		animation: menu-in 0.38s var(--ease-spring);
 	}
 	.mobile-menu[hidden] {
 		display: none;
@@ -175,7 +180,7 @@ const links = [
 	@keyframes menu-in {
 		from {
 			opacity: 0;
-			transform: translateY(-8px) scale(0.98);
+			transform: translateY(-8px) scale(.94, .8);
 		}
 		to {
 			opacity: 1;
@@ -183,6 +188,7 @@ const links = [
 		}
 	}
 	@media (max-width: 760px) {
+		.site-nav { grid-template-columns: 1fr auto; }
 		.nav-links {
 			display: none;
 		}
@@ -193,6 +199,10 @@ const links = [
 		.site-header.is-scrolled {
 			width: calc(100% - 24px);
 		}
+	}
+	@media (max-width: 350px) {
+		.site-brand { gap: 5px; font-size: 14px; }
+		.site-nav { gap: 0; }
 	}
 	@media (min-width: 761px) {
 		.mobile-menu {

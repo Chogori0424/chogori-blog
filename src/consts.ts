@@ -6,8 +6,9 @@ export const SITE_TAGLINE = '把零散的折腾，整理成能长期复用的资
 export const SITE_URL = 'https://chogori.xyz';
 export const AUTHOR_NAME = 'Chogori Lee';
 export const AUTHOR_ROLE = '模具注塑工艺工程师';
-export const AUTHOR_AVATAR = '/images/avatar.webp';
-export const SITE_IMAGE = AUTHOR_AVATAR;
+export const AUTHOR_AVATAR = '/images/avatar.svg';
+// 分享卡片继续使用位图，兼容不解析 SVG 的客户端。
+export const SITE_IMAGE = '/images/avatar.webp';
 /**
  * 首页首屏背景照片（例如乔戈里峰实拍），放到 public/images/ 下后填路径，如 '/images/hero-k2.webp'。
  * 留空时使用内置的雪山插画（自动区分浅色/暗色）。

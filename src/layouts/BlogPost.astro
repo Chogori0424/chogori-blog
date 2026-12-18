@@ -1,9 +1,9 @@
 ---
-import { Image } from 'astro:assets';
+import { hasCover } from '../lib/cover';
 import type { ImageMetadata, MarkdownHeading } from 'astro';
 import Avatar from '../components/Avatar.astro';
 import BaseHead from '../components/BaseHead.astro';
-import CategoryIcon from '../components/CategoryIcon.astro';
+import PostCover from '../components/PostCover.astro';
 import CodeCopy from '../components/CodeCopy.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
@@ -45,7 +45,7 @@ const {
 const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const showToc = tocHeadings.length >= 2;
 const meta = category ? getCategoryByName(category) : undefined;
-const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
+
 ---
 
 <html lang="zh-CN">
@@ -77,10 +77,10 @@ const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
 				display: flex;
 				max-width: 860px;
 				margin: 0 auto;
-				padding: 64px 16px 40px;
+				padding: 40px 16px 24px;
 				flex-direction: column;
 				align-items: center;
-				gap: 20px;
+				gap: 14px;
 				text-align: center;
 			}
 			.post-header .pill {
@@ -88,7 +88,7 @@ const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
 			}
 			.post-header h1 {
 				margin: 0;
-				font-size: clamp(2rem, 4.4vw, 3rem);
+				font-size: clamp(1.75rem, 3.5vw, 2.65rem);
 				line-height: 1.25;
 				letter-spacing: -0.015em;
 				text-wrap: balance;
@@ -109,56 +109,19 @@ const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
 			}
 
 			.post-cover {
-				position: relative;
-				max-width: var(--content-width);
-				margin: 0 auto;
-				overflow: hidden;
-				aspect-ratio: 21 / 9;
-				border-radius: var(--radius-card);
-				box-shadow: var(--card-shadow);
+				max-width: 720px;
+				width: calc(100% - 32px);
+				aspect-ratio: 16 / 9;
+				border-radius: var(--radius-container);
+				margin: 0 auto 8px;
 			}
-			.post-cover.is-fallback {
-				aspect-ratio: 4 / 1;
-			}
-			.post-cover-wrap {
-				padding: 0 16px;
-			}
-			.post-cover :global(img) {
-				display: block;
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-				border-radius: 0;
-			}
-			.post-cover-fallback {
-				display: flex;
-				width: 100%;
-				height: 100%;
-				align-items: center;
-				justify-content: center;
-				background:
-					radial-gradient(120% 90% at 15% 10%, color-mix(in srgb, var(--cover-from) 70%, transparent), transparent 60%),
-					radial-gradient(90% 90% at 90% 100%, color-mix(in srgb, var(--cover-to) 80%, transparent), transparent 65%),
-					linear-gradient(135deg, color-mix(in srgb, var(--cover-to) 55%, #0b1a2e), color-mix(in srgb, var(--cover-from) 45%, #1f3b63));
-			}
-			.post-cover-fallback :global(.category-icon) {
-				border: 1px solid rgba(255, 255, 255, 0.3);
-				background: rgba(255, 255, 255, 0.18);
-				-webkit-backdrop-filter: blur(12px);
-				backdrop-filter: blur(12px);
-			}
-			.cover-chip {
-				position: absolute;
-				bottom: 20px;
-				left: 20px;
-				padding: 8px 14px;
-				border: 1px solid rgba(255, 255, 255, 0.16);
-				border-radius: var(--radius-pill);
-				background: rgba(28, 28, 30, 0.45);
-				-webkit-backdrop-filter: blur(16px);
-				backdrop-filter: blur(16px);
-				color: #f5f5f7;
-				font-size: 12px;
+			.post-summary {
+				max-width: 720px;
+				margin: 4px 0 0;
+				color: var(--color-text-secondary);
+				font-size: 1.05rem;
+				line-height: 1.75;
+				text-align: left;
 			}
 
 			.post-shell {
@@ -168,7 +131,7 @@ const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
 				gap: 56px;
 				max-width: var(--content-width);
 				margin: 0 auto;
-				padding: 56px 16px 96px;
+				padding: 24px 16px 80px;
 			}
 			.post-shell.has-toc {
 				grid-template-columns: minmax(0, 720px) minmax(220px, 260px);
@@ -178,45 +141,25 @@ const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
 				min-width: 0;
 			}
 
-			.post-summary {
-				display: flex;
-				gap: 16px;
-				margin-bottom: 36px;
-				padding: 22px 24px;
-				border-radius: var(--radius-container);
-				background: var(--color-bg-secondary);
-			}
-			.post-summary-label {
-				display: block;
-				margin-bottom: 4px;
-				color: var(--color-text);
-				font-size: 15px;
-				font-weight: 600;
-			}
-			.post-summary p {
-				margin: 0;
-				color: var(--color-text-secondary);
-				font-size: 16px;
-				line-height: 1.8;
-			}
-
 			.table-of-contents {
 				position: sticky;
 				top: calc(var(--header-height) + 16px);
 				max-height: calc(100vh - var(--header-height) - 40px);
 				overflow: auto;
-				padding: 18px;
+				padding: 14px;
+				background: var(--color-bg-secondary);
 				border-radius: var(--radius-container);
 				font-size: 14px;
 				line-height: 1.5;
 			}
 			.toc-title {
-				margin: 0 0 8px;
-				padding: 0 12px;
+				padding: 2px 12px;
+				cursor: pointer;
 				color: var(--color-text-muted);
 				font-size: 13px;
 				font-weight: 600;
 			}
+			.table-of-contents nav { margin-top: 8px; }
 			.table-of-contents ol {
 				display: grid;
 				gap: 2px;
@@ -260,10 +203,12 @@ const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
 				margin: 0 0 1.35em;
 			}
 			.prose :global(h2) {
-				margin: 2.2em 0 0.7em;
+				margin: 1.9em 0 0.7em;
 				font-size: 1.75rem;
 				line-height: 1.35;
 			}
+			.prose :global(> h2:first-child),
+			.prose :global(> h1:first-child + h2) { margin-top: 0; }
 			.prose :global(h3) {
 				margin: 1.9em 0 0.6em;
 				font-size: 1.35rem;
@@ -388,27 +333,26 @@ const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
 				.post-shell,
 				.post-shell.has-toc {
 					grid-template-columns: minmax(0, 720px);
+					gap: 24px;
+					padding-top: 12px;
 				}
 				.table-of-contents {
 					position: static;
 					order: -1;
 					max-height: none;
+					padding: 10px 6px;
 				}
 			}
 			@media (max-width: 720px) {
 				.post-header {
-					padding: 40px 16px 28px;
+					padding: 24px 16px 16px;
+					align-items: flex-start;
+					text-align: left;
+					gap: 12px;
 				}
-				.post-cover {
-					aspect-ratio: 16 / 9;
-				}
-				.post-cover.is-fallback {
-					aspect-ratio: 5 / 2;
-				}
-				.post-shell {
-					padding: 36px 16px 72px;
-					gap: 28px;
-				}
+				.post-header h1 { line-height: 1.32; text-wrap: pretty; }
+				.post-meta { gap: 6px 12px; font-size: 13px; justify-content: flex-start; }
+				.post-summary { font-size: 1rem; }
 				.prose {
 					font-size: 17px;
 					line-height: 1.82;
@@ -441,40 +385,17 @@ const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
 					<FormattedDate date={pubDate} />
 					{readingMinutes && <span>约 {readingMinutes} 分钟读完</span>}
 				</div>
+				{description && <p class="post-summary">{description}</p>}
 			</header>
 
-			<div class="post-cover-wrap">
-				<div class:list={['post-cover', 'rise', 'd3', { 'is-fallback': !heroImage }]}>
-					{
-						heroImage ? (
-							typeof heroImage === 'string' ? (
-								<img src={heroImage} alt="" width={1120} height={480} />
-							) : (
-								<Image src={heroImage} alt="" width={1120} height={480} />
-							)
-						) : (
-							<div class="post-cover-fallback" style={`--cover-from:${from};--cover-to:${to};`}>
-								<CategoryIcon category={category ?? ''} size={96} />
-							</div>
-						)
-					}
-					{tags.length > 0 && <span class="cover-chip">{tags.slice(0, 3).join(' · ')}</span>}
+			{hasCover(heroImage) && (
+				<div class="post-cover">
+					<PostCover image={heroImage} eager />
 				</div>
-			</div>
+			)}
 
 			<div class:list={['post-shell', showToc && 'has-toc']}>
 				<article class="post-article">
-					{
-						description && (
-							<div class="post-summary">
-								<CategoryIcon category={category ?? ''} size={36} radius={10} />
-								<div>
-									<span class="post-summary-label">摘要</span>
-									<p>{description}</p>
-								</div>
-							</div>
-						)
-					}
 					<div class="prose">
 						<slot />
 					</div>
@@ -509,9 +430,9 @@ const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
 				</article>
 				{
 					showToc && (
-						<aside class="table-of-contents glass" aria-label="文章目录">
-							<p class="toc-title">本文目录</p>
-							<nav>
+						<details class="table-of-contents">
+							<summary class="toc-title">本文目录</summary>
+							<nav aria-label="文章目录">
 								<ol>
 									{tocHeadings.map((heading) => (
 										<li class={`toc-depth-${heading.depth}`}>
@@ -520,7 +441,7 @@ const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
 									))}
 								</ol>
 							</nav>
-						</aside>
+						</details>
 					)
 				}
 			</div>
@@ -529,6 +450,15 @@ const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
 		<Footer />
 
 		<script>
+			// 仅在跨越断点时重设开合状态，避免触屏滚动或窗口微调打断阅读。
+			const toc = document.querySelector<HTMLDetailsElement>('.table-of-contents');
+			const wide = matchMedia('(min-width: 1081px)');
+			if (toc) {
+				const syncToc = () => { toc.open = wide.matches; };
+				syncToc();
+				wide.addEventListener('change', syncToc);
+			}
+
 			// 阅读进度条
 			const bar = document.getElementById('reading-progress-bar');
 			const article = document.querySelector<HTMLElement>('.post-article');
@@ -551,6 +481,8 @@ const [from, to] = meta?.gradient ?? ['#5ac8fa', '#0a84ff'];
 					},
 					{ passive: true },
 				);
+				toc?.addEventListener('toggle', update);
+				window.addEventListener('resize', update);
 				update();
 			}
 

@@ -22,7 +22,7 @@ export async function getStaticPaths() {
 }
 
 const { category, posts } = Astro.props;
-const [featured, ...rest] = posts;
+const [featured] = posts;
 const others = BLOG_CATEGORIES.filter((item) => item.slug !== category.slug);
 // 汇总本分类文章里出现过的标签，按出现次数排序，最多 10 个
 const tagCounts = new Map<string, number>();
@@ -48,7 +48,7 @@ const [glowFrom] = category.gradient;
 				padding: 0;
 			}
 			.category-hero {
-				padding: 40px 16px 64px;
+				padding: 32px 16px 40px;
 				background: radial-gradient(60% 80% at 50% 0%, color-mix(in srgb, var(--glow) 32%, transparent), transparent 70%);
 			}
 			.category-hero-inner {
@@ -57,12 +57,12 @@ const [glowFrom] = category.gradient;
 				margin: 0 auto;
 				flex-direction: column;
 				align-items: center;
-				gap: 20px;
+				gap: 12px;
 				text-align: center;
 			}
 			.category-hero h1 {
 				margin: 0;
-				font-size: clamp(2.4rem, 6vw, 3.5rem);
+				font-size: clamp(2rem, 5vw, 2.75rem);
 			}
 			.category-hero p {
 				margin: 0;
@@ -77,15 +77,16 @@ const [glowFrom] = category.gradient;
 				gap: 8px;
 			}
 			.tag-row .tag {
-				padding: 8px 14px;
+				padding: 6px 12px;
 				font-size: 13px;
 			}
 			.posts {
 				display: grid;
-				max-width: var(--content-width);
+				grid-template-columns: minmax(0, 1fr);
+				max-width: 1072px;
 				margin: 0 auto;
 				padding: 8px 16px 80px;
-				gap: 20px;
+				gap: 12px;
 			}
 			.posts .section-head {
 				align-items: baseline;
@@ -97,11 +98,6 @@ const [glowFrom] = category.gradient;
 			.updated {
 				color: var(--color-text-muted);
 				font-size: 14px;
-			}
-			.post-grid {
-				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-				gap: 20px;
 			}
 			.empty {
 				padding: 48px 24px;
@@ -151,11 +147,6 @@ const [glowFrom] = category.gradient;
 				background: var(--color-bg-hover);
 				color: var(--color-text);
 			}
-			@media (max-width: 720px) {
-				.post-grid {
-					grid-template-columns: 1fr;
-				}
-			}
 			@media (prefers-reduced-motion: reduce) {
 				.topic-chip,
 				.topic-chip:hover {
@@ -170,7 +161,7 @@ const [glowFrom] = category.gradient;
 		<main>
 			<section class="category-hero" style={`--glow:${glowFrom};`}>
 				<div class="category-hero-inner">
-					<span class="pop"><CategoryIcon category={category.name} size={104} glow /></span>
+					<span class="pop"><CategoryIcon category={category.name} size={64} /></span>
 					<h1 class="rise d1">{category.name}</h1>
 					<p class="rise d2">{category.description}</p>
 					{
@@ -194,16 +185,9 @@ const [glowFrom] = category.gradient;
 				</div>
 				{
 					featured ? (
-						<>
-							<PostCard post={featured} layout="row" featured />
-							{rest.length > 0 && (
-								<div class="post-grid">
-									{rest.map((post) => (
-										<PostCard post={post} />
-									))}
-								</div>
-							)}
-						</>
+						<div>
+							{posts.map((post) => <PostCard post={post} />)}
+						</div>
 					) : (
 						<p class="empty">这个分类还在整理中。</p>
 					)

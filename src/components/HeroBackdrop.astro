@@ -4,7 +4,7 @@ import { HERO_IMAGE, HERO_IMAGE_MOBILE } from '../consts';
 ---
 
 <div class="hero-backdrop" aria-hidden="true">
-	<div class="hero-parallax" data-parallax>
+	<div class="hero-parallax">
 		{
 			HERO_IMAGE ? (
 				<picture>
@@ -72,31 +72,6 @@ import { HERO_IMAGE, HERO_IMAGE_MOBILE } from '../consts';
 	<div class="hero-fade"></div>
 </div>
 
-<script>
-	// 首屏轻微视差：背景随滚动以 0.3 倍速下移
-	const layer = document.querySelector<HTMLElement>('[data-parallax]');
-	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	if (layer && !reduce) {
-		let ticking = false;
-		const update = () => {
-			const y = Math.min(window.scrollY, window.innerHeight);
-			layer.style.transform = `translate3d(0, ${y * 0.3}px, 0) scale(1.06)`;
-			ticking = false;
-		};
-		window.addEventListener(
-			'scroll',
-			() => {
-				if (!ticking) {
-					ticking = true;
-					requestAnimationFrame(update);
-				}
-			},
-			{ passive: true },
-		);
-		update();
-	}
-</script>
-
 <style>
 	.hero-backdrop {
 		position: absolute;
@@ -106,7 +81,8 @@ import { HERO_IMAGE, HERO_IMAGE_MOBILE } from '../consts';
 	.hero-parallax {
 		position: absolute;
 		inset: 0;
-		transform: scale(1.06);
+		transform: translateY(var(--parallax, 0px));
+		background: linear-gradient(145deg, #104563, #176385 49%, #c5deec);
 		will-change: transform;
 	}
 	.hero-art,
@@ -128,27 +104,29 @@ import { HERO_IMAGE, HERO_IMAGE_MOBILE } from '../consts';
 		display: block;
 	}
 	.hero-photo {
-		object-position: 50% 30%;
+		/* 峰顶在原图高度的 14% 处，宽屏裁切时保留导航下方的山尖。 */
+		top: max(0px, 92px - 8.8vw);
+		object-position: center min(0px, calc(92px - 8.8vw));
+		mask-image: linear-gradient(transparent, black 36px);
 	}
-	/* 暗色模式下压暗照片，和夜间配色保持一致 */
-	:global([data-theme='dark']) .hero-photo {
-		filter: brightness(0.62) saturate(0.9);
-	}
-	/* 底部渐隐到页面底色，与下方内容自然衔接 */
 	.hero-fade {
 		position: absolute;
 		inset: 0;
-		background:
-			radial-gradient(42% 30% at 50% 46%, rgba(8, 20, 40, 0.42), transparent 100%),
-			linear-gradient(to bottom, rgba(0, 0, 0, 0.18), transparent 30%),
-			linear-gradient(to bottom, transparent 55%, var(--color-bg) 100%);
+		background: radial-gradient(ellipse max(380px, 33vw) 51% at 50% 55%, #041e39ad, #06223f73 48%, transparent),
+			linear-gradient(to top, #102e4b42, transparent 80%);
+	}
+	:global([data-theme='dark']) .hero-parallax {
+		filter: brightness(.66) saturate(.85);
 	}
 	@media (max-width: 760px) {
+		.hero-photo {
+			top: 24px;
+			height: calc(100% - 24px);
+			mask-image: linear-gradient(transparent, black 12%);
+			object-position: 50% 0%;
+		}
 		.hero-fade {
-			background:
-				radial-gradient(90% 26% at 50% 44%, rgba(8, 20, 40, 0.5), transparent 100%),
-				linear-gradient(to bottom, rgba(0, 0, 0, 0.18), transparent 30%),
-				linear-gradient(to bottom, transparent 55%, var(--color-bg) 100%);
+			background: linear-gradient(180deg, transparent 25%, #00223a3d 42%, #081d34b3 74%, #0c233f77);
 		}
 	}
 </style>

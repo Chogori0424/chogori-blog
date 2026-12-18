@@ -2,7 +2,7 @@
 // Import global styles here so every page using <BaseHead /> gets the same base CSS.
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
-import { SITE_DESCRIPTION, SITE_IMAGE, SITE_TITLE, SITE_URL } from '../consts';
+import { AUTHOR_AVATAR, SITE_DESCRIPTION, SITE_IMAGE, SITE_TITLE, SITE_URL } from '../consts';
 
 interface Props {
 	title: string;
@@ -78,7 +78,7 @@ const imageURL = new URL(typeof image === 'string' ? image : image.src, siteURL)
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-v2.png" />
 <link rel="manifest" href="/site.webmanifest?v=20260513-shortcut-v2" />
-<link rel="preload" as="image" href={SITE_IMAGE} type="image/webp" fetchpriority="high" />
+<link rel="preload" as="image" href={AUTHOR_AVATAR} type="image/svg+xml" fetchpriority="high" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('/rss.xml', siteURL)} />
 <meta name="generator" content={Astro.generator} />

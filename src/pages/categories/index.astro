@@ -33,12 +33,12 @@ const categories = BLOG_CATEGORIES.map((category) => {
 				flex-direction: column;
 				align-items: center;
 				gap: 14px;
-				padding: 32px 0 48px;
+				padding: 8px 0 32px;
 				text-align: center;
 			}
 			.page-head h1 {
 				margin: 0;
-				font-size: clamp(2.4rem, 6vw, 3.5rem);
+				font-size: clamp(2rem, 5vw, 2.75rem);
 			}
 			.page-head p {
 				max-width: 36em;
@@ -48,7 +48,7 @@ const categories = BLOG_CATEGORIES.map((category) => {
 			}
 			.category-grid {
 				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 				gap: 16px;
 			}
 			.category-card {
@@ -84,7 +84,7 @@ const categories = BLOG_CATEGORIES.map((category) => {
 				font-size: 15px;
 				line-height: 1.7;
 			}
-			.latest {
+			.category-card .latest {
 				margin-top: auto;
 				padding-top: 14px;
 				border-top: 1px solid var(--color-border);
@@ -106,13 +106,13 @@ const categories = BLOG_CATEGORIES.map((category) => {
 				{
 					categories.map((category, index) => (
 						<a
-							class="category-card lift"
+							class="category-card"
 							href={`/categories/${category.slug}/`}
 							data-reveal
 							style={`--reveal-delay:${index * 0.05}s`}
 						>
 							<div class="card-top">
-								<CategoryIcon category={category.name} size={56} />
+								<CategoryIcon category={category.name} size={44} />
 								<span class="count">{category.count} 篇</span>
 							</div>
 							<div>
