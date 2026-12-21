@@ -612,6 +612,7 @@ a.tag:hover {
 html.preview-open { overflow: hidden; }
 html.has-scrollbar { scrollbar-gutter: stable; }
 .pswp { color-scheme: dark; --pswp-bg: #06070a; }
+html[data-theme="light"] .pswp img[src*=".svg"] { color-scheme: light; }
 .pswp img { border-radius: 0; }
 .pswp .pswp__button {
 	background: #25262a99;

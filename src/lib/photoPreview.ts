@@ -1,3 +1,4 @@
+import { syncAudioChart } from './audioChartTheme';
 import 'photoswipe/style.css';
 
 type Photo = { image: HTMLImageElement; src: string };
@@ -14,7 +15,7 @@ async function preview(photo: Photo) {
 	try {
 		const { default: PhotoSwipe } = await import('photoswipe');
 		const dataSource = group.map(({ image, src }) => ({
-			element: image, src, msrc: image.currentSrc || image.src, alt: image.alt,
+			element: image, src: image.src.startsWith('blob:') ? image.src : src, msrc: image.currentSrc || image.src, alt: image.alt,
 			width: image.naturalWidth || image.width || 1200,
 			height: image.naturalHeight || image.height || 900,
 		}));
@@ -29,6 +30,7 @@ async function preview(photo: Photo) {
 		viewer.on('loadComplete', ({ content, isError }) => {
 			const img = content.element;
 			const item = dataSource[content.index];
+			if (!isError && img instanceof HTMLImageElement) void syncAudioChart(img);
 			if (isError || !(img instanceof HTMLImageElement) || !img.naturalWidth || !item) return;
 			if (item.width === img.naturalWidth && item.height === img.naturalHeight) return;
 			item.width = img.naturalWidth;

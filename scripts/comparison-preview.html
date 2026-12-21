@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人神斗 · Live ｜ 双主题审查</title>
+<style>body{margin:0;text-align:center;font:16px system-ui;background:#ffffff;color:#132138}html[data-theme=dark] body{background:#0b101b;color:#f2f6fc}nav{display:flex;justify-content:center;gap:8px;padding:16px}button{font:inherit;border:1px solid #8591a7;border-radius:40px;padding:7px 16px;background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#1660bc;color:white;border-color:transparent}svg.fd-chart{height:auto;display:block;width:100%;max-width:1440px;margin:auto;cursor:zoom-in}svg.fd-chart.zoom{max-width:none;width:2400px;cursor:zoom-out}</style>
+<nav><button value="auto">跟随系统</button><button value="light">浅色</button><button value="dark">深色</button></nav>
+<!-- chart -->
+<script>
+const media=matchMedia('(prefers-color-scheme: dark)'),pic=document.querySelector('.fd-chart'),buttons=document.querySelectorAll('button');
+let mode='auto';
+function render(){
+const theme=mode==='auto'?(media.matches?'dark':'light'):mode;
+document.documentElement.dataset.theme=theme;
+pic.setAttribute('tabindex','0');
+buttons.forEach(b=>b.setAttribute('aria-pressed',b.value===mode));
+}
+buttons.forEach(b=>b.onclick=()=>{mode=b.value;render()});
+pic.onclick=()=>pic.classList.toggle('zoom');
+pic.onkeydown=e=>{if(e.key==='Enter')pic.click()};
+media.onchange=render;render();
+</script></html>

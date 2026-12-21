@@ -70,7 +70,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 回到**李宗盛的《山丘》**。三个版本都是 16 bit / 44.1 kHz，时长同为 6 分 45.800 秒。去掉封面、歌词和标签的影响，直接计算整轨 PCM 的 MD5，却得到了三个不同的值。把首尾放大就能发现，QQ 音乐比 CD 少了 580 帧片头静音，片尾恰好多出 580 帧。Apple Music 也有同样的现象，只是换成了 658 帧。三个版本首尾的数字静音加起来都是 6,915 帧。两家平台的音乐起点相差 78 帧，约 1.77 毫秒。
 
-<figure style="clear:both;margin:1.25em 0 1.6em;width:100%"><a href="/uploads/cd-qq-apple-lossless/H1.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/H1.png" alt="《山丘》三个来源的时频图与首尾全零帧数" decoding="async" loading="lazy" style="display:block;width:100%;height:auto" /></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.82"><strong>图 1</strong>　《山丘》下方的每条色带都代表 6,915 帧，橙色是开头，绿色是结尾。</figcaption></figure>
+<figure style="clear:both;margin:1.25em 0 1.6em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/H1.svg" style="display:block"><img width="2400" height="1350" src="/uploads/cd-qq-apple-lossless/charts/H1.svg" alt="《山丘》三个来源的时频图与首尾全零帧数" decoding="async" loading="lazy" style="display:block;width:100%;height:auto" /></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.82"><strong>图 1</strong>　《山丘》下方的每条色带都代表 6,915 帧，橙色是开头，绿色是结尾。</figcaption></figure>
 
 我只去掉首尾连续且双声道同时为零的帧。只要一边出现非零值，就从那里开始保留，歌曲中间的停顿原样保留。每份剩下 17,888,865 帧，左右声道合计 **35,777,730 个采样值一一相同**，用另一套解码工具复算 SHA-256 也完全一致。到这里，《山丘》的问题已经有了答案。三个来源的有效音乐部分完全相同，在相同音量、相同播放链路且没有额外处理的条件下，音乐本身不应有听感差异。
 
@@ -84,7 +84,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 我把 CD 延后六帧，开头补零，并确认末尾移出的也全是零。八首随即和 Apple Music 逐点相同。可对《山丘》做同样的模拟，Apple Music 依然早了 664 帧。同一台光驱、同一个设置，解释不了所有起点差。六帧的方向和数值吻合，也不能反推 Apple 的制作过程。
 
-<figure style="clear:both;margin:1.25em 0 1.6em;width:100%"><a href="/uploads/cd-qq-apple-lossless/Offsets.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/Offsets.png" alt="《The Key》八首歌的起点偏移，Apple Music 都是正六帧" decoding="async" loading="lazy" style="display:block;width:100%;height:auto" /></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.82"><strong>图 2</strong>　以 CD 为基准，正值表示同一段音乐出现得更晚。封面为《主旋律》的局部放大。</figcaption></figure>
+<figure style="clear:both;margin:1.25em 0 1.6em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/Offsets.svg" style="display:block"><img width="2400" height="1350" src="/uploads/cd-qq-apple-lossless/charts/Offsets.svg" alt="《The Key》八首歌的起点偏移，Apple Music 都是正六帧" decoding="async" loading="lazy" style="display:block;width:100%;height:auto" /></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.82"><strong>图 2</strong>　以 CD 为基准，正值表示同一段音乐出现得更晚。封面为《主旋律》的局部放大。</figcaption></figure>
 
 把八首歌连起来，Apple Music 和 CD 依然只差一次平移。QQ 比它们长 189 帧，约 4.29 毫秒，其中 140 帧分散在七处曲间，最后 49 帧在《阿猫阿狗》的尾部。逐首看，三方音乐相同。**要保留这张唱片的曲间停顿，我会选 CD 或 Apple Music。**
 
@@ -98,7 +98,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 如果在每首歌的两端各剪一刀，就会丢掉一部分非零信号。我把 12 轨按原顺序接起来，只在整碟开头对齐一次。原来落在曲目边界两侧的内容随即接上，**整张唱片的重叠区全部抵消**。但最外侧的头尾仍有 1,763 个非零采样值找不到对应项。这就是总表里“重叠相同”和“仅偏移或补零”的区别。
 
-<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/O-compare.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/O-compare.png" width="1595" height="913" loading="lazy" alt="齐豫《橄榄树》三源频谱" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 3</strong>　上方取第一首《橄榄树》，下方是全碟结果。这次能追溯到手里这张再版 CD，无法据此确定 1979 年录音的数字转录过程。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/O-compare.svg" style="display:block"><img width="2400" height="1350" src="/uploads/cd-qq-apple-lossless/charts/O-compare.svg" width="1595" height="913" loading="lazy" alt="齐豫《橄榄树》三源频谱" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 3</strong>　上方取第一首《橄榄树》，下方是全碟结果。这次能追溯到手里这张再版 CD，无法据此确定 1979 年录音的数字转录过程。</figcaption></figure>
 
 ## 五、先问是不是同一个发行版
 
@@ -110,7 +110,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 把两张封面摆在一起，右图那条金色的“Collector’s Edition”反倒比文件里的年份更管用。我保留原来的 QQ 文件，从 Apple Music 重新下载了 1997 年原声版的完整 15 轨，取第 14 轨再比一次。两份 Apple Music 文件的日期都写着 1997 年 11 月 18 日，录音代码 ISRC 也同为 `CAC229700123`。国际唱片业协会（IFPI）的说明也提到，重制录音通常沿用原来的 ISRC，只有涉及显著的新创作投入时，才可能适合另配代码<sup id="cite-9" style="line-height:0;font-size:.72em;scroll-margin-top:112px"><a href="#ref-9" aria-label="参考文献 9" style="text-decoration:none;white-space:nowrap">[9]</a></sup>。光看年份和代码，两个发行版很容易混在一起。换回原声版后，两家文件都是 16 bit / 44.1 kHz，长度都是 13,703,340 帧，综合响度同为 −22.3 LUFS。**不用移动一个采样点，不调音量，也不用去除首尾静音，左右声道共 27,406,680 个采样值从头到尾完全一致。** 两份 FLAC 文件本身相差 821,892 字节，解码后整轨 PCM 的 SHA-256 却相同。QQ 音乐的这份录音，可以直接对应到 Apple Music 的 1997 年版。
 
-<figure style="clear:both;margin:1.25em 0 1.6em;width:100%"><a href="/uploads/cd-qq-apple-lossless/T1.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/T1.png" alt="《Titanic》QQ 版与 Apple Music 原声版、周年版的时频图及相减残差" decoding="async" loading="lazy" style="display:block;width:100%;height:auto" /></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.82"><strong>图 4</strong>　左下整块黑色是全零结果。右下是周年版匹配电平后的残差，两图用同一色阶。</figcaption></figure>
+<figure style="clear:both;margin:1.25em 0 1.6em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/T1.svg" style="display:block"><img width="2400" height="1420" src="/uploads/cd-qq-apple-lossless/charts/T1.svg" alt="《Titanic》QQ 版与 Apple Music 原声版、周年版的时频图及相减残差" decoding="async" loading="lazy" style="display:block;width:100%;height:auto" /></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.82"><strong>图 4</strong>　左下整块黑色是全零结果。右下是周年版匹配电平后的残差，两图用同一色阶。</figcaption></figure>
 
 为了确认这 1.42 dB 究竟跟谁有关，我把 QQ 音乐撤出实验，只在 Apple Music 内部比较两个发行版。结果精确复现了第一轮的差异。周年版早了 2,138 帧（48.48 毫秒），电平高 1.42 dB，匹配后残差仍为 −55.3 dB。由于错开的头尾还有微弱的非零信号，两次比较都只取重合的 13,701,202 帧。**同一发行版跨平台，差异消失了。同一平台换发行版，差异又出现了。** 对这首歌，发行版本足以解释此前测到的全部差异。它也说明，一次没有统一音量的试听，很容易把周年版更高的电平听成人声更靠前。这里的“1997 年版”指 Apple Music 收录的原声专辑，本次没有拿 1997 年首版实体 CD 做验证。
 
@@ -126,7 +126,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 《With or Without You》是我的 U2 入坑曲。每次听见前奏，我都会想起《老友记》里双 R 的那一幕，Ross 让电台把这首歌送给 Rachel<sup id="cite-11"><a href="#ref-11" aria-label="参考文献 11">[11]</a></sup>。所以这回，我先从这首歌听起。CD、Apple Music 和 QQ 音乐的综合响度依次为 −16.8、−13.9 和 −10.0 LUFS，最响与最轻相差 6.8 LU。更麻烦的是，拿 Apple Music 开头约 17.7 秒的一小段去找，QQ 对应位置晚了 0.134 秒。再到 277.8 秒附近找，已经晚了 0.745 秒。开头对齐后，到结尾仍会错开六百多毫秒。
 
-<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/U-compare.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/U-compare.png" width="1595" height="913" loading="lazy" alt="With or Without You 三源频谱和局部时间偏移" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 5</strong>　《With or Without You》下方 11 个点分别独立定位。斜线说明同一处音乐在两份文件里的时间距离逐渐拉大。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/U-compare.svg" style="display:block"><img width="2400" height="1350" src="/uploads/cd-qq-apple-lossless/charts/U-compare.svg" width="1595" height="913" loading="lazy" alt="With or Without You 三源频谱和局部时间偏移" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 5</strong>　《With or Without You》下方 11 个点分别独立定位。斜线说明同一处音乐在两份文件里的时间距离逐渐拉大。</figcaption></figure>
 
 把这首歌的 11 个定位点连起来，我得到一条近乎笔直的线。以 AM 的秒数为横轴，QQ 的滞后量约为 **91.77 毫秒加上每秒 2.3516 毫秒**。相对时间尺度相差约 0.235%，每分钟累积 141.1 毫秒。拟合 R² 为 0.9999968，剩余时间误差均方根 0.346 毫秒，最大 0.819 毫秒。这 11 个点更符合近似恒定的速度差，不能排除测点间的局部剪辑。第二轨却只在毫秒量级变化，不能用同一条直线解释整张专辑。
 
@@ -142,7 +142,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 从第二轨《Movin’ On Without You》到第六轨《Time Will Tell》，加上第九轨《Another Chance》和第十一轨《Give Me A Reason》，我把两边解码后的左右声道从第一帧一直减到最后一帧。**七首共 409,422,014 个采样值，差值全是零。** 不用移起点、不用调音量、不用重采样，连静音和最低有效位也都相同。逐曲 PCM 的 SHA-256 校验值同样吻合。
 
-<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a style="display:block" href="/uploads/cd-qq-apple-lossless/first-love.png"><img width="1595" height="913" loading="lazy" style="display:block;width:100%;height:auto" src="/uploads/cd-qq-apple-lossless/first-love.png" alt="《First Love》同名曲。两图使用相同色阶，逐样本相减才确认整轨相同。"></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 6</strong>　《First Love》同名曲。两图使用相同色阶，逐样本相减才确认整轨相同。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a style="display:block" href="/uploads/cd-qq-apple-lossless/charts/first-love.svg"><img width="2400" height="1350" loading="lazy" style="display:block;width:100%;height:auto" src="/uploads/cd-qq-apple-lossless/charts/first-love.svg" alt="《First Love》同名曲。两图使用相同色阶，逐样本相减才确认整轨相同。"></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 6</strong>　《First Love》同名曲。两图使用相同色阶，逐样本相减才确认整轨相同。</figcaption></figure>
 
 这七首把我最初的猜想说清楚了一半。**即使在 24 bit / 96 kHz，两家也能交付完全相同的数字音频。** 至少对这七首，换平台不会多出一个细节，也没有证据支持两家必然施加不同增益。至于唱片公司交给两家的源文件、标签和封装是否相同，光看解码结果还回答不了。再回头看下面两张新作，QQ 版都更响就更值得按专辑追查了。
 
@@ -150,7 +150,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 剩下的《Automatic》《Never Let Go》《B & C》和《Interlude》，QQ 都是 24 bit / 48 kHz。我用 SoXR 的 VHQ 模式，把 Apple Music 的 96 kHz 副本转换到 48 kHz。先用抗混叠低通滤波器衰减接近和超过新频带上限的成分，再按每秒 48,000 帧输出。这样做是为了避免高频折回低频。**削顶是把超过振幅上限的波峰截平。这一步没有设置削顶或限幅，也没有直接隔一个点丢一个点。**
 
-<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a style="display:block" href="/uploads/cd-qq-apple-lossless/automatic.png"><img width="1595" height="913" loading="lazy" style="display:block;width:100%;height:auto" src="/uploads/cd-qq-apple-lossless/automatic.png" alt="《Automatic》原始文件。右图上半部留空的区域超出 48 kHz 采样率能表示的频带，不能据此判断音量。"></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 7</strong>　《Automatic》原始文件。右图上半部留空的区域超出 48 kHz 采样率能表示的频带，不能据此判断音量。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a style="display:block" href="/uploads/cd-qq-apple-lossless/charts/automatic.svg"><img width="2400" height="1350" loading="lazy" style="display:block;width:100%;height:auto" src="/uploads/cd-qq-apple-lossless/charts/automatic.svg" alt="《Automatic》原始文件。右图上半部留空的区域超出 48 kHz 采样率能表示的频带，不能据此判断音量。"></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 7</strong>　《Automatic》原始文件。右图上半部留空的区域超出 48 kHz 采样率能表示的频带，不能据此判断音量。</figcaption></figure>
 
 转换用双精度浮点计算，结果暂存为单精度浮点，随后用双精度与 QQ 解码数据比较，没有再量化回 24 bit。四首都在零偏移处对齐，调平后全曲相对残差为 −77.73 至 −61.17 dB。每首抽取 96 个 0.1 秒窗口，各曲抽样残差能量都有 99.998% 以上落在 20–24 kHz。滤波器选得不同，这一带的结果也会变。因此这四首只说明转换后有多接近，不参与原始 PCM 一致性统计。
 
@@ -164,7 +164,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 缩小再舍入时，几个不同的输入整数可以落在同一个输出刻度上。放大这个刻度，已经分不清原先是哪一个数了。这是单向还原关系，无法据此断定 CD 是由这份 Apple Music 文件制作的。
 
-<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/B-compare.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/B-compare.png" width="1595" height="913" loading="lazy" alt="《释迦的预感》原始电平频谱及整张专辑分曲增益" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 8</strong>　右侧频谱明显更亮。下方每根柱子是让 Apple Music 匹配 CD 所需的增益，负值表示调低。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/B-compare.svg" style="display:block"><img width="2400" height="1350" src="/uploads/cd-qq-apple-lossless/charts/B-compare.svg" width="1595" height="913" loading="lazy" alt="《释迦的预感》原始电平频谱及整张专辑分曲增益" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 8</strong>　右侧频谱明显更亮。下方每根柱子是让 Apple Music 匹配 CD 所需的增益，负值表示调低。</figcaption></figure>
 
 再听完整张原声带，事情就不同了。所有曲目都相差 103 帧，第三、第九、第十一轨却分别要调低约 6.28、14.92、5.63 dB，其他大部分曲目只需略微调高。逐首调音量，残差在 −82.20 至 −69.96 dB 之间。整碟只调一次，就升至 −15.73 dB。对我来说，这张 CD 最值得保存的是曲目之间原有的强弱关系。拟合可以解释文件之间怎样换算，不能确定是哪一方先改了音量。
 
@@ -176,7 +176,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 拿第一首《Stupid Pop Song》来说，把 QQ 降低 0.556 dB，残差就降到相对原曲 −133.49 dB。整张专辑逐首需要降低 0.408 至 0.600 dB，中位数为 0.556 dB。第 4、5、6、8、9、13、14 轨的调整量四舍五入到两位小数都是 0.60 dB。逐首拟合后，15 首的相对残差落在 −135.04 至 −130.40 dB，最大单点误差也不超过 1.56 个 24 bit 量化步长。
 
-<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/T-compare.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/T-compare.png" width="1595" height="913" loading="lazy" alt="陶喆首曲三源频谱及两平台逐轨增益" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 9</strong>　同一首歌的三种来源。下图只比较采样率相同的两份流媒体，整张 CD 另做采样率转换后再比。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/T-compare.svg" style="display:block"><img width="2400" height="1350" src="/uploads/cd-qq-apple-lossless/charts/T-compare.svg" width="1595" height="913" loading="lazy" alt="陶喆首曲三源频谱及两平台逐轨增益" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 9</strong>　同一首歌的三种来源。下图只比较采样率相同的两份流媒体，整张 CD 另做采样率转换后再比。</figcaption></figure>
 
 与《释迦的预感》不同，我试过把调整后的 QQ 版本舍入回 24 bit，仍然没有一首能完全还原 Apple Music 文件。<strong>这 15 首主要差在音量，调平后仍有很小的数值差异。</strong>再往下追，QQ 文件中有五首的专辑字段和其他十首不同，《让爱再继续》还标有 Love Music More 版。
 
@@ -190,7 +190,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 匹配电平后，五轨的残差比原曲低了 108 dB 以上。另几轨里，《亲爱》和《雾》最能说明只看平均数会漏掉什么。《亲爱》全曲残差为 −89.4 dB，把残差能量按秒统计，**约 99.3% 集中在 2 分 56 秒至 2 分 57 秒**，对应图中的一条细竖线。《雾》的残差为 −58.9 dB，八轨里最大，差异却分散在许多地方。能量最高的一秒从 3 分 34 秒开始，只占约 4%。如果要做下一轮盲听，我会先截取包含这两个位置的完整乐句，保留人声和伴奏的上下文。
 
-<figure style="clear:both;margin:1.25em 0 1.6em;width:100%"><a href="/uploads/cd-qq-apple-lossless/Faye.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/Faye.png" alt="《亲爱》和《雾》的原曲与残差对照，虚线标记 24 kHz" decoding="async" loading="lazy" style="display:block;width:100%;height:auto" /></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.82"><strong>图 10</strong>　箭头指向各自残差能量最大的一秒。两首歌的占比分别为 99.3% 和 4.0%。</figcaption></figure>
+<figure style="clear:both;margin:1.25em 0 1.6em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/Faye.svg" style="display:block"><img width="2400" height="2300" src="/uploads/cd-qq-apple-lossless/charts/Faye.svg" alt="《亲爱》和《雾》的原曲与残差对照，虚线标记 24 kHz" decoding="async" loading="lazy" style="display:block;width:100%;height:auto" /></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.82"><strong>图 10</strong>　箭头指向各自残差能量最大的一秒。两首歌的占比分别为 99.3% 和 4.0%。</figcaption></figure>
 
 我又把差异最大的一秒单独拿出来算了一遍。《亲爱》的差异最集中，可这一秒的残差均方根只有 −81.1 dBFS。《雾》最强的一秒达到 −61.3 dBFS，足足高出近 20 dB。《不无非》则在 2:47、2:58 和 3:04 开始的三个一秒区间里聚集了约 99.0% 的残差能量。
 
@@ -206,7 +206,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 我个人倾向保留 Apple Music 的 24 bit 版。规格与当年 USB 版相符，但手里没有 USB 实物比对，仍要把具体版次记下来。
 
-<figure style="clear:both;margin:1.25em 0 1.6em;width:100%"><a href="/uploads/cd-qq-apple-lossless/B1.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/B1.png" alt="《Come Together》去掉 QQ 版片头的一秒全零帧，调平后相减" decoding="async" loading="lazy" style="display:block;width:100%;height:auto" /></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.82"><strong>图 11</strong>　《Come Together》两版原曲频谱接近，残差信号在高频区域尤其明显。</figcaption></figure>
+<figure style="clear:both;margin:1.25em 0 1.6em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/B1.svg" style="display:block"><img width="2400" height="1420" src="/uploads/cd-qq-apple-lossless/charts/B1.svg" alt="《Come Together》去掉 QQ 版片头的一秒全零帧，调平后相减" decoding="async" loading="lazy" style="display:block;width:100%;height:auto" /></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.82"><strong>图 11</strong>　《Come Together》两版原曲频谱接近，残差信号在高频区域尤其明显。</figcaption></figure>
 
 ### 《范特西》｜QQ 与 CD 的两亿多个采样值，只有 23 个不同
 
@@ -216,7 +216,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 整碟相对残差只有 −72.18 dB，最大单点却相差 16,896 个整数刻度，达到数字满幅的 **51.6%**（−5.75 dBFS）。相邻采样点的时间间隔只有约 22.7 微秒，整曲频谱几乎看不出这四处异常。
 
-<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/F-compare.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/F-compare.png" width="1595" height="913" loading="lazy" alt="《爱在西元前》三源时频及 23 个差异采样值" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 12</strong>　下图只比较 QQ 和 CD，横轴沿用 CD 时间。每个橙点代表一个不同的声道采样值，时间接近的点会重叠。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/F-compare.svg" style="display:block"><img width="2400" height="1350" src="/uploads/cd-qq-apple-lossless/charts/F-compare.svg" width="1595" height="913" loading="lazy" alt="《爱在西元前》三源时频及 23 个差异采样值" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 12</strong>　下图只比较 QQ 和 CD，横轴沿用 CD 时间。每个橙点代表一个不同的声道采样值，时间接近的点会重叠。</figcaption></figure>
 
 左声道 6 个，右声道 17 个。没有一个差值的绝对值是 2 的整数次幂。把两个 16 位整数逐位比较，每对有 2 至 7 位不同，可以排除一次只翻转一位的解释。逐点检查前后各 50 帧，17 处 QQ 值比 CD 更偏离相邻两帧的平均值，23 处都不精确等于这个平均值。没有发现统一的简单线性插值规律，仍不能确定异常来自哪里。尚未取得独立重下的 QQ 副本。
 
@@ -236,7 +236,7 @@ Apple Music 的 24 bit 版相对 CD 提前 317 帧，十首调平后均有残差
 
 陈奕迅这场演唱会恰好把《Automatic》的问题延长到了两碟。31 首都是 Apple Music 24 bit / 96 kHz、QQ 音乐 24 bit / 48 kHz。QQ 文件没有轨号，我按歌名和时长配对，按 Apple Music 的 16 轨、15 轨分碟，沿用上面的逐轨降采样方法，保留所有过场。
 
-<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a style="display:block" href="/uploads/cd-qq-apple-lossless/fear-dreams.png"><img width="1595" height="913" loading="lazy" style="display:block;width:100%;height:auto" src="/uploads/cd-qq-apple-lossless/fear-dreams.png" alt="《人神斗》两版原始时频图。下方是统一至 48 kHz 后的逐轨残差，橙线为分碟处。"></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 13</strong>　《人神斗》两版原始时频图。下方是统一至 48 kHz 后的逐轨残差，橙线为分碟处。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a style="display:block" href="/uploads/cd-qq-apple-lossless/charts/fear-dreams.svg"><img width="2400" height="1350" loading="lazy" style="display:block;width:100%;height:auto" src="/uploads/cd-qq-apple-lossless/charts/fear-dreams.svg" alt="《人神斗》两版原始时频图。下方按两碟分别展示统一至 48 kHz 后的逐轨残差。"></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 13</strong>　《人神斗》两版原始时频图。下方按两碟分别展示统一至 48 kHz 后的逐轨残差。</figcaption></figure>
 
 **31 首原始时长逐首相同，转换后全部零偏移，拟合电平差均小于 0.000001 dB。** 两碟拼接后，相对残差分别为 −87.88 和 −83.65 dB。我又在 29 个曲间切点前后各取一个窗口，按零偏移复核，没发现随曲序累积的错位。两份现场录音的时间关系很接近，但我无法据此推断 QQ 是从哪一份文件降采样的。换到张学友的现场，情形就变了。
 
@@ -250,7 +250,7 @@ Apple Music 的 24 bit 版相对 CD 提前 317 帧，十首调平后均有残差
 
 这会不会是“假 Hi-Res”？我数了 QQ 版《等》的 22,226,512 个声道采样值，其中 22,139,497 个的最低 8 位非零。它没有简单地给 16 bit 数据末尾补八个零。22.05 kHz 以上也测得到微弱能量，但重采样和后期处理同样可能留下这些特征。**这首歌值得怀疑的是来源是否与其余 24 首一致。** 换源、不同剪辑、升频都还有可能，现有证据不足以判定它来自有损转码。
 
-<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/L2-compare.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/L2-compare.png" width="1595" height="913" loading="lazy" alt="《等》现场录音三源频谱及响度" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 14</strong>　CD 和 Apple Music 的《等》对齐后重叠区相同。QQ 版不但采样率不同，长度和响度也变了。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/L2-compare.svg" style="display:block"><img width="2400" height="1350" src="/uploads/cd-qq-apple-lossless/charts/L2-compare.svg" width="1595" height="913" loading="lazy" alt="《等》现场录音三源频谱及响度" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 14</strong>　CD 和 Apple Music 的《等》对齐后重叠区相同。QQ 版不但采样率不同，长度和响度也变了。</figcaption></figure>
 
 以 CD 为参照，Apple Music 两碟都提前 60 帧，约 1.36 毫秒。按碟对齐后，第一碟还有 24,412 个采样值不同，第二碟只剩 527 个。它保留了与这套 CD 很接近的整场时间关系。**从头听完整场，我会选 CD 或 Apple Music。**
 
@@ -264,7 +264,7 @@ Apple Music 的 24 bit 版相对 CD 提前 317 帧，十首调平后均有残差
 
 Apple Music 拼接版比 CD 多 987,585 帧，按未取整的时长相减是 22.394 秒。要是这些时间都加在专辑结尾，前面八首的中段应该始终对得上。于是我在网易云同为 24 bit / 48 kHz 的两套文件里，每首取 20%、50%、80% 三个位置，在全长版里找同一句音乐。第一首中点，全长版晚 0.511 秒，第二首已经早了 1.300 秒，到第八首早了 22.407 秒。
 
-<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/J-compare.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/J-compare.png" width="1595" height="913" loading="lazy" alt="《冀西南林路行》整张频谱和网易云八轨中点偏移" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 15</strong>　上图各自按总时长展开，单位为分和秒。下图只比较网易云同规格的全长与分轨，负值表示音乐在全长版里更早出现。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/J-compare.svg" style="display:block"><img width="2400" height="1350" src="/uploads/cd-qq-apple-lossless/charts/J-compare.svg" width="1595" height="913" loading="lazy" alt="《冀西南林路行》整张频谱和网易云八轨中点偏移" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 15</strong>　上图各自按总时长展开，单位为分和秒。下图只比较网易云同规格的全长与分轨，负值表示音乐在全长版里更早出现。</figcaption></figure>
 
 七个切点前后的相对位置都变了，同一首内部的三个测点却很接近。<strong>多出的时间分散在曲目衔接处，我会把整轨和分轨都留下。</strong>到底是留白、衔接方式还是剪辑变了，还得逐处听、逐处看波形。网易云全长版虽然与 CD 只差约 13 毫秒，统一采样率后也不能靠一次平移完全抵消。
 
@@ -288,7 +288,7 @@ Apple Music 拼接版比 CD 多 987,585 帧，按未取整的时长相减是 22.
 
 这张碟还碰上了本次唯一的抓轨异常。XLD 在《哪儿》接近结束的 03:58:54 记录了一个受损扇区，最后的 54 按每秒 75 个扇区计。最后两秒两版都很安静，最大差值只有一个 16 bit 量化步长，但这一轨没有通过 AccurateRip。我把它从 CD 结论里剔除，图中保留原始对照以便复查。剩下九首也有差异，例如《无常》调平后为 −33.25 dB，《不安》约 −76.01 dB。
 
-<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/W-compare.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/W-compare.png" width="1595" height="913" loading="lazy" alt="王菲《哪儿》不同曲序下的三源频谱" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 16</strong>　《哪儿》的 CD 版仅供诊断。两家流媒体都是第六轨，独立于这次抓轨异常。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/W-compare.svg" style="display:block"><img width="2400" height="1350" src="/uploads/cd-qq-apple-lossless/charts/W-compare.svg" width="1595" height="913" loading="lazy" alt="王菲《哪儿》不同曲序下的三源频谱" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 16</strong>　《哪儿》的 CD 版仅供诊断。两家流媒体都是第六轨，独立于这次抓轨异常。</figcaption></figure>
 
 **两家平台的十首逐轨相同，实体版却保留了另一套曲序。** 顺着唱片从头听，第三首就会走向不同的地方，所以这两版我都留。
 
@@ -415,7 +415,7 @@ Apple Music 拼接版比 CD 多 987,585 帧，按未取整的时长相减是 22.
 
 按以往使用华硕 SDRW-08U7C-U 光驱的抓轨经验，我一直把 XLD 的读取偏移校正设为 **+6**。光驱实际读取的位置可能与请求的位置有固定偏差，AccurateRip 利用已知光盘校准这个差值<sup id="cite-40" style="line-height:0;font-size:.72em;scroll-margin-top:112px"><a href="#ref-40" aria-label="参考文献 40" style="text-decoration:none;white-space:nowrap">[40]</a></sup>。按读取校正的符号约定，+6 表示向后取六帧数据，同一个鼓点在输出里就提前了六帧<sup id="cite-41" style="line-height:0;font-size:.72em;scroll-margin-top:112px"><a href="#ref-41" aria-label="参考文献 41" style="text-decoration:none;white-space:nowrap">[41]</a></sup>。换算成 CD 立体声数据，六帧只有 24 字节，约 0.136 毫秒，足以改变校验值。
 
-<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/K1-compare.png" style="display:block"><img src="/uploads/cd-qq-apple-lossless/K1-compare.png" width="1800" height="1370" loading="lazy" alt="《主旋律》三源时频与有效采样校验" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 17</strong>　《主旋律》三版的时频图。单曲的音乐区完全抵消，专辑的曲间静音仍需单独核算。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a href="/uploads/cd-qq-apple-lossless/charts/K1-compare.svg" style="display:block"><img width="2400" height="1450" src="/uploads/cd-qq-apple-lossless/charts/K1-compare.svg" width="1800" height="1370" loading="lazy" alt="《主旋律》三源时频与有效采样校验" style="display:block;width:100%;height:auto"/></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 17</strong>　《主旋律》三版的时频图。单曲的音乐区完全抵消，专辑的曲间静音仍需单独核算。</figcaption></figure>
 
 </details>
 
