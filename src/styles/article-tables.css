@@ -1,0 +1,32 @@
+/* 全站数据表及文章内的对照表 */
+body table {
+  display:table!important;width:100%!important;max-width:100%;box-sizing:border-box;
+  border-spacing:0!important;border-collapse:separate!important;overflow:hidden;
+  border:1px solid var(--color-border,#d3dfe9);border-radius:10px!important;
+  font-size:clamp(12px,2.8vw,15px)!important;font-variant-numeric:tabular-nums;
+  line-height:1.55; color:var(--color-text,#193349); background:var(--color-bg,#fff);
+}
+body table :is(th,td) {
+  padding:.78em .45em!important;vertical-align:middle;white-space:normal;
+  border:0!important;overflow-wrap:anywhere;
+}
+body table tr+tr>td,body table thead+tbody tr:first-child>td{border-top:1px solid var(--color-border,#d3dfe9)!important}
+body :is(table tr,[role=table] [role=row])>:first-child {padding-left:clamp(10px,2.4vw,18px)!important}
+body :is(table tr,[role=table] [role=row])>:last-child {padding-right:clamp(10px,2.4vw,18px)!important}
+body table :is(th,td):not(:first-child){text-align:right}
+body table tbody tr:nth-child(even)>td{background:color-mix(in srgb,var(--color-bg,#fff) 94%,#4769ab)!important}
+body table thead tr>*,body table tr>th,body table:not(:has(thead)) tbody tr:first-child>td {
+  background:#1c344b!important;color:#f4f8fd!important;font-weight:600;
+}
+body table tbody tr:is(.key-row,:has(td strong),:has(td b))>td {
+  background:color-mix(in srgb,var(--color-bg,#fff) 88%,#37a492)!important;
+  font-weight:600;
+}
+body table tbody tr:hover>td{background-color:color-mix(in srgb,var(--color-bg,#fff) 87%,#659ee2)!important}
+body [role=table] {overflow:hidden;border-radius:10px}
+@media(max-width:540px){
+ body table :is(td,th){padding:.72em .25em!important}
+ body .wide{overflow:auto}
+ body .wide table{min-width:0}
+ body .wide table td{min-width:0}
+}
