@@ -69,7 +69,10 @@ const image = hasCover(heroImage) ? heroImage : undefined;
 	.featured {
 		padding: 18px;
 		gap: clamp(20px,3vw,42px);
-		background: var(--color-bg-secondary);
+		background: var(--glass-panel);
+		-webkit-backdrop-filter: var(--glass-blur);
+		backdrop-filter: var(--glass-blur);
+		box-shadow: var(--glass-edge);
 		border: 0;
 		border-radius: var(--radius-card);
 		margin-bottom: 8px;

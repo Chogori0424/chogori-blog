@@ -67,7 +67,9 @@ const getSections = (group: (typeof changelog)[number]) =>
 			.date-card {
 				border: 1px solid var(--color-card-border);
 				border-radius: var(--radius-container);
-				background: var(--surface);
+				background: var(--glass-panel);
+				-webkit-backdrop-filter: var(--glass-blur);
+				backdrop-filter: var(--glass-blur);
 				padding: 1.25rem;
 				transition:
 					background-color 0.3s ease,

@@ -57,7 +57,10 @@ const categories = BLOG_CATEGORIES.map((category) => {
 				gap: 16px;
 				padding: 28px;
 				border-radius: var(--radius-card);
-				background: var(--color-bg-secondary);
+				background: var(--glass-panel);
+				-webkit-backdrop-filter: var(--glass-blur);
+				backdrop-filter: var(--glass-blur);
+				box-shadow: var(--glass-edge);
 				color: var(--color-text);
 			}
 			.category-card:hover {

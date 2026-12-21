@@ -250,7 +250,10 @@ const meta = category ? getCategoryByName(category) : undefined;
 				gap: 8px;
 				padding: 22px 24px;
 				border-radius: var(--radius-card);
-				background: var(--color-bg-secondary);
+				background: var(--glass-panel);
+				-webkit-backdrop-filter: var(--glass-blur);
+				backdrop-filter: var(--glass-blur);
+				box-shadow: var(--glass-edge);
 				color: var(--color-text);
 			}
 			.post-nav a:hover {

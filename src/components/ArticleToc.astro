@@ -47,7 +47,10 @@ const items = Astro.props.headings.map(({ depth, slug, text }) => {
 		grid-area: 1 / 1;
 		min-width: 0;
 		border-radius: 20px;
-		background: var(--color-bg-secondary);
+		background: var(--glass-panel);
+		-webkit-backdrop-filter: var(--glass-blur);
+		backdrop-filter: var(--glass-blur);
+		box-shadow: var(--glass-edge);
 		font-size: 14px;
 		line-height: 1.5;
 	}
@@ -109,9 +112,6 @@ const items = Astro.props.headings.map(({ depth, slug, text }) => {
 			inset: auto 24px calc(90px + env(safe-area-inset-bottom)) auto;
 			z-index: 51;
 			border-radius: 24px;
-			background: color-mix(in srgb, var(--color-bg-secondary) 92%, transparent);
-			-webkit-backdrop-filter: blur(20px);
-			backdrop-filter: blur(20px);
 			box-shadow: var(--card-shadow-hover), inset 0 0 0 1px var(--color-card-border);
 		}
 		.article-toc[open] { width: min(380px, 100% - 32px); }

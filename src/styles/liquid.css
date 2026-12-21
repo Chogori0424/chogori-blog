@@ -1,4 +1,4 @@
-/* 装饰层始终位于控件内容下方。非照片区域使用更实的底色。 */
+/* 装饰层始终位于控件内容下方。 */
 [data-liquid] {
 	--light: 0;
 	--light-x: 50%;
@@ -6,14 +6,14 @@
 	--glint: 255 255 255;
 	--tint: 255 255 255;
 	--rim: 0.88;
-	--wash: 0.78;
+	--wash: 0.62;
 	--gloss: 0.35;
 	position: relative;
 	isolation: isolate;
 	background: rgb(var(--tint) / var(--wash));
 	border: 0;
-	backdrop-filter: saturate(145%) blur(16px);
-	-webkit-backdrop-filter: saturate(145%) blur(16px);
+	backdrop-filter: var(--glass-blur);
+	-webkit-backdrop-filter: var(--glass-blur);
 	box-shadow:
 		0 6px 24px #102b4e15,
 		0 1px 4px #16283d14,
@@ -85,23 +85,23 @@
 
 .site-nav.over-photo,
 .hero-search[data-liquid] {
-	--wash: 0.8;
+	--wash: 0.56;
 	box-shadow:
 		0 8px 24px #071f392e,
 		0 2px 5px #0019321a;
 }
 [data-theme='dark'] .site-nav.over-photo,
 [data-theme='dark'] .hero-search[data-liquid] {
-	--wash: 0.86;
+	--wash: 0.64;
 }
 .site-nav:not(.over-photo) .lens {
 	opacity: 0;
 }
 [data-liquid].mobile-menu {
-	--wash: 0.88;
+	--wash: 0.68;
 }
 [data-liquid].scroll-memory-button {
-	--wash: 0.7;
+	--wash: 0.6;
 	position: fixed;
 	box-shadow:
 		inset 0 -3px 9px #48658521,

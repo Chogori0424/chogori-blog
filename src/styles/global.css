@@ -7,6 +7,10 @@
  */
 
 :root {
+	--glass-blur: blur(28px) saturate(145%);
+	--glass-panel: linear-gradient(135deg, #74baff12, transparent 65%),
+		color-mix(in srgb, var(--color-bg-secondary) 68%, transparent);
+	--glass-edge: inset 0 0 0 1px var(--color-card-border), inset 0 2px 1px #ffffff24;
 	color-scheme: light;
 	--font-sans:
 		-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'PingFang SC',
@@ -592,4 +596,12 @@ a.tag:hover {
 	clip: rect(1px, 1px, 1px, 1px);
 	clip-path: inset(50%);
 	white-space: nowrap;
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+	:root {
+		--glass-blur: none;
+		--glass-panel: var(--color-bg-secondary);
+		--glass-edge: none;
+	}
 }
