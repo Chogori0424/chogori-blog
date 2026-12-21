@@ -8,13 +8,15 @@ updatedDate: '2026-12-21'
 heroImage: '../../assets/cd-qq-apple-lossless.svg'
 ---
 
-<aside style="margin:1.4em 0;padding:1em 1.2em;border-left:4px solid #279887;background:color-mix(in srgb,#279887 8%,transparent);border-radius:0 10px 10px 0;line-height:1.85"><strong>先说答案</strong><br>三份《山丘》只差首尾静音，音乐完全一样，我留自己抓的 CD。<br>QQ 音乐和 Apple Music 主对照的 109 首歌里，63 首音乐数据相同，其中七首是逐点相同的 24 bit / 96 kHz。<br>补测两张 Hi-Res 专辑共 42 首，Apple Music 全部是 24 bit / 96 kHz，QQ 音乐只有 7 首达到这一规格。<br>日常我订 Apple Music，遇到喜欢的旧版和完整现场，我还会买 CD。</aside>
+<aside style="margin:1.4em 0;padding:1em 1.2em;border-left:4px solid #279887;background:color-mix(in srgb,#279887 8%,transparent);border-radius:0 10px 10px 0;line-height:1.85"><strong>先说答案</strong><br>三份《山丘》只差首尾静音，音乐完全一样，我留自己抓的 CD。<br>QQ 音乐和 Apple Music 主对照的 109 首歌里，63 首音乐数据相同，其中七首是逐点相同的 24 bit / 96 kHz。<br>补测两张 Hi-Res 专辑共 42 首，Apple Music 全部是 24 bit / 96 kHz，QQ 音乐只有 7 首达到这一规格。<br>我自己保留着三份订阅。如果你只打算订一家，又看重高解析音源，我推荐 Apple Music。</aside>
 
 ## 一、三份《山丘》，我该留哪一份？
 
 [整理私人音乐库](/blog/navidrome-private-music-library/)时，我发现自己存了三份李宗盛的《山丘》。一份是我亲手抓的 CD，另外两份来自 QQ 音乐和 Apple Music。三份都是无损，播放器上连时长的小数点后三位都一样，校验值却各不相同。三份都留着，有必要吗？
 
-选这三个来源，各有一个很私人的理由。CD 是我听 HiFi 多年来习惯用的参照，QQ 音乐是国内受众最广的音乐平台之一<sup id="cite-1"><a href="#ref-1" aria-label="参考文献 1">[1]</a></sup>，Apple Music 则是我信赖的国际数字音乐平台，它的 Apple Digital Masters 计划还专门对 24 bit 母带交付提出了要求<sup id="cite-2"><a href="#ref-2" aria-label="参考文献 2">[2]</a></sup>。我一直猜，唱片公司可能把同一套文件交给压片厂和平台。无损编码能还原送去编码的音频<sup id="cite-3" style="line-height:0;font-size:.72em;scroll-margin-top:112px"><a href="#ref-3" aria-label="参考文献 3" style="text-decoration:none;white-space:nowrap">[3]</a></sup>，可几家收到的真是同一份吗？
+我订阅了美区 Apple Music，同时也是 QQ 音乐和网易云音乐的会员。整理音乐库时，同一张专辑在几家平台上都能找到，我就想知道，点开以后听到的录音到底有多像。
+
+这次我主要拿自己抓的 CD、QQ 音乐和美区 Apple Music 做对照，网易云音乐只参与《冀西南林路行》的补测。CD 是我听 HiFi 多年来习惯用的参照，QQ 音乐是国内受众最广的音乐平台之一<sup id="cite-1"><a href="#ref-1" aria-label="参考文献 1">[1]</a></sup>，Apple Music 则是我信赖的国际数字音乐平台，它的 Apple Digital Masters 计划还专门对 24 bit 母带交付提出了要求<sup id="cite-2"><a href="#ref-2" aria-label="参考文献 2">[2]</a></sup>。我一直猜，唱片公司可能把同一套文件交给压片厂和平台。无损编码能还原送去编码的音频<sup id="cite-3" style="line-height:0;font-size:.72em;scroll-margin-top:112px"><a href="#ref-3" aria-label="参考文献 3" style="text-decoration:none;white-space:nowrap">[3]</a></sup>，可几家收到的真是同一份吗？
 
 我想弄清两件事。数字时代，除了收藏，实体唱片还值得留吗？日常只听流媒体，换个平台会有什么差别？《山丘》的三份文件，开头少掉多少静音，结尾就补回多少。把音乐起点对齐，连一个采样值都不差。**《山丘》留一份就够了，别的专辑呢？**
 
@@ -310,7 +312,7 @@ Apple Music 拼接版比 CD 多 987,585 帧，按未取整的时长相减是 22.
 
 这次测量能告诉我差异落在哪儿。要追到哪家改过文件，还缺唱片公司交付时的原件和处理记录。各批定位方法也有区别，固定偏移检验没通过，可能涉及速度、极性、混音或剪辑。只有像 U2 那样沿途多次定位，才有证据讨论时间漂移。
 
-## 九、我的选择：收藏留什么，日常订哪家
+## 九、哪些唱片值得留？只订一家流媒体怎么选？
 
 <div class="wide"><table><tr><td>专辑</td><td>实测发现</td><td>我的收藏选择</td></tr><tr><td>山丘</td><td>三方有效 PCM 相同</td><td>留 CD 抓轨</td></tr><tr><td>The Key</td><td>曲间静音有别</td><td>CD 或 AM</td></tr><tr><td>橄榄树</td><td>整碟重叠区相同</td><td>留 CD，日常听流媒体</td></tr><tr><td>范特西</td><td>QQ 更接近手中 CD</td><td>留 CD</td></tr><tr><td>浮躁</td><td>两平台相同，CD 曲序不同</td><td>保留不同版</td></tr><tr><td>活出生命</td><td>QQ 的《等》例外</td><td>CD 或 AM</td></tr><tr><td>大佛普拉斯</td><td>曲间增益变化</td><td>留 CD</td></tr><tr><td>STUPID POP SONGS</td><td>主要差在电平</td><td>按习惯选</td></tr><tr><td>是名王菲</td><td>有增益和局部差异</td><td>暂不判优劣</td></tr><tr><td>Titanic</td><td>原声版跨平台相同</td><td>按发行版选</td></tr><tr><td>Abbey Road</td><td>简单舍入解释不了</td><td>保留版本信息</td></tr><tr><td>The Joshua Tree</td><td>响度和时间轴有别</td><td>保留旧版 CD</td></tr><tr><td>冀西南林路行</td><td>整轨与分轨编排不同</td><td>两套都留</td></tr><tr><td>First Love</td><td>七首 Hi-Res 完全相同，四首跨采样率</td><td>整张听选 AM，七首任选</td></tr><tr><td>FEAR and DREAMS</td><td>31 首降采样后零偏移</td><td>保留 AM 的 96 kHz 版</td></tr></table></div>
 
@@ -330,7 +332,9 @@ Apple Music 拼接版比 CD 多 987,585 帧，按未取整的时长相减是 22.
 
 **我想听的那首歌，名字还印在专辑封面上，点进去却找不到了。** 这也是我为什么还买唱片、抓轨、自己维护音乐库。曲库里有这张专辑，和能随时找到自己喜欢的那个版本，终究是两件事。
 
-### 日常只订一家，我选 Apple Music
+### 如果你只打算订一家，我推荐 Apple Music
+
+我自己仍然保留着三份订阅，找不同版本时可以交叉对照。如果你只想付一份月费，我建议先查查常听的歌和喜欢的版本在你所在的地区能不能听到。曲库都能满足需求，又看重整张专辑的连贯性和 Hi-Res 规格，我会优先推荐 Apple Music。
 
 如果我想把一张 Hi-Res 专辑按已核实的 96 kHz 发行规格从头听到尾，这次两张我都会选 Apple Music。环球音乐日本在 2014 年就公布了《First Love》的 24 bit / 96 kHz 高解析发行计划<sup id="cite-26"><a href="#ref-26" aria-label="参考文献 26">[26]</a></sup>。陈奕迅的《FEAR and DREAMS》在 Qobuz 上也标明有 24 bit / 96 kHz 立体声版<sup id="cite-27"><a href="#ref-27" aria-label="参考文献 27">[27]</a></sup>。这里用 Qobuz 核对发行规格，没有把它算作第三份实测音源。
 
@@ -346,7 +350,7 @@ Apple Music 拼接版比 CD 多 987,585 帧，按未取整的时长相减是 22.
 
 <div class="wide"><table><tr><td>同一批 91 首，以 CD 为参照</td><td>QQ 音乐</td><td>Apple Music</td></tr><tr><td>仅起点或补零不同</td><td>9</td><td>9</td></tr><tr><td>重叠区相同，边界有非零值</td><td>30</td><td>22</td></tr><tr><td><strong>重叠区相同合计</strong></td><td><strong>39</strong></td><td><strong>31</strong></td></tr></table></div>
 
-**如果连没配上的首尾都要求全是零，两家各有 9 首。** 只看重叠区，QQ 在《范特西》多对上 9 首，Apple Music 在《活出生命》多对上 1 首，净差 8 首。于是我日常订 Apple Music，想听手里这张《范特西》的版本时，仍会选 CD 或 QQ。
+**如果连没配上的首尾都要求全是零，两家各有 9 首。** 只看重叠区，QQ 在《范特西》多对上 9 首，Apple Music 在《活出生命》多对上 1 首，净差 8 首。所以，具体到手里这张《范特西》，我仍会选 CD 或 QQ 音乐。
 
 ### 怎么听？先把播放器调到同一起点
 
