@@ -258,6 +258,11 @@ const links = [
 	}
 	@media (max-width: 760px) {
 		.site-nav { grid-template-columns: 1fr auto; }
+		/* 46px 按钮与 56px 导航栏左端同心，收起时头像保持原位。 */
+		.nav-restore { inset: 5px auto auto 5px; }
+		.compact .site-nav {
+			clip-path: inset(5px calc(100% - 51px) 5px 5px round 23px);
+		}
 		.nav-links {
 			display: none;
 		}
