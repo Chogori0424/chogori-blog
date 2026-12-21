@@ -1,6 +1,6 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
-import { getReadingMinutes } from '../../consts';
+import { getReadingStats } from '../../consts';
 import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
@@ -25,9 +25,9 @@ interface Props {
 
 const { post, prev, next } = Astro.props;
 const { Content, headings } = await render(post);
-const readingMinutes = getReadingMinutes(post.body);
+const { readingMinutes, wordCount } = getReadingStats(post.body);
 ---
 
-<BlogPost {...post.data} headings={headings} readingMinutes={readingMinutes} prev={prev} next={next}>
+<BlogPost {...post.data} headings={headings} wordCount={wordCount} readingMinutes={readingMinutes} prev={prev} next={next}>
 	<Content />
 </BlogPost>

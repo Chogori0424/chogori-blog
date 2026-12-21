@@ -25,6 +25,7 @@ interface Props {
 	category?: string;
 	tags?: string[];
 	headings?: MarkdownHeading[];
+	wordCount?: number;
 	readingMinutes?: number;
 	prev?: NeighborPost;
 	next?: NeighborPost;
@@ -39,6 +40,7 @@ const {
 	category,
 	tags = [],
 	headings = [],
+	wordCount,
 	readingMinutes,
 	prev,
 	next,
@@ -315,7 +317,11 @@ const meta = category ? getCategoryByName(category) : undefined;
 						{AUTHOR_NAME}
 					</span>
 					<FormattedDate date={pubDate} />
-					{readingMinutes && <span>约 {readingMinutes} 分钟读完</span>}
+					{readingMinutes && (
+						<span style="white-space:nowrap">
+							{wordCount ? wordCount.toLocaleString('zh-CN') + ' 字 · ' : ''}约 {readingMinutes} 分钟读完
+						</span>
+					)}
 				</div>
 				{description && <p class="post-summary">{description}</p>}
 			</header>

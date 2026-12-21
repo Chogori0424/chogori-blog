@@ -75,12 +75,17 @@ export function getCategoryByName(name: string) {
 }
 
 /** 中文按每分钟约 400 字估算阅读时长，至少 1 分钟。 */
-export function getReadingMinutes(body = '') {
+export function getReadingStats(body = '') {
 	const text = body
+		.replace(/!?\[([^\]]*)\]\([^)]+\)/g, '$1')
 		.replace(/```[\s\S]*?```/g, ' ')
 		.replace(/<[^>]+>/g, ' ')
 		.replace(/[#>*_`\[\]()!-]/g, ' ');
 	const cjk = (text.match(/[一-鿿]/g) ?? []).length;
 	const words = (text.replace(/[一-鿿]/g, ' ').match(/[A-Za-z0-9]+/g) ?? []).length;
-	return Math.max(1, Math.round(cjk / 400 + words / 200));
+	return { wordCount: cjk + words, readingMinutes: Math.max(1, Math.round(cjk / 400 + words / 200)) };
+}
+
+export function getReadingMinutes(body = '') {
+	return getReadingStats(body).readingMinutes;
 }

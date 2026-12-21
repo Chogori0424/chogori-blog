@@ -474,3 +474,10 @@ Apple Music 拼接版比 CD 多 987,585 帧，按未取整的时长相减是 22.
 <li id="ref-42" style="display:grid;grid-template-columns:2.6em minmax(0,1fr);margin:0;padding:.72em 0;border-bottom:1px solid var(--color-border);scroll-margin-top:105px"><a style="text-decoration:none;font-variant-numeric:tabular-nums" href="#cite-42" title="返回正文引用处" aria-label="返回第 42 处引文">[42]</a><span>Apple Music 合作伙伴支持. <a href="https://itunespartner.apple.com/zh-cn/music/support/5217-delivering-apple-digital-masters" target="_blank" rel="noopener noreferrer">交付 Apple 数字母带</a> [EB/OL]. [2026-12-21].</span></li>
 <li id="ref-43" style="display:grid;grid-template-columns:2.6em minmax(0,1fr);margin:0;padding:.72em 0;border-bottom:1px solid var(--color-border);scroll-margin-top:105px"><a style="text-decoration:none;font-variant-numeric:tabular-nums" href="#cite-43" title="返回正文引用处" aria-label="返回第 43 处引文">[43]</a><span>Apple Newsroom. <a href="https://www.apple.com.cn/newsroom/2025/05/four-chinese-artists-explore-new-music-horizons-with-spatial-audio/" target="_blank" rel="noopener noreferrer">王璐与多位声音艺术家借助 Apple 工作流与空间音频，探索氛围音乐新境界</a> [EB/OL]. 2025-05，阮祥博工作室照片. [2026-12-21].</span></li>
 </ol>
+
+## 版本修订记录
+
+- **2026 年 12 月 21 日 · 第五版**　补测宇多田光《First Love》和陈奕迅《FEAR and DREAMS》。新增 7 首同规格对照，另列 35 首降采样结果，更新频谱图、复核包及订阅建议。
+- **2026 年 12 月 21 日 · 第四版**　按差异成因重排案例，复核 91 首三方共同样本，补充《等》的频段检查、个人 ABX 经历和实体唱片的收藏价值。
+- **2026 年 12 月 21 日 · 第二、三版**　加入八张专辑的逐轨与整碟比较，复查《山雀》的量化误差和《范特西》的 23 个异常采样值。
+- **2026 年 12 月 20 日 · 初版**　发布首批五张专辑的比较，补测《Titanic》1997 年原声版。
