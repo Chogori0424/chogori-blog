@@ -17,9 +17,12 @@ const links = [
 ---
 
 <header class="site-header" id="site-header">
-	<nav class="site-nav" data-liquid data-lens="nav-rim" aria-label="主导航">
+	<button class="nav-restore" data-liquid type="button" aria-label="展开主导航" aria-controls="site-nav" inert>
+		<span class="brand-avatar"><Avatar variant="site" alt="" /></span>
+	</button>
+	<nav id="site-nav" class="site-nav" data-liquid data-lens="nav-rim" aria-label="主导航">
 		<a class="site-brand" href="/">
-			<Avatar variant="site" />
+			<span class="brand-avatar"><Avatar variant="site" /></span>
 			<span>{SITE_TITLE}</span>
 		</a>
 		<div class="nav-links">
@@ -57,19 +60,43 @@ const links = [
 
 <script>
 	import '../lib/liquid';
-	const header = document.getElementById('site-header');
-	const menuButton = header?.querySelector<HTMLButtonElement>('.menu-button');
+	const header = document.getElementById('site-header')!;
+	const menuButton = header.querySelector<HTMLButtonElement>('.menu-button');
 	const menu = document.getElementById('mobile-menu');
 
-	// 滚动到正文时加深玻璃底色
-	const syncScrolled = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
+	const nav = document.getElementById('site-nav')!;
+	const restore = header.querySelector<HTMLButtonElement>('.nav-restore')!;
+	let lastY = 0;
+	let distance = 0;
+	const setCompact = (compact: boolean) => {
+		distance = 0;
+		if (nav.inert === compact) return;
+		header.classList.toggle('compact', compact);
+		nav.inert = compact;
+		restore.inert = !compact;
+	};
+	const syncScrolled = () => {
+		// 忽略触屏回弹，反向滚动后重新累计距离。
+		const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+		const delta = y - lastY;
+		lastY = y;
+		header.classList.toggle('is-scrolled', y > 24);
+		if (y < 72 || !menu?.hidden || nav.querySelector(':focus-visible')) return setCompact(false);
+		distance = distance * delta < 0 ? delta : distance + delta;
+		if (distance >= 48 && y > 112) setCompact(true);
+		if (distance <= -20) setCompact(false);
+	};
+	restore.addEventListener('click', (event) => {
+		setCompact(false);
+		if (event.detail === 0) nav.querySelector('a')?.focus({ preventScroll: true });
+	});
 	syncScrolled();
 	window.addEventListener('scroll', syncScrolled, { passive: true });
 
 	const setMenu = (open: boolean) => {
 		if (!menu || !menuButton) return;
 		menu.hidden = !open;
-		header?.classList.toggle('menu-open', open);
+		header.classList.toggle('menu-open', open);
 		menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
 		menuButton.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
 	};
@@ -82,7 +109,7 @@ const links = [
 		}
 	});
 	document.addEventListener('click', (event) => {
-		if (header && !header.contains(event.target as Node)) setMenu(false);
+		if (!header.contains(event.target as Node)) setMenu(false);
 	});
 </script>
 
@@ -90,10 +117,47 @@ const links = [
 	.site-header {
 		position: fixed;
 		top: 12px;
-		left: 50%;
+		left: max(12px, (100% - var(--content-width)) / 2);
 		z-index: 50;
 		width: min(var(--content-width), calc(100% - 24px));
-		transform: translateX(-50%);
+		transition: left .36s var(--ease-out);
+	}
+	.site-header.compact {
+		left: 12px;
+		pointer-events: none;
+	}
+	.nav-restore {
+		position: absolute;
+		inset: 0 auto auto 0;
+		display: grid;
+		place-items: center;
+		width: 46px;
+		height: 46px;
+		padding: 0;
+		border-radius: 50%;
+		cursor: pointer;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity .18s ease;
+	}
+	.compact .nav-restore {
+		opacity: 1;
+		pointer-events: auto;
+	}
+	.brand-avatar { position: relative; display: flex; }
+	.brand-avatar::after {
+		content: '';
+		position: absolute;
+		inset: -5px;
+		border-radius: 50%;
+		background: var(--reading-ring, transparent);
+		-webkit-mask: radial-gradient(closest-side, transparent 86%, black 90%);
+		mask: radial-gradient(closest-side, transparent 86%, black 90%);
+	}
+	.compact .site-nav {
+		clip-path: inset(0 calc(100% - 46px) 10px 0 round 24px);
+		opacity: 0;
+		transition-delay: 0s, .1s;
 	}
 	.site-nav {
 		display: grid;
@@ -103,7 +167,10 @@ const links = [
 		min-height: 56px;
 		padding: 6px 6px 6px 12px;
 		border-radius: var(--radius-pill);
+		clip-path: inset(-32px round 28px);
 		transition:
+			clip-path .32s var(--ease-out),
+			opacity .18s ease,
 			background-color 0.35s ease,
 			box-shadow 0.35s ease;
 	}
@@ -213,6 +280,8 @@ const links = [
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.site-header,
+		.site-nav,
+		.nav-restore,
 		.mobile-menu,
 		.menu-button path {
 			transition: none;

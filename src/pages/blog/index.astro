@@ -253,7 +253,8 @@ const usedCategories = BLOG_CATEGORIES.filter((category) =>
 			// 读取首页搜索框带过来的 ?q= 以及 ?category=
 			const params = new URLSearchParams(window.location.search);
 			if (input && params.get('q')) input.value = params.get('q') ?? '';
-			const initialCategory = params.get('category') ?? '';
+			const requested = params.get('category');
+			const initialCategory = requested === '音频设备' ? '听音随笔' : requested;
 			if (initialCategory && filters.some((button) => button.dataset.filter === initialCategory)) {
 				setCategory(initialCategory);
 			} else if (input?.value) {

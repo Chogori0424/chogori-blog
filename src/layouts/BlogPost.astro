@@ -1,6 +1,7 @@
 ---
 import { hasCover } from '../lib/cover';
 import type { ImageMetadata, MarkdownHeading } from 'astro';
+import ArticleToc from '../components/ArticleToc.astro';
 import Avatar from '../components/Avatar.astro';
 import BaseHead from '../components/BaseHead.astro';
 import PostCover from '../components/PostCover.astro';
@@ -8,7 +9,7 @@ import CodeCopy from '../components/CodeCopy.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { AUTHOR_NAME, getCategoryByName } from '../consts';
+import { AUTHOR_AVATAR, AUTHOR_NAME, getCategoryByName } from '../consts';
 
 interface NeighborPost {
 	title: string;
@@ -57,22 +58,6 @@ const meta = category ? getCategoryByName(category) : undefined;
 				max-width: 100%;
 				padding: 0;
 			}
-			.reading-progress {
-				position: fixed;
-				inset: 0 0 auto;
-				z-index: 60;
-				height: 3px;
-				pointer-events: none;
-			}
-			.reading-progress span {
-				display: block;
-				width: 100%;
-				height: 100%;
-				background: linear-gradient(90deg, var(--color-brand), #64d2ff);
-				transform: scaleX(0);
-				transform-origin: left;
-			}
-
 			.post-header {
 				display: flex;
 				max-width: 860px;
@@ -133,62 +118,16 @@ const meta = category ? getCategoryByName(category) : undefined;
 				margin: 0 auto;
 				padding: 24px 16px 80px;
 			}
-			.post-shell.has-toc {
-				grid-template-columns: minmax(0, 720px) minmax(220px, 260px);
-				align-items: start;
+			@media (min-width: 1081px) {
+				.post-shell.has-toc {
+					max-width: 1400px;
+					grid-template-columns: clamp(240px, 21vw, 280px) 720px 1fr;
+					column-gap: clamp(24px, 3vw, 44px);
+					align-items: start;
+				}
+				.has-toc .post-article { grid-column: 2; }
 			}
-			.post-article {
-				min-width: 0;
-			}
-
-			.table-of-contents {
-				position: sticky;
-				top: calc(var(--header-height) + 16px);
-				max-height: calc(100vh - var(--header-height) - 40px);
-				overflow: auto;
-				padding: 14px;
-				background: var(--color-bg-secondary);
-				border-radius: var(--radius-container);
-				font-size: 14px;
-				line-height: 1.5;
-			}
-			.toc-title {
-				padding: 2px 12px;
-				cursor: pointer;
-				color: var(--color-text-muted);
-				font-size: 13px;
-				font-weight: 600;
-			}
-			.table-of-contents nav { margin-top: 8px; }
-			.table-of-contents ol {
-				display: grid;
-				gap: 2px;
-				margin: 0;
-				padding: 0;
-				list-style: none;
-			}
-			.table-of-contents a {
-				display: block;
-				padding: 8px 12px;
-				border-radius: var(--radius-small);
-				color: var(--color-text-muted);
-				overflow-wrap: anywhere;
-				transition:
-					background-color 0.25s ease,
-					color 0.25s ease;
-			}
-			.table-of-contents a:hover {
-				color: var(--color-text);
-			}
-			.table-of-contents a.active {
-				background: color-mix(in srgb, var(--color-text) 7%, transparent);
-				color: var(--color-text);
-				font-weight: 500;
-			}
-			.table-of-contents .toc-depth-3 a {
-				padding-left: 24px;
-				font-size: 13px;
-			}
+			.post-article { min-width: 0; }
 
 			.prose {
 				color: var(--color-text);
@@ -330,18 +269,7 @@ const meta = category ? getCategoryByName(category) : undefined;
 			}
 
 			@media (max-width: 1080px) {
-				.post-shell,
-				.post-shell.has-toc {
-					grid-template-columns: minmax(0, 720px);
-					gap: 24px;
-					padding-top: 12px;
-				}
-				.table-of-contents {
-					position: static;
-					order: -1;
-					max-height: none;
-					padding: 10px 6px;
-				}
+				.post-shell { padding-top: 12px; }
 			}
 			@media (max-width: 720px) {
 				.post-header {
@@ -368,7 +296,6 @@ const meta = category ? getCategoryByName(category) : undefined;
 	</head>
 
 	<body>
-		<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
 		<Header />
 		<main>
 			<header class="post-header">
@@ -381,7 +308,12 @@ const meta = category ? getCategoryByName(category) : undefined;
 				}
 				<h1 class="rise d1">{title}</h1>
 				<div class="post-meta rise d2">
-					<span class="post-author"><Avatar variant="hero" loading="lazy" fetchpriority="auto" />{AUTHOR_NAME}</span>
+					<span class="post-author">
+						<a href={AUTHOR_AVATAR} target="_blank" rel="noopener" aria-label="在新标签页查看头像原图">
+							<Avatar variant="hero" loading="lazy" fetchpriority="auto" />
+						</a>
+						{AUTHOR_NAME}
+					</span>
 					<FormattedDate date={pubDate} />
 					{readingMinutes && <span>约 {readingMinutes} 分钟读完</span>}
 				</div>
@@ -428,93 +360,33 @@ const meta = category ? getCategoryByName(category) : undefined;
 						}
 					</footer>
 				</article>
-				{
-					showToc && (
-						<details class="table-of-contents">
-							<summary class="toc-title">本文目录</summary>
-							<nav aria-label="文章目录">
-								<ol>
-									{tocHeadings.map((heading) => (
-										<li class={`toc-depth-${heading.depth}`}>
-											<a href={`#${heading.slug}`}>{heading.text}</a>
-										</li>
-									))}
-								</ol>
-							</nav>
-						</details>
-					)
-				}
+				{showToc && <ArticleToc headings={tocHeadings} />}
 			</div>
 			<CodeCopy />
 		</main>
 		<Footer />
 
 		<script>
-			// 仅在跨越断点时重设开合状态，避免触屏滚动或窗口微调打断阅读。
-			const toc = document.querySelector<HTMLDetailsElement>('.table-of-contents');
-			const wide = matchMedia('(min-width: 1081px)');
-			if (toc) {
-				const syncToc = () => { toc.open = wide.matches; };
-				syncToc();
-				wide.addEventListener('change', syncToc);
+			const header = document.getElementById('site-header')!;
+			const article = document.querySelector<HTMLElement>('.prose')!;
+			const label = document.querySelector('.article-toc .percent');
+			let previous = -1;
+			function updateProgress() {
+				const rect = article.getBoundingClientRect();
+				const start = Math.max(0, rect.top + scrollY - 92);
+				const end = rect.bottom + scrollY - innerHeight;
+				const fraction = (scrollY - start) / Math.max(1, end - start);
+				const percent = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
+				if (previous === percent) return;
+				previous = percent;
+				header.style.setProperty('--reading-ring',
+					`conic-gradient(var(--color-brand) ${percent}%, var(--color-border) 0)`);
+				if (label) label.textContent = percent + '%';
 			}
-
-			// 阅读进度条
-			const bar = document.getElementById('reading-progress-bar');
-			const article = document.querySelector<HTMLElement>('.post-article');
-			if (bar && article) {
-				let ticking = false;
-				const update = () => {
-					const rect = article.getBoundingClientRect();
-					const total = rect.height - window.innerHeight * 0.6;
-					const progress = Math.min(1, Math.max(0, -rect.top / Math.max(total, 1)));
-					bar.style.transform = `scaleX(${progress})`;
-					ticking = false;
-				};
-				window.addEventListener(
-					'scroll',
-					() => {
-						if (!ticking) {
-							ticking = true;
-							requestAnimationFrame(update);
-						}
-					},
-					{ passive: true },
-				);
-				toc?.addEventListener('toggle', update);
-				window.addEventListener('resize', update);
-				update();
-			}
-
-			// 目录高亮当前阅读的小节
-			const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.table-of-contents a'));
-			if (tocLinks.length && 'IntersectionObserver' in window) {
-				const byId = new Map(tocLinks.map((link) => [decodeURIComponent(link.hash.slice(1)), link]));
-				const visible = new Set<string>();
-				const headings = Array.from(byId.keys())
-					.map((id) => document.getElementById(id))
-					.filter((el): el is HTMLElement => Boolean(el));
-				const setActive = (id: string) => {
-					tocLinks.forEach((link) => {
-						const active = byId.get(id) === link;
-						link.classList.toggle('active', active);
-						if (active) link.setAttribute('aria-current', 'true');
-						else link.removeAttribute('aria-current');
-					});
-				};
-				const observer = new IntersectionObserver(
-					(entries) => {
-						entries.forEach((entry) => {
-							if (entry.isIntersecting) visible.add(entry.target.id);
-							else visible.delete(entry.target.id);
-						});
-						const first = headings.find((heading) => visible.has(heading.id));
-						if (first) setActive(first.id);
-					},
-					{ rootMargin: '-80px 0px -65% 0px' },
-				);
-				headings.forEach((heading) => observer.observe(heading));
-			}
+			window.addEventListener('scroll', updateProgress, { passive: true });
+			window.addEventListener('resize', updateProgress);
+			new ResizeObserver(updateProgress).observe(article);
+			updateProgress();
 		</script>
 	</body>
 </html>

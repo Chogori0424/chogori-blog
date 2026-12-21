@@ -6,7 +6,7 @@ export const SITE_TAGLINE = '把零散的折腾，整理成能长期复用的资
 export const SITE_URL = 'https://chogori.xyz';
 export const AUTHOR_NAME = 'Chogori Lee';
 export const AUTHOR_ROLE = '模具注塑工艺工程师';
-export const AUTHOR_AVATAR = '/images/avatar.svg';
+export const AUTHOR_AVATAR = '/images/avatar.png';
 // 分享卡片继续使用位图，兼容不解析 SVG 的客户端。
 export const SITE_IMAGE = '/images/avatar.webp';
 /**
@@ -45,9 +45,9 @@ export const BLOG_CATEGORIES = [
 		gradient: ['#ffb340', '#ff8a00'],
 	},
 	{
-		name: '音频设备',
+		name: '听音随笔',
 		slug: 'audio-gear',
-		description: '耳机、播放器、桌面链路和个人听感记录。',
+		description: '聊聊耳机和播放器，比较不同版本的音源，记下自己的听感。',
 		icon: 'headphones',
 		gradient: ['#ff6482', '#ff2d55'],
 	},

@@ -1,0 +1,197 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+let section = 0;
+let subsection = 0;
+const items = Astro.props.headings.map(({ depth, slug, text }) => {
+	// 保留从 0 开始的章节编号，并统一目录中手写的中文序号和数字序号。
+	if (depth === 2) {
+		const prefix = text.match(/^(?:(\d+)[.、]\s+|[一二三四五六七八九十百]+、\s*)/);
+		section = prefix?.[1] ? Number(prefix[1]) : section + 1;
+		subsection = 0;
+		return { depth, slug, number: String(section), title: text.slice(prefix?.[0].length ?? 0) };
+	}
+	const prefix = text.match(/^\d+\.(\d+)[.、]?\s+/);
+	subsection = prefix ? Number(prefix[1]) : subsection + 1;
+	return { depth, slug, number: `${section}.${subsection}`, title: text.slice(prefix?.[0].length ?? 0) };
+});
+---
+
+<details class="article-toc">
+	<summary aria-label="本文目录">
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+			<path d="M4 5h.2M4 12h.2M4 19h.2M9 5h11M9 12h11M9 19h11" />
+		</svg>
+		<span>本文目录</span>
+		<span class="percent">0%</span>
+	</summary>
+	<nav aria-label="文章目录">
+		<ol>
+			{items.map(({ depth, slug, number, title }) => (
+				<li class:list={{ subsection: depth === 3 }}>
+					<a href={`#${slug}`}><span>{number}</span>{title}</a>
+				</li>
+			))}
+		</ol>
+	</nav>
+</details>
+
+<style>
+	.article-toc {
+		position: sticky;
+		top: calc(var(--header-height) + 12px);
+		grid-area: 1 / 1;
+		min-width: 0;
+		border-radius: 20px;
+		background: var(--color-bg-secondary);
+		font-size: 14px;
+		line-height: 1.5;
+	}
+	summary {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 14px 18px;
+		cursor: pointer;
+		font-weight: 600;
+		list-style: none;
+	}
+	summary::-webkit-details-marker { display: none; }
+	.percent {
+		margin-left: auto;
+		color: var(--color-link);
+		font-size: 13px;
+		font-variant-numeric: tabular-nums;
+	}
+	nav {
+		max-height: calc(100dvh - var(--header-height) - 90px);
+		overflow-y: auto;
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-scrollbar-thumb) transparent;
+		padding: 0 8px 10px;
+	}
+	@media (min-width: 1081px) {
+		:global(body:has(#tiantian:not([hidden]))) nav {
+			max-height: max(100px, calc(100dvh - var(--header-height) - 230px));
+		}
+	}
+	ol { margin: 0; padding: 0; list-style: none; }
+	a {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		padding: 8px 10px;
+		border-radius: var(--radius-small);
+		color: var(--color-text-secondary);
+		overflow-wrap: anywhere;
+	}
+	a span {
+		flex: none;
+		font-size: 12px;
+		font-variant-numeric: tabular-nums;
+		color: var(--color-text-muted);
+	}
+	.subsection a { padding-left: 22px; font-size: 13px; color: var(--color-text-muted); }
+	.article-toc a:hover { background: var(--color-bg-hover); color: var(--color-text); }
+	.article-toc a[aria-current], a[aria-current] span {
+		color: var(--color-link);
+		font-weight: 600;
+	}
+	a[aria-current] { background: color-mix(in srgb, var(--color-brand) 12%, transparent); }
+
+	@media (max-width: 1080px) {
+		.article-toc {
+			position: fixed;
+			inset: auto 24px calc(90px + env(safe-area-inset-bottom)) auto;
+			z-index: 51;
+			border-radius: 24px;
+			background: color-mix(in srgb, var(--color-bg-secondary) 92%, transparent);
+			-webkit-backdrop-filter: blur(20px);
+			backdrop-filter: blur(20px);
+			box-shadow: var(--card-shadow-hover), inset 0 0 0 1px var(--color-card-border);
+		}
+		.article-toc[open] { width: min(380px, 100% - 32px); }
+		summary { height: 46px; padding: 0 14px; }
+		.article-toc:not([open]) summary span:first-of-type { display: none; }
+		.article-toc:not([open]) summary {
+			width: 46px;
+			height: 54px;
+			padding: 0;
+			flex-direction: column;
+			justify-content: center;
+			gap: 1px;
+		}
+		.article-toc:not([open]) .percent { margin: 0; font-size: 11px; }
+		.article-toc[open] svg { display: none; }
+		.article-toc[open] summary::after {
+			content: '×';
+			font-size: 20px;
+			font-weight: 400;
+			color: var(--color-text-muted);
+		}
+		.article-toc[open] nav {
+			max-height: min(55dvh, 100dvh - 230px);
+			overscroll-behavior: contain;
+		}
+		a { min-height: 44px; padding-block: 12px; }
+	}
+	@media (max-width: 720px) {
+		.article-toc { right: 16px; bottom: calc(76px + env(safe-area-inset-bottom)); }
+		summary { height: 44px; }
+		.article-toc:not([open]) summary { width: 44px; }
+	}
+</style>
+
+<script>
+	const toc = document.querySelector<HTMLDetailsElement>('.article-toc')!;
+	const wide = matchMedia('(min-width: 1081px)');
+	const syncLayout = () => { toc.open = wide.matches; };
+	syncLayout();
+	wide.addEventListener('change', syncLayout);
+	document.addEventListener('click', (event) => {
+		if (!wide.matches && event.target instanceof Element &&
+			(!toc.contains(event.target) || event.target.closest('a'))) toc.open = false;
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && toc.open && !wide.matches) {
+			toc.open = false;
+			toc.querySelector('summary')?.focus({ preventScroll: true });
+		}
+	});
+
+	const panel = toc.querySelector('nav')!;
+	const entries = Array.from(panel.querySelectorAll('a'), link => ({
+		link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1))),
+	}));
+	let current: HTMLAnchorElement | undefined;
+	function revealCurrent() {
+		if (!toc.open || !current) return;
+		const box = panel.getBoundingClientRect();
+		const item = current.getBoundingClientRect();
+		if (item.top < box.top || item.bottom > box.bottom) {
+			panel.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+		}
+	}
+	function highlight() {
+		const line = Math.max(96, innerHeight * .22);
+		let next;
+		for (const { link, heading } of entries) {
+			if (!heading) continue;
+			if (heading.getBoundingClientRect().top > line) break;
+			next = link;
+		}
+		if (next === current) return;
+		current?.removeAttribute('aria-current');
+		current = next;
+		current?.setAttribute('aria-current', 'location');
+		revealCurrent();
+	}
+	toc.addEventListener('toggle', revealCurrent);
+	window.addEventListener('scroll', highlight, { passive: true });
+	window.addEventListener('resize', highlight);
+	highlight();
+</script>

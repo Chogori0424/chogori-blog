@@ -78,7 +78,7 @@ const imageURL = new URL(typeof image === 'string' ? image : image.src, siteURL)
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-v2.png" />
 <link rel="manifest" href="/site.webmanifest?v=20260513-shortcut-v2" />
-<link rel="preload" as="image" href={AUTHOR_AVATAR} type="image/svg+xml" fetchpriority="high" />
+<link rel="preload" as="image" href={AUTHOR_AVATAR} type="image/png" fetchpriority="high" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('/rss.xml', siteURL)} />
 <meta name="generator" content={Astro.generator} />
