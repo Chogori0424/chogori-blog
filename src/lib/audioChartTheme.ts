@@ -1,56 +1,53 @@
-// WebKit 的外链 SVG 可能始终跟随系统主题。只在站点配色与系统不同时
-// 覆盖图内媒体查询，保留原始频谱、下载链接和图片懒加载。
-const chart = 'img[src^="/uploads/cd-qq-apple-lossless/charts/"], img[src^="/_astro/cd-qq-apple-lossless."]';
-const system = matchMedia('(prefers-color-scheme: dark)');
+// SVG 作为外链图片时，部分浏览器仍按系统主题绘制。为每张已加载的图
+// 保留两个稳定地址，避免切换时撤销仍在解码的图片。页面卸载时浏览器释放它们。
 const root = document.documentElement;
-const overrides = new Map<string, Promise<string>>();
-const original = new WeakMap<HTMLImageElement, string>();
+const chart = /^\/(uploads\/cd-qq-apple-lossless\/charts\/|_astro\/cd-qq-apple-lossless\.)[^/]+\.svg$/;
+const sources = new Map<string, string>();
+const variants = new Map<string, Promise<{ light: string; dark: string }>>();
 
-function needsOverride() {
-	return (root.dataset.theme === 'dark') !== system.matches;
+async function prepare(src: string) {
+	const response = await fetch(src, { cache: 'force-cache' });
+	if (!response.ok) throw new Error('无法读取图表');
+	const svg = await response.text();
+	// 只替换样式区，两个主题共享后面的频谱和封面数据。
+	const split = svg.lastIndexOf('</style>') + '</style>'.length;
+	const body = new Blob([svg.slice(split)]);
+	const make = (media: string) => {
+		const head = svg.slice(0, split).replaceAll('@media (prefers-color-scheme: dark)', '@media ' + media);
+		const url = URL.createObjectURL(new Blob([head, body], { type: 'image/svg+xml' }));
+		sources.set(url, src);
+		return url;
+	};
+	return { light: make('not all'), dark: make('all') };
 }
-
-const webkit = navigator.vendor.startsWith('Apple');
 
 export async function syncAudioChart(image: HTMLImageElement) {
-	if (!webkit) return;
-	const src = original.get(image) || image.src;
+	const src = sources.get(image.src) || image.src;
+	if (!src) return;
 	const url = new URL(src);
-	if (url.origin !== location.origin || !/^\/(uploads\/cd-qq-apple-lossless\/charts\/|_astro\/cd-qq-apple-lossless\.)[^/]+\.svg$/.test(url.pathname)) return;
-	original.set(image, src);
-	if (!needsOverride()) {
-		if (image.src !== src) image.src = src;
-		return;
+	if (url.origin !== location.origin || !chart.test(url.pathname)) return;
+	if (!variants.has(src)) variants.set(src, prepare(src));
+	try {
+		const pair = await variants.get(src);
+		// 等待期间可能已经多次切换主题，或预览已翻到另一张图。
+		if (!pair || (sources.get(image.src) || image.src) !== src) return;
+		const next = root.dataset.theme === 'dark' ? pair.dark : pair.light;
+		if (image.src !== next) image.src = next;
+	} catch {
+		// 保留原始 SVG，下次切换时重试。
+		variants.delete(src);
 	}
-	if (!overrides.has(src)) {
-		const media = root.dataset.theme === 'dark' ? 'all' : 'not all';
-		overrides.set(src, fetch(src, { cache: 'force-cache' }).then(async response => {
-			if (!response.ok) throw new Error('无法读取图表');
-			const svg = (await response.text()).replaceAll('@media (prefers-color-scheme: dark)', '@media ' + media);
-			return URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-		}).catch(() => {
-			overrides.delete(src);
-			return src;
-		}));
-	}
-	const pending = overrides.get(src);
-	const result = await pending;
-	if (result && pending === overrides.get(src) && image.src !== result) image.src = result;
 }
 
-if (webkit && document.querySelector(chart)) {
-	const images = [...document.querySelectorAll<HTMLImageElement>(chart)];
+const images = [...document.images].filter(img => img.src && chart.test(new URL(img.src).pathname));
+if (images.length) {
 	const refresh = () => {
-		for (const url of overrides.values()) void url.then(value => URL.revokeObjectURL(value));
-		overrides.clear();
-		for (const img of images) if (img.complete) void syncAudioChart(img);
+		for (const img of images) {
+			if (img.complete || sources.has(img.src) || variants.has(img.src)) void syncAudioChart(img);
+		}
 		document.querySelectorAll<HTMLImageElement>('.pswp img').forEach(syncAudioChart);
 	};
-	document.addEventListener('load', event => {
-		const img = event.target;
-		if (img instanceof HTMLImageElement && (img.matches(chart) || img.closest('.pswp'))) void syncAudioChart(img);
-	}, true);
+	for (const img of images) img.addEventListener('load', () => void syncAudioChart(img));
 	new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-	system.addEventListener('change', refresh);
 	refresh();
 }
