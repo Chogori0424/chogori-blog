@@ -7,6 +7,7 @@
  */
 
 :root {
+	--glass-floating-shadow: var(--card-shadow-hover), inset 0 0 0 1px var(--color-card-border);
 	--glass-blur: blur(28px) saturate(145%);
 	--glass-panel: linear-gradient(135deg, #74baff12, transparent 65%),
 		color-mix(in srgb, var(--color-bg-secondary) 68%, transparent);
