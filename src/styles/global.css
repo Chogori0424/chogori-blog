@@ -610,6 +610,7 @@ a.tag:hover {
 .photo-trigger { cursor: zoom-in; }
 .post-card .cover:has(.photo-trigger) { position: relative; z-index: 1; }
 html.preview-open { overflow: hidden; }
+html.has-scrollbar { scrollbar-gutter: stable; }
 .pswp { color-scheme: dark; --pswp-bg: #06070a; }
 .pswp img { border-radius: 0; }
 .pswp .pswp__button {

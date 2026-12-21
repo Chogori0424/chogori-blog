@@ -1,6 +1,9 @@
 import 'photoswipe/style.css';
 
 type Photo = { image: HTMLImageElement; src: string };
+// 保留已有滚动条的槽位，避免开关预览时连带改变 vw 布局。
+const root = document.documentElement;
+if (root.clientWidth < window.innerWidth) root.classList.add('has-scrollbar');
 const photos: Photo[] = [];
 let busy = false;
 

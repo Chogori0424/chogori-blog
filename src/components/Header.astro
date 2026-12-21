@@ -67,7 +67,7 @@ const links = [
 	const restore = header.querySelector<HTMLButtonElement>('.nav-restore')!;
 	const brand = nav.querySelector<HTMLElement>('.site-brand')!;
 	const topInset = 24;
-	const collapseAfter = 80;
+	const collapseAfter = 120;
 	const expandAfter = 40;
 	let compact = false;
 	let lastY = 0;
@@ -78,10 +78,14 @@ const links = [
 		movement = 0;
 		header.classList.remove('pulling');
 	};
+	const alignCompact = () => {
+		if (compact) header.style.setProperty('--compact-offset', (12 - header.offsetLeft) + 'px');
+	};
 	const setCompact = (next: boolean) => {
 		resetGesture();
 		if (next === compact) return;
 		compact = next;
+		alignCompact();
 		header.classList.toggle('compact', compact);
 		nav.inert = compact;
 		restore.inert = !compact;
@@ -117,6 +121,7 @@ const links = [
 	nav.addEventListener('focusin', () => {
 		if (nav.querySelector(':focus-visible')) expand();
 	});
+	window.addEventListener('resize', alignCompact);
 	syncScrolled();
 	window.addEventListener('scroll', syncScrolled, { passive: true });
 
@@ -153,7 +158,7 @@ const links = [
 		transition: transform 190ms cubic-bezier(.2,.8,.25,1);
 	}
 	.site-header.compact {
-		transform: translateX(min(0px, 12px - (100vw - var(--content-width)) / 2));
+		transform: translateX(var(--compact-offset));
 	}
 	.nav-restore {
 		position: absolute;
