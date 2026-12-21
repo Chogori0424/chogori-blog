@@ -134,11 +134,13 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 ### 《First Love》｜四亿多个采样值，一个都不差
 
+<figure style="float:right;width:clamp(104px,27%,180px);margin:.32em 0 .6em 1.2em"><a href="/uploads/cd-qq-apple-lossless/first-love-cover.jpg"><img src="/uploads/cd-qq-apple-lossless/first-love-cover.jpg" width="520" height="520" alt="宇多田光《First Love》专辑封面" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"/></a><figcaption style="font-size:.76em;text-align:center;line-height:1.5;margin-top:.5em;white-space:normal;overflow-wrap:anywhere;text-wrap:balance">宇多田光<br>《First Love》</figcaption></figure>
+
 测完陶喆和王菲，我一度怀疑，两家平台收到高解析文件后，会不会各自再调一次音量？宇多田光给了我一个可以直接检验这个猜想的机会。Apple Music 的专辑名写着 Remastered 2014，QQ 音乐写着 15th Anniversary Edition。前者十一首都是 24 bit / 96 kHz，后者只有七首达到这个规格。
 
 从第二轨《Movin’ On Without You》到第六轨《Time Will Tell》，加上第九轨《Another Chance》和第十一轨《Give Me A Reason》，我把两边解码后的左右声道从第一帧一直减到最后一帧。**七首共 409,422,014 个采样值，差值全是零。** 不用移起点、不用调音量、不用重采样，连静音和最低有效位也都相同。逐曲 PCM 的 SHA-256 校验值同样吻合。
 
-<figure><a href="/uploads/cd-qq-apple-lossless/first-love.png"><img loading="lazy" style="width:100%;height:auto" src="/uploads/cd-qq-apple-lossless/first-love.png" alt="《First Love》同名曲。两图使用相同色阶，逐样本相减才确认整轨相同。"></a><figcaption><strong>图 6</strong>　《First Love》同名曲。两图使用相同色阶，逐样本相减才确认整轨相同。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a style="display:block" href="/uploads/cd-qq-apple-lossless/first-love.png"><img width="1595" height="913" loading="lazy" style="display:block;width:100%;height:auto" src="/uploads/cd-qq-apple-lossless/first-love.png" alt="《First Love》同名曲。两图使用相同色阶，逐样本相减才确认整轨相同。"></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 6</strong>　《First Love》同名曲。两图使用相同色阶，逐样本相减才确认整轨相同。</figcaption></figure>
 
 这七首把我最初的猜想说清楚了一半。**即使在 24 bit / 96 kHz，两家也能交付完全相同的数字音频。** 至少对这七首，换平台不会多出一个细节，也没有证据支持两家必然施加不同增益。至于唱片公司交给两家的源文件、标签和封装是否相同，光看解码结果还回答不了。再回头看下面两张新作，QQ 版都更响就更值得按专辑追查了。
 
@@ -146,7 +148,7 @@ QQ 音乐与 Apple Music 共配成 **144 对**。前两批 102 对保留原口�
 
 剩下的《Automatic》《Never Let Go》《B & C》和《Interlude》，QQ 都是 24 bit / 48 kHz。我用 SoXR 的 VHQ 模式，把 Apple Music 的 96 kHz 副本转换到 48 kHz。先用抗混叠低通滤波器衰减接近和超过新频带上限的成分，再按每秒 48,000 帧输出。这样做是为了避免高频折回低频。**削顶是把超过振幅上限的波峰截平。这一步没有设置削顶或限幅，也没有直接隔一个点丢一个点。**
 
-<figure><a href="/uploads/cd-qq-apple-lossless/automatic.png"><img loading="lazy" style="width:100%;height:auto" src="/uploads/cd-qq-apple-lossless/automatic.png" alt="《Automatic》原始文件。灰色区超出 48 kHz 采样率能表示的频带，不能据此判断音量。"></a><figcaption><strong>图 7</strong>　《Automatic》原始文件。灰色区超出 48 kHz 采样率能表示的频带，不能据此判断音量。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a style="display:block" href="/uploads/cd-qq-apple-lossless/automatic.png"><img width="1595" height="913" loading="lazy" style="display:block;width:100%;height:auto" src="/uploads/cd-qq-apple-lossless/automatic.png" alt="《Automatic》原始文件。右图上半部留空的区域超出 48 kHz 采样率能表示的频带，不能据此判断音量。"></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 7</strong>　《Automatic》原始文件。右图上半部留空的区域超出 48 kHz 采样率能表示的频带，不能据此判断音量。</figcaption></figure>
 
 转换用双精度浮点计算，结果暂存为单精度浮点，随后用双精度与 QQ 解码数据比较，没有再量化回 24 bit。四首都在零偏移处对齐，调平后全曲相对残差为 −77.73 至 −61.17 dB。每首抽取 96 个 0.1 秒窗口，各曲抽样残差能量都有 99.998% 以上落在 20–24 kHz。滤波器选得不同，这一带的结果也会变。因此这四首只说明转换后有多接近，不参与原始 PCM 一致性统计。
 
@@ -228,9 +230,11 @@ Apple Music 的 24 bit 版相对 CD 提前 317 帧，十首调平后均有残差
 
 ### 《FEAR and DREAMS》｜两套采样率，整场还能对上吗？
 
+<figure style="float:right;width:clamp(104px,27%,180px);margin:.32em 0 .6em 1.2em"><a href="/uploads/cd-qq-apple-lossless/fear-dreams-cover.jpg"><img src="/uploads/cd-qq-apple-lossless/fear-dreams-cover.jpg" width="520" height="520" alt="陈奕迅《FEAR and DREAMS》专辑封面" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"/></a><figcaption style="font-size:.76em;text-align:center;line-height:1.5;margin-top:.5em;white-space:normal;overflow-wrap:anywhere;text-wrap:balance">陈奕迅<br>《FEAR and DREAMS》</figcaption></figure>
+
 陈奕迅这场演唱会恰好把《Automatic》的问题延长到了两碟。31 首都是 Apple Music 24 bit / 96 kHz、QQ 音乐 24 bit / 48 kHz。QQ 文件没有轨号，我按歌名和时长配对，按 Apple Music 的 16 轨、15 轨分碟，沿用上面的逐轨降采样方法，保留所有过场。
 
-<figure><a href="/uploads/cd-qq-apple-lossless/fear-dreams.png"><img loading="lazy" style="width:100%;height:auto" src="/uploads/cd-qq-apple-lossless/fear-dreams.png" alt="《人神斗》两版原始时频图。下面的数值来自统一到 48 kHz 后的比较。"></a><figcaption><strong>图 13</strong>　《人神斗》两版原始时频图。下面的数值来自统一到 48 kHz 后的比较。</figcaption></figure>
+<figure style="clear:both;margin:1.3em 0 1.8em;width:100%"><a style="display:block" href="/uploads/cd-qq-apple-lossless/fear-dreams.png"><img width="1595" height="913" loading="lazy" style="display:block;width:100%;height:auto" src="/uploads/cd-qq-apple-lossless/fear-dreams.png" alt="《人神斗》两版原始时频图。下方是统一至 48 kHz 后的逐轨残差，橙线为分碟处。"></a><figcaption style="margin:.64em 0 0;font-size:.84em;line-height:1.65;opacity:.85"><strong>图 13</strong>　《人神斗》两版原始时频图。下方是统一至 48 kHz 后的逐轨残差，橙线为分碟处。</figcaption></figure>
 
 **31 首原始时长逐首相同，转换后全部零偏移，拟合电平差均小于 0.000001 dB。** 两碟拼接后，相对残差分别为 −87.88 和 −83.65 dB。我又在 29 个曲间切点前后各取一个窗口，按零偏移复核，没发现随曲序累积的错位。两份现场录音的时间关系很接近，但我无法据此推断 QQ 是从哪一份文件降采样的。换到张学友的现场，情形就变了。
 
