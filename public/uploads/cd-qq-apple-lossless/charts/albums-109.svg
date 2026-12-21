@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fd-chart" width="2400" height="2300"
+ viewBox="0 0 2400 2300" role="img" aria-label="QQ 音乐 × Apple Music · 109 首按专辑对照">
+<title>QQ 音乐 × Apple Music · 109 首按专辑对照</title>
+<style>
+.fd-chart { --fd0:#FFFFFF;--fd1:#E7EEF7;--fd2:#C9D6E6;--fd3:#132138;--fd4:#41546D;--fd5:#BBCBDE;--fd6:#007A68;--fd7:#995300;--fd8:#52647D;--fd9:#D9E4F1;--fd10:#5E799B22; font-family:"Hiragino Sans GB","PingFang SC","Microsoft YaHei",sans-serif }
+@media (prefers-color-scheme: dark) { .fd-chart { --fd0:#0B101B;--fd1:#121A2A;--fd2:#2A374B;--fd3:#F2F6FC;--fd4:#AABBD1;--fd5:#41536C;--fd6:#60DFBF;--fd7:#FFC177;--fd8:#8292AB;--fd9:#172235;--fd10:#8AA7CE24 } }
+[data-theme="dark"] .fd-chart, .fd-chart[data-theme="dark"] { --fd0:#0B101B;--fd1:#121A2A;--fd2:#2A374B;--fd3:#F2F6FC;--fd4:#AABBD1;--fd5:#41536C;--fd6:#60DFBF;--fd7:#FFC177;--fd8:#8292AB;--fd9:#172235;--fd10:#8AA7CE24 }
+[data-theme="light"] .fd-chart, .fd-chart[data-theme="light"] { --fd0:#FFFFFF;--fd1:#E7EEF7;--fd2:#C9D6E6;--fd3:#132138;--fd4:#41546D;--fd5:#BBCBDE;--fd6:#007A68;--fd7:#995300;--fd8:#52647D;--fd9:#D9E4F1;--fd10:#5E799B22 }
+</style>
+<defs>
+<symbol id="fd-am" viewBox="191 133 559 753"><path fill="currentColor" fill-rule="evenodd" d="M749.556 167.506c0-1.603 0-3.206-.01-4.805a198 198 0 0 0-.056-4.03c-.075-2.914-.239-5.823-.733-8.56-.5-2.776-1.318-5.239-2.607-7.472-1.267-2.195-2.923-4.032-4.898-5.438s-4.253-2.368-6.742-2.847c-2.532-.486-5.126-.452-7.914-.017-2.747.43-5.55 1.228-8.329 2.112-1.275.405-2.55.831-3.825 1.266-1.514.515-3.029 1.04-4.543 1.565L393.61 248.897v.002l-3.45 1.196c-1.049.363-2.097.726-3.145 1.097-.883.311-1.766.628-2.649.959-1.923.722-3.864 1.514-5.766 2.535a28.4 28.4 0 0 0-5.479 3.81 31 31 0 0 0-4.667 5.207 31 31 0 0 0-3.39 6.115 28.4 28.4 0 0 0-1.806 6.424c-.342 2.132-.455 4.225-.507 6.279q-.034 1.413-.04 2.816-.007 1.667-.006 3.331v6.956l.012 378.463c-.022.78-.07 1.71-.237 2.654-.16.89-.42 1.714-.791 2.512a11.3 11.3 0 0 1-1.458 2.322 12 12 0 0 1-2.042 1.984c-.751.58-1.56 1.071-2.475 1.48-5.695 2.552-36.176 6.55-43.193 7.776-21.568 3.777-64.568 17.681-93.955 49.992-29.296 36.212-32.519 74.527-20.845 101.727 13.445 31.32 49.718 47.12 93.564 37.816 60.863-12.91 93.287-49.413 108.187-83.022 12.996-29.31 10.27-78.35 10.27-89.856l-.03-257.639q-.001-1.076.004-2.155.003-.907.025-1.822c.033-1.329.106-2.683.328-4.062.224-1.4.59-2.756 1.167-4.157a20 20 0 0 1 2.193-3.956 20 20 0 0 1 3.02-3.368 18.4 18.4 0 0 1 3.545-2.465c1.23-.661 2.486-1.174 3.73-1.64q.856-.32 1.714-.622 1.017-.358 2.034-.709l252.847-87.639q1.272-.442 2.543-.876 1.071-.367 2.142-.71c1.556-.494 3.125-.94 4.663-1.181 1.56-.244 3.012-.263 4.43.01a9.6 9.6 0 0 1 3.77 1.593 9.6 9.6 0 0 1 2.739 3.045c.72 1.25 1.176 2.629 1.455 4.183.275 1.532.365 3.162.405 4.793.02.75.026 1.502.03 2.256q.005 1.344.002 2.69l-.204 201.208c-.025.783-.07 1.71-.24 2.654a10 10 0 0 1-.791 2.512 11 11 0 0 1-1.459 2.322 12.4 12.4 0 0 1-2.038 1.986 12.3 12.3 0 0 1-2.475 1.477c-5.694 2.552-36.175 6.551-43.197 7.78-21.567 3.773-64.567 17.677-93.95 49.988-29.3 36.216-32.523 74.527-20.846 101.727 13.445 31.32 49.715 47.12 93.564 37.82 60.86-12.913 93.284-49.417 108.183-83.025 12.997-29.311 10.274-78.352 10.274-89.854z"/></symbol>
+<symbol id="fd-qq" viewBox="0 0 92 92"><image href="data:image/png;base64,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" width="92" height="92"/></symbol>
+<clipPath id="fd-cover"><rect x="112" y="40" width="144" height="144" rx="18"/></clipPath>
+<pattern id="fd-stripe" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M0 24L24 0" stroke="var(--fd10)" stroke-width="2"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="var(--fd0)"/>
+<desc>整轨相同、仅偏移或补零、仍有差异。活出生命 Live：24、0、1。STUPID POP SONGS：0、0、15。橄榄树：12、0、0。The Joshua Tree：0、0、11。浮躁：10、0、0。范特西：0、0、10。The Key：1、7、0。是名王菲：0、0、8。First Love：7、0、0。山丘：0、1、0。Titanic：1、0、0。Abbey Road：0、0、1</desc>
+<style>
+.fd-chart { --offset:#4868CC; --difference:#C26812 }
+@media (prefers-color-scheme: dark) { .fd-chart { --offset:#9DB5FF; --difference:#FFC173 } }
+</style>
+<rect x="8" y="8" width="2384" height="2284" rx="28" fill="var(--fd1)" stroke="var(--fd2)"/>
+<use href="#fd-qq" x="88" y="106.0" width="78" height="78"/>
+<text x="179" y="172" text-anchor="start" font-size="76" font-weight="700" fill="var(--fd3)">QQ 音乐</text>
+<text x="540" y="168" text-anchor="middle" font-size="64" font-weight="400" fill="var(--fd4)">×</text>
+<use href="#fd-am" x="630" y="106.0" width="58.5" height="78" color="var(--fd3)"/>
+<text x="701" y="172" text-anchor="start" font-size="76" font-weight="700" fill="var(--fd3)">Apple Music</text>
+<text x="2312" y="172" text-anchor="end" font-size="76" font-weight="700" fill="var(--fd3)">109 首</text>
+<path d="M88 266L2312 266" stroke="var(--fd2)" stroke-width="4" fill="none"/>
+<rect x="88" y="356" width="48" height="48" rx="24" fill="var(--fd6)" stroke="none"/>
+<text x="164" y="402" text-anchor="start" font-size="60" font-weight="400" fill="var(--fd3)">整轨相同  55</text>
+<rect x="820" y="356" width="48" height="48" rx="24" fill="var(--offset)" stroke="none"/>
+<text x="896" y="402" text-anchor="start" font-size="60" font-weight="400" fill="var(--fd3)">仅偏移或补零  8</text>
+<rect x="1690" y="356" width="48" height="48" rx="24" fill="var(--difference)" stroke="none"/>
+<text x="1766" y="402" text-anchor="start" font-size="60" font-weight="400" fill="var(--fd3)">仍有差异  46</text>
+<text x="88" y="588" text-anchor="start" font-size="68" font-weight="400" fill="var(--fd3)">活出生命 Live</text>
+<rect x="1080" y="538" width="1050" height="52" rx="10" fill="var(--fd2)" stroke="none"/>
+<rect x="1080" y="538" width="1008" height="52" rx="0" fill="var(--fd6)" stroke="none"/>
+<rect x="2088" y="538" width="42" height="52" rx="0" fill="var(--difference)" stroke="none"/>
+<text x="2312" y="588" text-anchor="end" font-size="68" font-weight="700" fill="var(--fd3)">25</text>
+<text x="88" y="732" text-anchor="start" font-size="68" font-weight="400" fill="var(--fd3)">STUPID POP SONGS</text>
+<rect x="1080" y="682" width="1050" height="52" rx="10" fill="var(--fd2)" stroke="none"/>
+<rect x="1080" y="682" width="630" height="52" rx="0" fill="var(--difference)" stroke="none"/>
+<text x="2312" y="732" text-anchor="end" font-size="68" font-weight="700" fill="var(--fd3)">15</text>
+<text x="88" y="876" text-anchor="start" font-size="68" font-weight="400" fill="var(--fd3)">橄榄树</text>
+<rect x="1080" y="826" width="1050" height="52" rx="10" fill="var(--fd2)" stroke="none"/>
+<rect x="1080" y="826" width="504" height="52" rx="0" fill="var(--fd6)" stroke="none"/>
+<text x="2312" y="876" text-anchor="end" font-size="68" font-weight="700" fill="var(--fd3)">12</text>
+<text x="88" y="1020" text-anchor="start" font-size="68" font-weight="400" fill="var(--fd3)">The Joshua Tree</text>
+<rect x="1080" y="970" width="1050" height="52" rx="10" fill="var(--fd2)" stroke="none"/>
+<rect x="1080" y="970" width="462" height="52" rx="0" fill="var(--difference)" stroke="none"/>
+<text x="2312" y="1020" text-anchor="end" font-size="68" font-weight="700" fill="var(--fd3)">11</text>
+<text x="88" y="1164" text-anchor="start" font-size="68" font-weight="400" fill="var(--fd3)">浮躁</text>
+<rect x="1080" y="1114" width="1050" height="52" rx="10" fill="var(--fd2)" stroke="none"/>
+<rect x="1080" y="1114" width="420" height="52" rx="0" fill="var(--fd6)" stroke="none"/>
+<text x="2312" y="1164" text-anchor="end" font-size="68" font-weight="700" fill="var(--fd3)">10</text>
+<text x="88" y="1308" text-anchor="start" font-size="68" font-weight="400" fill="var(--fd3)">范特西</text>
+<rect x="1080" y="1258" width="1050" height="52" rx="10" fill="var(--fd2)" stroke="none"/>
+<rect x="1080" y="1258" width="420" height="52" rx="0" fill="var(--difference)" stroke="none"/>
+<text x="2312" y="1308" text-anchor="end" font-size="68" font-weight="700" fill="var(--fd3)">10</text>
+<text x="88" y="1452" text-anchor="start" font-size="68" font-weight="400" fill="var(--fd3)">The Key</text>
+<rect x="1080" y="1402" width="1050" height="52" rx="10" fill="var(--fd2)" stroke="none"/>
+<rect x="1080" y="1402" width="42" height="52" rx="0" fill="var(--fd6)" stroke="none"/>
+<rect x="1122" y="1402" width="294" height="52" rx="0" fill="var(--offset)" stroke="none"/>
+<text x="2312" y="1452" text-anchor="end" font-size="68" font-weight="700" fill="var(--fd3)">8</text>
+<text x="88" y="1596" text-anchor="start" font-size="68" font-weight="400" fill="var(--fd3)">是名王菲</text>
+<rect x="1080" y="1546" width="1050" height="52" rx="10" fill="var(--fd2)" stroke="none"/>
+<rect x="1080" y="1546" width="336" height="52" rx="0" fill="var(--difference)" stroke="none"/>
+<text x="2312" y="1596" text-anchor="end" font-size="68" font-weight="700" fill="var(--fd3)">8</text>
+<text x="88" y="1740" text-anchor="start" font-size="68" font-weight="400" fill="var(--fd3)">First Love</text>
+<rect x="1080" y="1690" width="1050" height="52" rx="10" fill="var(--fd2)" stroke="none"/>
+<rect x="1080" y="1690" width="294" height="52" rx="0" fill="var(--fd6)" stroke="none"/>
+<text x="2312" y="1740" text-anchor="end" font-size="68" font-weight="700" fill="var(--fd3)">7</text>
+<text x="88" y="1884" text-anchor="start" font-size="68" font-weight="400" fill="var(--fd3)">山丘</text>
+<rect x="1080" y="1834" width="1050" height="52" rx="10" fill="var(--fd2)" stroke="none"/>
+<rect x="1080" y="1834" width="42" height="52" rx="0" fill="var(--offset)" stroke="none"/>
+<text x="2312" y="1884" text-anchor="end" font-size="68" font-weight="700" fill="var(--fd3)">1</text>
+<text x="88" y="2028" text-anchor="start" font-size="68" font-weight="400" fill="var(--fd3)">Titanic</text>
+<rect x="1080" y="1978" width="1050" height="52" rx="10" fill="var(--fd2)" stroke="none"/>
+<rect x="1080" y="1978" width="42" height="52" rx="0" fill="var(--fd6)" stroke="none"/>
+<text x="2312" y="2028" text-anchor="end" font-size="68" font-weight="700" fill="var(--fd3)">1</text>
+<text x="88" y="2172" text-anchor="start" font-size="68" font-weight="400" fill="var(--fd3)">Abbey Road</text>
+<rect x="1080" y="2122" width="1050" height="52" rx="10" fill="var(--fd2)" stroke="none"/>
+<rect x="1080" y="2122" width="42" height="52" rx="0" fill="var(--difference)" stroke="none"/>
+<text x="2312" y="2172" text-anchor="end" font-size="68" font-weight="700" fill="var(--fd3)">1</text>
+</svg>

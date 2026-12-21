@@ -59,8 +59,8 @@ SVG 单独打开时跟随系统配色。接入博客时使用可信的构建产�
 
 ## 批量生成文章图表
 
-在仓库根目录安装上述依赖后执行 `.venv/bin/python scripts/build_audio_charts.py`，生成 `public/uploads/cd-qq-apple-lossless/charts/` 下的 17 张 SVG。站点直接引用这些文件，无需在部署环境安装 Python。源目录中的原始 PNG 及 `measurements.zip`、`data-v4.zip`、`data-v5.zip` 需保留。网易云音乐图标取自[官方站点图标](https://s1.music.126.net/style/favicon.ico)。
+在仓库根目录安装上述依赖后执行 `.venv/bin/python scripts/build_audio_charts.py`，生成 `public/uploads/cd-qq-apple-lossless/charts/` 下的 17 张编号图和 1 张按专辑汇总的 SVG。站点直接引用这些文件，无需在部署环境安装 Python。源目录中的原始 PNG 及 `measurements.zip`、`data-v4.zip`、`data-v5.zip` 需保留。网易云音乐图标取自[官方站点图标](https://s1.music.126.net/style/favicon.ico)。
 
-每张图宽 2400 像素，多行频谱按内容增加高度。按原图裁切有效区域并以整数索引复制像素，保留各批次原图的色阶。图 13 的裁切框见上表，其余图的源坐标和输出位置记录在 `output/chart-crops.json`。频率轴与时间轴使用贴边的半圆，左下角由一个四分之三圆表示，圆点不会覆盖频谱像素。
+每张图宽 2400 像素，多行频谱按内容增加高度。按原图裁切有效区域并以整数索引复制像素，保留各批次原图的色阶。图 13 的裁切框见上表，其余频谱图的源坐标和输出位置记录在 `output/chart-crops.json`。频率轴与时间轴使用贴边的半圆，左下角由一个四分之三圆表示，圆点不会覆盖频谱像素。
 
 正文和大图预览通过 img 引用同一份 SVG。系统主题与站点主题不一致时，WebKit 通过 `src/lib/audioChartTheme.ts` 在浏览器内覆盖已加载图表的媒体查询，仍使用原始嵌入图像。

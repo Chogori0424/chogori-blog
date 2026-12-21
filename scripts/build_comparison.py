@@ -93,15 +93,16 @@ def raster(image, x, y):
                f'href="{data_url(raw)}" style="image-rendering:pixelated"/>')
 
 
-def start_svg():
+def start_svg(height=SIZE[1], label="人神斗 · Live 双平台频谱和两碟残差对比",
+              title="人神斗 · Live ｜ Apple Music 与 QQ 音乐"):
     def theme(name):
         return ';'.join(f'--fd{i}:{v}' for i, v in enumerate(PALETTES[name]))
 
     path = ET.parse(ASSETS / 'apple-music.svg').getroot()[0].attrib['d']
     qq = data_url((ASSETS / 'qq.png').read_bytes())
-    return [f"""<svg xmlns="http://www.w3.org/2000/svg" class="fd-chart" width="{SIZE[0]}" height="{SIZE[1]}"
- viewBox="0 0 {SIZE[0]} {SIZE[1]}" role="img" aria-label="人神斗 · Live 双平台频谱和两碟残差对比">
-<title>人神斗 · Live ｜ Apple Music 与 QQ 音乐</title>
+    return [f"""<svg xmlns="http://www.w3.org/2000/svg" class="fd-chart" width="{SIZE[0]}" height="{height}"
+ viewBox="0 0 {SIZE[0]} {height}" role="img" aria-label="{escape(label)}">
+<title>{escape(title)}</title>
 <style>
 .fd-chart {{ {theme('light')}; font-family:"Hiragino Sans GB","PingFang SC","Microsoft YaHei",sans-serif }}
 @media (prefers-color-scheme: dark) {{ .fd-chart {{ {theme('dark')} }} }}

@@ -26,7 +26,7 @@ export async function syncAudioChart(image: HTMLImageElement) {
 		const media = root.dataset.theme === 'dark' ? 'all' : 'not all';
 		overrides.set(src, fetch(src, { cache: 'force-cache' }).then(async response => {
 			if (!response.ok) throw new Error('无法读取图表');
-			const svg = (await response.text()).replace('@media (prefers-color-scheme: dark)', '@media ' + media);
+			const svg = (await response.text()).replaceAll('@media (prefers-color-scheme: dark)', '@media ' + media);
 			return URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
 		}).catch(() => {
 			overrides.delete(src);

@@ -427,20 +427,71 @@ def compose():
     else: quantitative()
 
 
+# 原文汇总表按专辑列出整轨相同、仅偏移或补零、仍有差异的曲目数。
+ALBUMS = [
+    ('活出生命 Live', 24, 0, 1),
+    ('STUPID POP SONGS', 0, 0, 15),
+    ('橄榄树', 12, 0, 0),
+    ('The Joshua Tree', 0, 0, 11),
+    ('浮躁', 10, 0, 0),
+    ('范特西', 0, 0, 10),
+    ('The Key', 1, 7, 0),
+    ('是名王菲', 0, 0, 8),
+    ('First Love', 7, 0, 0),
+    ('山丘', 0, 1, 0),
+    ('Titanic', 1, 0, 0),
+    ('Abbey Road', 0, 0, 1),
+]
+
+
+def album_summary():
+    totals = [sum(row[i] for row in ALBUMS) for i in range(1, 4)]
+    c.check(totals == [55, 8, 46], 'Album counts differ from the published sample')
+    labels = ['整轨相同', '仅偏移或补零', '仍有差异']
+    colors = [MINT, 'var(--offset)', 'var(--difference)']
+    details = '、'.join(labels) + '。' + '。'.join(
+        f'{name}：{same}、{offset}、{other}' for name, same, offset, other in ALBUMS)
+    output.append(f'<desc>{escape(details)}</desc>')
+    output.append("""<style>
+.fd-chart { --offset:#4868CC; --difference:#C26812 }
+@media (prefers-color-scheme: dark) { .fd-chart { --offset:#9DB5FF; --difference:#FFC173 } }
+</style>""")
+    card(8, 8, 2384, 2284)
+    text(brand(88, 145, 'QQ', 78), 145, 'QQ 音乐', 76, TEXT, bold=True)
+    text(540, 145, '×', 64, SUB, 'middle')
+    text(brand(630, 145, 'Apple', 78), 145, 'Apple Music', 76, TEXT, bold=True)
+    text(2312, 145, '109 首', 76, TEXT, 'end', True)
+    line(88, 266, 2312, 266, BORDER, 4)
+    for x, label, color, count in zip([88, 820, 1690], labels, colors, totals):
+        rect(x, 356, 48, 48, color, 24)
+        text(x+76, 380, f'{label}  {count}', 60, TEXT)
+    step = 42
+    for i, (name, *counts) in enumerate(ALBUMS):
+        y = 564 + 144*i
+        text(88, y, name, 68, TEXT)
+        x = 1080
+        rect(x, y-26, 25*step, 52, BORDER, 10)
+        for count, color in zip(counts, colors):
+            if count:
+                rect(x, y-26, count*step, 52, color)
+                x += count*step
+        text(2312, y, sum(counts), 68, TEXT, 'end', True)
+
+
 if __name__=='__main__':
     subprocess.run([sys.executable, str(Path(c.__file__))],check=True)
     (OUT/'fear-dreams.svg').write_bytes((c.OUTPUT.parent/'comparison.svg').read_bytes())
+    summary_title = 'QQ 音乐 × Apple Music · 109 首按专辑对照'
+    output = c.start_svg(2300, summary_title, summary_title)
+    album_summary()
+    (OUT/'albums-109.svg').write_text('\n'.join(output+['</svg>']), encoding='utf-8')
     manifest={}
     for key,title,album,cover,ids in CHARTS:
         raw=Image.open(BASE/(key+'.png')).convert('RGB')
         crops=[]
-        output=c.start_svg()
-        c.svg=output
-        height=HEIGHT.get(key,1350)
-        description = escape(f"{title} ｜ {album} · 音源实测对比")
-        output[0] = (output[0].replace('1350', str(height), 2)
-                     .replace('人神斗 · Live 双平台频谱和两碟残差对比', description)
-                     .replace('人神斗 · Live ｜ Apple Music 与 QQ 音乐', description))
+        description = f"{title} ｜ {album} · 音源实测对比"
+        output = c.start_svg(HEIGHT.get(key, 1350), description, description)
+        c.svg = output
         if key=='J-compare':
             icon=c.data_url((c.ASSETS/'netease.png').read_bytes())
             output.append(f'<defs><symbol id="fd-netease" viewBox="0 0 32 32"><image href="{icon}" width="32" height="32"/></symbol></defs>')
