@@ -17,9 +17,7 @@ const links = [
 ---
 
 <header class="site-header" id="site-header">
-	<button class="nav-restore" data-liquid type="button" aria-label="展开主导航" aria-controls="site-nav" inert>
-		<span class="brand-avatar"><Avatar variant="site" alt="" /></span>
-	</button>
+	<button class="nav-restore" type="button" aria-label="展开主导航" aria-controls="site-nav" inert></button>
 	<nav id="site-nav" class="site-nav" data-liquid data-lens="nav-rim" aria-label="主导航">
 		<a class="site-brand" href="/">
 			<span class="brand-avatar"><Avatar variant="site" /></span>
@@ -66,41 +64,69 @@ const links = [
 
 	const nav = document.getElementById('site-nav')!;
 	const restore = header.querySelector<HTMLButtonElement>('.nav-restore')!;
+	const travel = 320;
+	const topInset = 24;
+	const brand = nav.querySelector<HTMLElement>('.site-brand')!;
+	const title = brand.lastElementChild as HTMLElement;
+	const links = nav.querySelector<HTMLElement>('.nav-links')!;
+	const actions = Array.from(nav.querySelectorAll<HTMLElement>('.nav-actions > *')).reverse();
+	const mobile = matchMedia('(max-width: 760px)');
 	let lastY = 0;
 	let distance = 0;
-	const setCompact = (compact: boolean) => {
-		distance = 0;
-		if (nav.inert === compact) return;
-		header.classList.toggle('compact', compact);
-		nav.inert = compact;
-		restore.inert = !compact;
+	let fullWidth = header.clientWidth;
+	const fade = (element: HTMLElement, opacity: number) => {
+		element.style.opacity = String(Math.min(1, Math.max(0, opacity)));
+		element.inert = opacity <= 0;
+	};
+	const render = (next: number) => {
+		distance = Math.max(0, Math.min(travel, next));
+		const progress = distance / travel;
+		const width = fullWidth - (fullWidth - 46) * progress;
+		header.style.setProperty('--collapse', String(progress));
+		// 空间不足时先淡出中间链接，再隐藏站名和右侧操作，头像始终保留。
+		fade(links, (width - 700) / 60);
+		const titleLimit = mobile.matches ? (fullWidth <= 326 ? 278 : 296) : 258;
+		fade(title, (width - titleLimit) / Math.min(48, Math.max(1, fullWidth - titleLimit)));
+		let actionLimit = 102;
+		for (const action of actions) {
+			if (action === menuButton && !mobile.matches) continue;
+			fade(action, (width - actionLimit) / 42);
+			actionLimit += 46;
+		}
+		brand.inert = distance > 0;
+		restore.inert = distance === 0;
 	};
 	const syncScrolled = () => {
-		// 忽略触屏回弹，反向滚动后重新累计距离。
-		const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+		// 只计算顶部缓冲区以外的实际位移，忽略触屏回弹。
+		const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight) - topInset);
 		const delta = y - lastY;
 		lastY = y;
-		header.classList.toggle('is-scrolled', y > 24);
-		if (y < 72 || !menu?.hidden || nav.querySelector(':focus-visible')) return setCompact(false);
-		distance = distance * delta < 0 ? delta : distance + delta;
-		if (distance >= 48 && y > 112) setCompact(true);
-		if (distance <= -20) setCompact(false);
+		if (!menu?.hidden || nav.querySelector(':focus-visible')) return render(0);
+		render(Math.min(y, distance + delta));
 	};
 	restore.addEventListener('click', (event) => {
-		setCompact(false);
-		if (event.detail === 0) nav.querySelector('a')?.focus({ preventScroll: true });
+		render(0);
+		if (event.detail === 0) brand.focus({ preventScroll: true });
 	});
+	nav.addEventListener('focusin', () => {
+		if (nav.querySelector(':focus-visible')) render(0);
+	});
+	new ResizeObserver(() => {
+		fullWidth = header.clientWidth;
+		render(distance);
+	}).observe(header);
 	syncScrolled();
 	window.addEventListener('scroll', syncScrolled, { passive: true });
 
 	const setMenu = (open: boolean) => {
 		if (!menu || !menuButton) return;
+		if (open) render(0);
 		menu.hidden = !open;
 		header.classList.toggle('menu-open', open);
 		menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
 		menuButton.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
 	};
-	matchMedia('(min-width: 761px)').addEventListener('change', () => setMenu(false));
+	mobile.addEventListener('change', () => setMenu(false));
 	menuButton?.addEventListener('click', () => setMenu(menu?.hidden ?? true));
 	document.addEventListener('keydown', (event) => {
 		if (event.key === 'Escape' && menu && !menu.hidden) {
@@ -117,31 +143,25 @@ const links = [
 	.site-header {
 		position: fixed;
 		top: 12px;
-		left: max(12px, (100% - var(--content-width)) / 2);
+		--collapse: 0;
+		left: calc(12px + max(0px, (100% - var(--content-width)) / 2 - 12px) * (1 - var(--collapse)));
 		z-index: 50;
 		width: min(var(--content-width), calc(100% - 24px));
-		transition: left .36s var(--ease-out);
-	}
-	.site-header.compact {
-		left: 12px;
 		pointer-events: none;
 	}
 	.nav-restore {
 		position: absolute;
-		inset: 0 auto auto 0;
-		display: grid;
-		place-items: center;
+		inset: 5px auto auto 5px;
+		z-index: 1;
 		width: 46px;
 		height: 46px;
 		padding: 0;
+		border: 0;
+		background: transparent;
 		border-radius: 50%;
 		cursor: pointer;
-		opacity: 0;
-		pointer-events: none;
-		transition: opacity .18s ease;
 	}
-	.compact .nav-restore {
-		opacity: 1;
+	.nav-restore:not([inert]), .site-nav, .mobile-menu {
 		pointer-events: auto;
 	}
 	.brand-avatar { position: relative; display: flex; }
@@ -154,29 +174,22 @@ const links = [
 		-webkit-mask: radial-gradient(closest-side, transparent 86%, black 90%);
 		mask: radial-gradient(closest-side, transparent 86%, black 90%);
 	}
-	.compact .site-nav {
-		clip-path: inset(0 calc(100% - 46px) 10px 0 round 24px);
-		opacity: 0;
-		transition-delay: 0s, .1s;
-	}
 	.site-nav {
-		display: grid;
-		grid-template-columns: 1fr auto 1fr;
-		align-items: center;
-		gap: 12px;
-		min-height: 56px;
-		padding: 6px 6px 6px 12px;
+		width: calc(100% - (100% - 46px) * var(--collapse));
+		height: calc(56px - 10px * var(--collapse));
+		transform: translate(calc(5px * var(--collapse)), calc(5px * var(--collapse)));
 		border-radius: var(--radius-pill);
-		clip-path: inset(-32px round 28px);
-		transition:
-			clip-path .32s var(--ease-out),
-			opacity .18s ease,
-			background-color 0.35s ease,
-			box-shadow 0.35s ease;
+		overflow: clip;
+		transition: background-color .35s ease, box-shadow .35s ease;
+	}
+	.site-nav :is(.site-brand, .nav-links, .nav-actions) {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
 	}
 	.site-brand {
 		display: inline-flex;
-		justify-self: start;
+		left: calc(12px - 5px * var(--collapse));
 		align-items: center;
 		gap: 10px;
 		min-width: 0;
@@ -188,14 +201,16 @@ const links = [
 	.site-brand:hover {
 		color: var(--color-text);
 	}
-	.nav-links {
+	.site-nav .nav-links {
+		left: 50%;
+		transform: translate(-50%, -50%);
 		display: flex;
 		align-items: center;
 		gap: 0;
 	}
 	.nav-actions {
 		display: flex;
-		justify-self: end;
+		right: 6px;
 		align-items: center;
 		gap: 2px;
 	}
@@ -253,26 +268,13 @@ const links = [
 		}
 	}
 	@media (max-width: 760px) {
-		.site-nav { grid-template-columns: 1fr auto; }
-		/* 46px 按钮与 56px 导航栏左端同心，收起时头像保持原位。 */
-		.nav-restore { inset: 5px auto auto 5px; }
-		.compact .site-nav {
-			clip-path: inset(5px calc(100% - 51px) 5px 5px round 23px);
-		}
-		.nav-links {
-			display: none;
-		}
+		.site-nav .nav-links { display: none; }
 		.menu-button {
 			display: inline-flex;
-		}
-		.site-header,
-		.site-header.is-scrolled {
-			width: calc(100% - 24px);
 		}
 	}
 	@media (max-width: 350px) {
 		.site-brand { gap: 5px; font-size: 14px; }
-		.site-nav { gap: 0; }
 	}
 	@media (min-width: 761px) {
 		.mobile-menu {

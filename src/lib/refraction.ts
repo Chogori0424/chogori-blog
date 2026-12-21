@@ -41,6 +41,8 @@ export function setupRefraction() {
 		const image = document.querySelector<SVGFEImageElement>(`#${id} feImage`)!;
 		let size = '';
 		function resize() {
+			// 导航收缩时沿用展开尺寸的折射图，避免每帧重绘画布。
+			if (host === header && host.clientWidth !== header.parentElement!.clientWidth) return;
 			const w = host.clientWidth;
 			const h = host.clientHeight;
 			if (!w || !h || size === w + ':' + h) return;
