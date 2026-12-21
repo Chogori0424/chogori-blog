@@ -108,7 +108,9 @@ document.documentElement.addEventListener('pointerleave', (e) => {
 	if (e.pointerType === 'mouse') clear();
 });
 window.addEventListener('blur', clear);
-window.addEventListener('scroll', schedule, { passive: true });
+window.addEventListener('scroll', () => {
+	if (pointer) schedule();
+}, { passive: true });
 window.addEventListener('resize', schedule);
 links.addEventListener('focusin', schedule);
 links.addEventListener('focusout', schedule);

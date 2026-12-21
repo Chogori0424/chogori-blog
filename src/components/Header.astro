@@ -65,94 +65,51 @@ const links = [
 
 	const nav = document.getElementById('site-nav')!;
 	const restore = header.querySelector<HTMLButtonElement>('.nav-restore')!;
-	const travel = 320;
-	const topInset = 24;
 	const brand = nav.querySelector<HTMLElement>('.site-brand')!;
-	const title = brand.lastElementChild as HTMLElement;
-	const links = nav.querySelector<HTMLElement>('.nav-links')!;
-	const actions = Array.from(nav.querySelectorAll<HTMLElement>('.nav-actions > *')).reverse();
-	const mobile = matchMedia('(max-width: 760px)');
+	const topInset = 24;
+	const collapseAfter = 80;
+	const expandAfter = 40;
+	let compact = false;
 	let lastY = 0;
-	let frame = 0;
-	let snapTimer = 0;
-	let touching = false;
-	const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-	let distance = 0;
-	let fullWidth = header.clientWidth;
-	let leftOffset = header.offsetLeft - 12;
-	const fade = (element: HTMLElement, opacity: number) => {
-		element.style.opacity = String(Math.min(1, Math.max(0, opacity)));
-		if (element.inert !== (opacity <= 0)) element.inert = opacity <= 0;
+	let movement = 0;
+	let idle = 0;
+
+	const resetGesture = () => {
+		movement = 0;
+		header.classList.remove('pulling');
 	};
-	const render = (next: number) => {
-		distance = Math.max(0, Math.min(travel, next));
-		const progress = distance / travel;
-		const width = fullWidth - (fullWidth - 46) * progress;
-		header.style.transform = `translateX(${-leftOffset * progress}px)`;
-		nav.style.width = width + 'px';
-		nav.style.height = 56 - 10 * progress + 'px';
-		nav.style.transform = `translate(${5 * progress}px, ${5 * progress}px)`;
-		brand.style.left = 12 - 5 * progress + 'px';
-		// 空间不足时先淡出中间链接，再隐藏站名和右侧操作，头像始终保留。
-		fade(links, (width - 700) / 60);
-		const titleLimit = mobile.matches ? (fullWidth <= 326 ? 278 : 296) : 258;
-		fade(title, (width - titleLimit) / Math.min(48, Math.max(1, fullWidth - titleLimit)));
-		let actionLimit = 102;
-		for (const action of actions) {
-			if (action === menuButton && !mobile.matches) continue;
-			fade(action, (width - actionLimit) / 42);
-			actionLimit += 46;
-		}
-		if (brand.inert !== (distance > 0)) brand.inert = distance > 0;
-		if (restore.inert !== (distance === 0)) restore.inert = distance === 0;
+	const setCompact = (next: boolean) => {
+		resetGesture();
+		if (next === compact) return;
+		compact = next;
+		header.classList.toggle('compact', compact);
+		nav.inert = compact;
+		restore.inert = !compact;
 	};
-	const cancelSnap = () => {
-		clearTimeout(snapTimer);
-		cancelAnimationFrame(frame);
-		frame = 0;
-	};
-	const expand = () => {
-		cancelSnap();
-		render(0);
-	};
-	const settle = () => {
-		if (touching || !distance || distance === travel || frame) return;
-		const start = distance;
-		const target = start >= travel / 2 ? travel : 0;
-		if (reduced.matches) return render(target);
-		const begin = performance.now();
-		const step = (now: number) => {
-			const t = Math.min(1, Math.max(0, now - begin) / 210);
-			render(start + (target - start) * (1 - (1 - t) ** 3));
-			frame = t < 1 ? requestAnimationFrame(step) : 0;
-		};
-		frame = requestAnimationFrame(step);
-	};
-	const scheduleSnap = () => {
-		clearTimeout(snapTimer);
-		if (!touching && distance > 0 && distance < travel) snapTimer = window.setTimeout(settle, 160);
-	};
+	const expand = () => setCompact(false);
 	const syncScrolled = () => {
-		const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight) - topInset);
+		// 排除上下边界的橡皮筋回弹，按当前状态累计有效方向的位移。
+		const limit = document.documentElement.scrollHeight - innerHeight;
+		const y = Math.max(0, Math.min(scrollY, limit) - topInset);
 		const delta = y - lastY;
-		if (!delta) return;
 		lastY = y;
-		cancelSnap();
-		if (!menu?.hidden || nav.querySelector(':focus-visible')) return;
-		const next = y === 0 ? 0 : Math.max(0, Math.min(travel, distance + delta));
-		if (next !== distance) render(next);
-		scheduleSnap();
+		if (!delta) return;
+		if (y === 0 || !menu?.hidden || nav.querySelector(':focus-visible')) {
+			expand();
+			return;
+		}
+		movement = Math.max(0, movement + (compact ? -delta : delta));
+		if (!movement && !header.classList.contains('pulling')) return;
+		clearTimeout(idle);
+		const threshold = compact ? expandAfter : collapseAfter;
+		if (movement >= threshold) {
+			setCompact(!compact);
+			return;
+		}
+		// 小幅试探只给出轻微反馈，越过临界点立即完成切换。
+		header.classList.toggle('pulling', movement >= threshold / 3);
+		idle = window.setTimeout(resetGesture, 160);
 	};
-	window.addEventListener('touchstart', () => {
-		touching = true;
-		cancelSnap();
-	}, { passive: true });
-	const release = (event: TouchEvent) => {
-		touching = event.touches.length > 0;
-		scheduleSnap();
-	};
-	window.addEventListener('touchend', release, { passive: true });
-	window.addEventListener('touchcancel', release, { passive: true });
 	restore.addEventListener('click', (event) => {
 		expand();
 		if (event.detail === 0) brand.focus({ preventScroll: true });
@@ -160,21 +117,8 @@ const links = [
 	nav.addEventListener('focusin', () => {
 		if (nav.querySelector(':focus-visible')) expand();
 	});
-	const resize = () => {
-		fullWidth = header.clientWidth;
-		leftOffset = header.offsetLeft - 12;
-		render(distance);
-	};
-	window.addEventListener('resize', resize);
 	syncScrolled();
-	let scrollFrame = 0;
-	window.addEventListener('scroll', () => {
-		if (scrollFrame) return;
-		scrollFrame = requestAnimationFrame(() => {
-			scrollFrame = 0;
-			syncScrolled();
-		});
-	}, { passive: true });
+	window.addEventListener('scroll', syncScrolled, { passive: true });
 
 	const setMenu = (open: boolean) => {
 		if (!menu || !menuButton) return;
@@ -184,7 +128,7 @@ const links = [
 		menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
 		menuButton.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
 	};
-	mobile.addEventListener('change', () => setMenu(false));
+	matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
 	menuButton?.addEventListener('click', () => setMenu(menu?.hidden ?? true));
 	document.addEventListener('keydown', (event) => {
 		if (event.key === 'Escape' && menu && !menu.hidden) {
@@ -206,6 +150,10 @@ const links = [
 		z-index: 50;
 		width: min(var(--content-width), calc(100% - 24px));
 		pointer-events: none;
+		transition: transform 190ms cubic-bezier(.2,.8,.25,1);
+	}
+	.site-header.compact {
+		transform: translateX(min(0px, 12px - (100vw - var(--content-width)) / 2));
 	}
 	.nav-restore {
 		position: absolute;
@@ -237,7 +185,22 @@ const links = [
 		height: 56px;
 		border-radius: var(--radius-pill);
 		overflow: hidden;
-		transition: background-color .35s ease, box-shadow .35s ease;
+		transform-origin: 28px 28px;
+		clip-path: inset(-32px round 60px);
+		transition: clip-path 185ms cubic-bezier(.2,.8,.25,1), transform 110ms ease-out;
+	}
+	.pulling:not(.compact) .site-nav { transform: scale(.975); }
+	.compact .site-nav {
+		clip-path: inset(5px calc(100% - 51px) 5px 5px round 23px);
+		pointer-events: none;
+	}
+	.compact.pulling .site-nav { transform: scale(1.055); }
+	.site-brand > span:last-child, .nav-links, .nav-actions {
+		transition: opacity 95ms ease-out 65ms;
+	}
+	.compact :is(.site-brand > span:last-child, .nav-links, .nav-actions) {
+		opacity: 0;
+		transition-delay: 0ms;
 	}
 	.site-nav :is(.site-brand, .nav-links, .nav-actions) {
 		position: absolute;
@@ -342,6 +305,9 @@ const links = [
 	@media (prefers-reduced-motion: reduce) {
 		.site-header,
 		.site-nav,
+		.site-brand > span:last-child,
+		.nav-links,
+		.nav-actions,
 		.nav-restore,
 		.mobile-menu,
 		.menu-button path {
