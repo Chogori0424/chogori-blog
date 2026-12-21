@@ -606,3 +606,22 @@ a.tag:hover {
 		--glass-edge: none;
 	}
 }
+
+.photo-trigger { cursor: zoom-in; }
+.post-card .cover:has(.photo-trigger) { position: relative; z-index: 1; }
+html.preview-open { overflow: hidden; }
+.pswp { color-scheme: dark; --pswp-bg: #06070a; }
+.pswp img { border-radius: 0; }
+.pswp .pswp__button {
+	background: #25262a99;
+	border-radius: 50%;
+	backdrop-filter: blur(18px);
+}
+.pswp .pswp__top-bar {
+	padding: env(safe-area-inset-top) 12px 0;
+	gap: 8px;
+	margin-top: 10px;
+}
+.pswp .pswp__button { width: 44px; height: 44px; }
+.pswp .pswp__button .pswp__icn { inset: 6px; width: 32px; height: 32px; margin: 0; }
+.pswp .pswp__button--arrow { margin: -22px 12px 0; }
