@@ -17,6 +17,7 @@ const blog = defineCollection({
 			),
 			tags: z.array(z.string()).default([]),
 			// Transform string to Date object
+			pinned: z.boolean().default(false),
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.preprocess(

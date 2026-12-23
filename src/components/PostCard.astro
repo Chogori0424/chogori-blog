@@ -25,6 +25,7 @@ const image = hasCover(heroImage) ? heroImage : undefined;
 	)}
 	<div class="body">
 		<div class="meta">
+			{post.data.pinned && !archive && <strong>置顶</strong>}
 			<a class="category" href={meta ? `/categories/${meta.slug}/` : '/categories'}>{category}</a>
 			<FormattedDate date={pubDate} />
 			{featured && <span>{getReadingMinutes(post.body)} 分钟阅读</span>}

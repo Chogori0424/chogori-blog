@@ -191,7 +191,7 @@ const [glowFrom] = category.gradient;
 				{
 					featured ? (
 						<div>
-							{posts.map((post) => <PostCard post={post} />)}
+							{posts.slice().sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned)).map((post) => <PostCard post={post} />)}
 						</div>
 					) : (
 						<p class="empty">这个分类还在整理中。</p>

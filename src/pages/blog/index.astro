@@ -11,12 +11,12 @@ const posts = (await getCollection('blog')).sort(
 );
 
 // 按年份分组
-const groups = new Map<number, typeof posts>();
+const groups = new Map<number | "置顶", typeof posts>();
 for (const post of posts) {
-	const year = post.data.pubDate.getFullYear();
+	const year = post.data.pinned ? "置顶" : post.data.pubDate.getFullYear();
 	groups.set(year, [...(groups.get(year) ?? []), post]);
 }
-const years = [...groups.entries()];
+const years = [...groups.entries()].sort(([a], [b]) => Number(b === "置顶") - Number(a === "置顶"));
 const usedCategories = BLOG_CATEGORIES.filter((category) =>
 	posts.some((post) => post.data.category === category.name),
 );

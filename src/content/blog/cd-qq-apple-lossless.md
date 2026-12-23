@@ -3,6 +3,7 @@ title: 'CD、QQ 音乐和 Apple Music，听到的是同一份音源吗？'
 description: '15 张专辑、436 份文件。QQ 音乐与 Apple Music 主对照的 109 首里，63 首音乐数据相同。宇多田光的七首 Hi-Res 连一个采样值都不差。'
 category: '音频设备'
 tags: ['科学 HiFi', 'CD', 'QQ 音乐', 'Apple Music', '无损音乐', 'XLD']
+pinned: true
 pubDate: '2026-12-20'
 updatedDate: '2026-12-21'
 heroImage: '../../assets/cd-qq-apple-lossless.svg'
