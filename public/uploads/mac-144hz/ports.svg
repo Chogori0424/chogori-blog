@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="558" viewBox="0 0 1080 558" role="img"><title>显示器直连 Mac，扩展坞的 HDMI 口空着</title>
+ <style>
+svg {--c101c2b:#FFFFFF; --cf4f7ff:#132138; --cb3c4d9:#41546D; --c304155:#C9D6E6; --c62758c:#52647D; --c3b5067:#BBCBDE; --cffbe72:#995300; --c60e4d3:#007A68;}
+@media (prefers-color-scheme: dark) { svg {--c101c2b:#0B101B; --cf4f7ff:#F4F7FF; --cb3c4d9:#A4B5CA; --c304155:#304155; --c62758c:#62758C; --c3b5067:#3B5067; --cffbe72:#FFBE72; --c60e4d3:#60E4D3;} }
+</style>
+<defs><linearGradient id="m" x2=".2" y2="1"><stop stop-color="#99afbd"/><stop offset=".35" stop-color="#47586b"/><stop offset="1" stop-color="#202c3a"/></linearGradient></defs>
+<rect width="1080" height="558" fill="var(--c101c2b)"/>
+ <g font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,sans-serif"><text x="50" y="66" fill="var(--c60e4d3)" font-size="25" font-weight="700" text-anchor="start">01   /   USB-C</text>
+<text x="50" y="132" fill="var(--cf4f7ff)" font-size="45" font-weight="700" text-anchor="start">显示器和扩展坞，各接一个口</text>
+<rect x="55" y="199" width="308" height="274" rx="20" fill="var(--c101c2b)" stroke="var(--c3b5067)" stroke-width="2"/><text x="87" y="277" fill="var(--cf4f7ff)" font-size="37" font-weight="700" text-anchor="start">MacBook Air</text>
+<text x="88" y="340" fill="var(--cb3c4d9)" font-size="30" font-weight="500" text-anchor="start">2 号口</text>
+<rect x="292" y="321" width="42" height="18" rx="8" fill="var(--c101c2b)" stroke="var(--c60e4d3)" stroke-width="2"/><path d="M334 330 H421 Q449 330 449 302 V285 Q449 256 478 256 H554" stroke="var(--c60e4d3)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="554" cy="256" r="8" fill="var(--c60e4d3)"/><text x="88" y="424" fill="var(--cb3c4d9)" font-size="30" font-weight="500" text-anchor="start">1 号口</text>
+<rect x="292" y="405" width="42" height="18" rx="8" fill="var(--c101c2b)" stroke="var(--cffbe72)" stroke-width="2"/><path d="M334 414 H421 Q449 414 449 386 V369 Q449 340 478 340 H554" stroke="var(--cffbe72)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="554" cy="340" r="8" fill="var(--cffbe72)"/><text x="588" y="239" fill="var(--c60e4d3)" font-size="40" font-weight="700" text-anchor="start">ROG XG27UCS</text>
+<text x="588" y="283" fill="var(--cf4f7ff)" font-size="32" font-weight="500" text-anchor="start">4K · 160 Hz · HDR</text>
+<text x="588" y="362" fill="var(--cffbe72)" font-size="40" font-weight="700" text-anchor="start">绿联 CM886</text>
+<text x="588" y="409" fill="var(--cf4f7ff)" font-size="31" font-weight="500" text-anchor="start">2.5G 网口和 USB 在用</text>
+<text x="588" y="456" fill="var(--cf4f7ff)" font-size="31" font-weight="500" text-anchor="start">HDMI 空着</text>
+<text x="56" y="521" fill="var(--cb3c4d9)" font-size="26" font-weight="500" text-anchor="start">MagSafe 单独供电，端口编号按本次日志标注，位置仅作示意</text>
+</g></svg>

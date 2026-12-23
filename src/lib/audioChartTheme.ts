@@ -1,7 +1,7 @@
 // SVG 作为外链图片时，部分浏览器仍按系统主题绘制。为每张已加载的图
 // 保留两个稳定地址，避免切换时撤销仍在解码的图片。页面卸载时浏览器释放它们。
 const root = document.documentElement;
-const chart = /^\/(uploads\/cd-qq-apple-lossless\/charts\/|_astro\/cd-qq-apple-lossless\.)[^/]+\.svg$/;
+const chart = /^\/(uploads\/cd-qq-apple-lossless\/charts\/|uploads\/mac-144hz\/|_astro\/(?:cd-qq-apple-lossless|mac-144hz)\.)[^/]+\.svg$/;
 const sources = new Map<string, string>();
 const variants = new Map<string, Promise<{ light: string; dark: string }>>();
 
