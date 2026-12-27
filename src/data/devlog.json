@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-27",
+    "items": {
+      "added": [],
+      "improved": [],
+      "fixed": [],
+      "removed": [],
+      "docs": [
+        "听音随笔《我连 128 kbps 的 MP3 都听不出来了吗？》：补入 16 次盲听记录、同源波形、三档 MP3 时频图和 CD 与 Hi-Res 频谱对照。"
+      ],
+      "style": []
+    }
+  },
+  {
     "date": "2026-12-23",
     "items": {
       "added": [
