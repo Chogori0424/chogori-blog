@@ -1,60 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="640" viewBox="0 0 800 320"><title>月亮代表我的心 · 16 次正式判断</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1016" viewBox="0 0 720 508">
+<title>随机猜测时答对题数的分布</title><desc>每题独立猜测，16 题中至少答对 10 题的概率为 22.72%。下方按时间列出实际作答。</desc>
 <style>
-svg{font-family:"PingFang SC","Microsoft YaHei",sans-serif;--bg:#f3f6f5;--fg:#122f39;--sub:#465f67;--line:#ccdadb;--a:#08766c;--b:#af4422}
-@media (prefers-color-scheme: dark) {svg{--bg:#101f29;--fg:#f1f5f7;--sub:#b0c8d3;--line:#344a54;--a:#53d5b6;--b:#ffa471}}
+svg{font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+--paper:#f8f8f4;--ink:#192932;--sub:#455861;--rule:#cdd4d2;--ref:#126373;--alt:#b14324}
+@media (prefers-color-scheme: dark) {svg{
+--paper:#111c23;--ink:#ecf2ef;--sub:#b3c3c8;--rule:#3c4b52;--ref:#76ced4;--alt:#ffa47c}}
+text{font-variant-numeric:tabular-nums}
 </style>
-<rect width="100%" height="100%" rx="16" fill="var(--bg)"/>
-<text x="36" y="42" text-anchor="start" font-size="18" font-weight="650" fill="var(--a)">01    /    《月亮代表我的心》     ·     128 kbps 与 CD</text>
-<text x="36" y="87" text-anchor="start" font-size="32" font-weight="700" fill="var(--fg)">16 次判断，我答对了 10 次</text>
-<circle cx="55" cy="152" r="18" fill="var(--a)"/>
-<path transform="translate(55 152)" d="M-9 0l6 6 12 -13" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="55" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">1</text>
-<circle cx="101" cy="152" r="18" fill="var(--a)"/>
-<path transform="translate(101 152)" d="M-9 0l6 6 12 -13" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="101" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">2</text>
-<circle cx="147" cy="152" r="18" fill="var(--b)"/>
-<path transform="translate(147 152)" d="M-6 -6l12 12M-6 6l12 -12" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="147" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">3</text>
-<circle cx="193" cy="152" r="18" fill="var(--a)"/>
-<path transform="translate(193 152)" d="M-9 0l6 6 12 -13" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="193" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">4</text>
-<circle cx="239" cy="152" r="18" fill="var(--a)"/>
-<path transform="translate(239 152)" d="M-9 0l6 6 12 -13" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="239" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">5</text>
-<circle cx="285" cy="152" r="18" fill="var(--b)"/>
-<path transform="translate(285 152)" d="M-6 -6l12 12M-6 6l12 -12" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="285" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">6</text>
-<circle cx="331" cy="152" r="18" fill="var(--b)"/>
-<path transform="translate(331 152)" d="M-6 -6l12 12M-6 6l12 -12" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="331" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">7</text>
-<circle cx="377" cy="152" r="18" fill="var(--a)"/>
-<path transform="translate(377 152)" d="M-9 0l6 6 12 -13" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="377" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">8</text>
-<circle cx="423" cy="152" r="18" fill="var(--b)"/>
-<path transform="translate(423 152)" d="M-6 -6l12 12M-6 6l12 -12" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="423" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">9</text>
-<circle cx="469" cy="152" r="18" fill="var(--a)"/>
-<path transform="translate(469 152)" d="M-9 0l6 6 12 -13" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="469" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">10</text>
-<circle cx="515" cy="152" r="18" fill="var(--a)"/>
-<path transform="translate(515 152)" d="M-9 0l6 6 12 -13" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="515" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">11</text>
-<circle cx="561" cy="152" r="18" fill="var(--a)"/>
-<path transform="translate(561 152)" d="M-9 0l6 6 12 -13" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="561" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">12</text>
-<circle cx="607" cy="152" r="18" fill="var(--b)"/>
-<path transform="translate(607 152)" d="M-6 -6l12 12M-6 6l12 -12" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="607" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">13</text>
-<circle cx="653" cy="152" r="18" fill="var(--b)"/>
-<path transform="translate(653 152)" d="M-6 -6l12 12M-6 6l12 -12" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="653" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">14</text>
-<circle cx="699" cy="152" r="18" fill="var(--a)"/>
-<path transform="translate(699 152)" d="M-9 0l6 6 12 -13" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="699" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">15</text>
-<circle cx="745" cy="152" r="18" fill="var(--a)"/>
-<path transform="translate(745 152)" d="M-9 0l6 6 12 -13" stroke="var(--bg)" stroke-width="3.5" fill="none"/>
-<text x="745" y="201" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)">16</text>
-<path d="M36 224L764 224" fill="none" stroke="var(--line)" stroke-width="1"/>
-<text x="38" y="278" text-anchor="start" font-size="25" font-weight="650" fill="var(--a)">正确率  62.5%</text>
-<text x="763" y="277" text-anchor="end" font-size="20" font-weight="500" fill="var(--sub)">随机猜测也有 22.72% 的机会答对至少 10 次</text>
+<rect width="100%" height="100%" fill="var(--paper)"/>
+<text x="31" y="48" text-anchor="start" font-size="25" font-weight="600" fill="var(--ink)" >随机猜测下的答对题数</text>
+<text x="688" y="47" text-anchor="end" font-size="20" font-weight="400" fill="var(--sub)" >每题猜对的概率为 ½</text>
+<path d="M81 285H689" fill="none" stroke="var(--rule)" stroke-width="1" />
+<text x="69" y="292" text-anchor="end" font-size="19" font-weight="400" fill="var(--sub)" >0%</text>
+<path d="M81 235H689" fill="none" stroke="var(--rule)" stroke-width="1" />
+<text x="69" y="242" text-anchor="end" font-size="19" font-weight="400" fill="var(--sub)" >5%</text>
+<path d="M81 185H689" fill="none" stroke="var(--rule)" stroke-width="1" />
+<text x="69" y="192" text-anchor="end" font-size="19" font-weight="400" fill="var(--sub)" >10%</text>
+<path d="M81 135H689" fill="none" stroke="var(--rule)" stroke-width="1" />
+<text x="69" y="142" text-anchor="end" font-size="19" font-weight="400" fill="var(--sub)" >15%</text>
+<path d="M81 85H689" fill="none" stroke="var(--rule)" stroke-width="1" />
+<text x="69" y="92" text-anchor="end" font-size="19" font-weight="400" fill="var(--sub)" >20%</text>
+<rect x="84" y="284.985" width="26" height="0.0152588" fill="var(--ref)"/>
+<text x="97" y="314" text-anchor="middle" font-size="20" font-weight="400" fill="var(--ink)" >0</text>
+<rect x="120" y="284.756" width="26" height="0.244141" fill="var(--ref)"/>
+<rect x="156" y="283.169" width="26" height="1.83105" fill="var(--ref)"/>
+<text x="169" y="314" text-anchor="middle" font-size="20" font-weight="400" fill="var(--ink)" >2</text>
+<rect x="192" y="276.455" width="26" height="8.54492" fill="var(--ref)"/>
+<rect x="228" y="257.229" width="26" height="27.771" fill="var(--ref)"/>
+<text x="241" y="314" text-anchor="middle" font-size="20" font-weight="400" fill="var(--ink)" >4</text>
+<rect x="264" y="218.35" width="26" height="66.6504" fill="var(--ref)"/>
+<rect x="300" y="162.808" width="26" height="122.192" fill="var(--ref)"/>
+<text x="313" y="314" text-anchor="middle" font-size="20" font-weight="400" fill="var(--ink)" >6</text>
+<rect x="336" y="110.439" width="26" height="174.561" fill="var(--ref)"/>
+<rect x="372" y="88.6194" width="26" height="196.381" fill="var(--ref)"/>
+<text x="385" y="314" text-anchor="middle" font-size="20" font-weight="400" fill="var(--ink)" >8</text>
+<rect x="408" y="110.439" width="26" height="174.561" fill="var(--ref)"/>
+<rect x="444" y="162.808" width="26" height="122.192" fill="var(--alt)"/>
+<text x="457" y="314" text-anchor="middle" font-size="20" font-weight="650" fill="var(--alt)" >10</text>
+<rect x="480" y="218.35" width="26" height="66.6504" fill="var(--alt)"/>
+<rect x="516" y="257.229" width="26" height="27.771" fill="var(--alt)"/>
+<text x="529" y="314" text-anchor="middle" font-size="20" font-weight="400" fill="var(--ink)" >12</text>
+<rect x="552" y="276.455" width="26" height="8.54492" fill="var(--alt)"/>
+<rect x="588" y="283.169" width="26" height="1.83105" fill="var(--alt)"/>
+<text x="601" y="314" text-anchor="middle" font-size="20" font-weight="400" fill="var(--ink)" >14</text>
+<rect x="624" y="284.756" width="26" height="0.244141" fill="var(--alt)"/>
+<rect x="660" y="284.985" width="26" height="0.0152588" fill="var(--alt)"/>
+<text x="673" y="314" text-anchor="middle" font-size="20" font-weight="400" fill="var(--ink)" >16</text>
+<path d="M444 156V149H686V156" fill="none" stroke="var(--alt)" stroke-width="1.6" />
+<rect x="451" y="80" width="239" height="66" fill="var(--paper)"/>
+<text x="565" y="102" text-anchor="middle" font-size="21" font-weight="550" fill="var(--alt)" >至少答对 10 题</text>
+<text x="565" y="139" text-anchor="middle" font-size="34" font-weight="600" fill="var(--alt)" >22.72%</text>
+<path d="M31 345H689" fill="none" stroke="var(--rule)" stroke-width="1" />
+<text x="31" y="388" text-anchor="start" font-size="23" font-weight="600" fill="var(--ink)" >实际作答　10 / 16</text>
+<text x="530" y="388" text-anchor="start" font-size="20" font-weight="400" fill="var(--sub)" >答对</text>
+<circle cx="511" cy="381" r="8" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+<text x="646" y="388" text-anchor="start" font-size="20" font-weight="400" fill="var(--sub)" >答错</text>
+<circle cx="627" cy="381" r="8" stroke="var(--ink)" stroke-width="2" fill="var(--paper)"/>
+<circle cx="45" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+<text x="45" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >1</text>
+<circle cx="87" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+<text x="87" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >2</text>
+<circle cx="129" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--paper)"/>
+<text x="129" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >3</text>
+<circle cx="171" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+<text x="171" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >4</text>
+<circle cx="213" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+<text x="213" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >5</text>
+<circle cx="255" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--paper)"/>
+<text x="255" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >6</text>
+<circle cx="297" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--paper)"/>
+<text x="297" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >7</text>
+<circle cx="339" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+<text x="339" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >8</text>
+<circle cx="381" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--paper)"/>
+<text x="381" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >9</text>
+<circle cx="423" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+<text x="423" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >10</text>
+<circle cx="465" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+<text x="465" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >11</text>
+<circle cx="507" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+<text x="507" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >12</text>
+<circle cx="549" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--paper)"/>
+<text x="549" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >13</text>
+<circle cx="591" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--paper)"/>
+<text x="591" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >14</text>
+<circle cx="633" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+<text x="633" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >15</text>
+<circle cx="675" cy="429" r="10" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+<text x="675" y="474" text-anchor="middle" font-size="19" font-weight="400" fill="var(--sub)" >16</text>
 </svg>
