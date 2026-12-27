@@ -4,8 +4,10 @@ description: '从深圳龙岗区宝龙地铁站出发，经罗湖/福田口岸�
 category: '个人日志'
 tags: ['香港', '深圳', '旅行计划', '麦理浩径', '旺角', '维港']
 pubDate: '2026-05-16'
-updatedDate: '2026-05-17'
+updatedDate: '2026-12-27'
 ---
+
+import HongKongRoute from "../../components/HongKongRoute.astro";
 
 # 5.17 深圳宝龙出发香港一日游
 
@@ -19,9 +21,7 @@ updatedDate: '2026-05-17'
 - 想同时覆盖自然徒步、唱片/CD/宅文化商场、维港夜景
 - 当天返回深圳
 
-核心路线：
-
-宝龙地铁站 → 智能签注点 → 罗湖口岸优先 / 福田口岸备选 → 东铁线入港 → 黄大仙祠 → 南莲园池/志莲净苑或彩虹邨可选 → 麦理浩径第五段市区压缩版 → 旺角信和中心 → 油麻地/庙街可选 → 尖沙咀钟楼/星光大道/维港 → 天星小轮到中环 → 金钟接东铁线 → 罗湖返深
+**上午过关，午后看天气，晚上留足返程时间。** 从宝龙出发，办好签注后优先走罗湖，福田作为备选。到黄大仙再决定是否上山。下山后去旺角信和中心，傍晚从旺角或油麻地搭荃湾线到尖沙咀。20:40 前能上船就坐天星小轮过海，赶不上就从九龙直接返程。
 
 <aside
 	style={{
@@ -51,31 +51,9 @@ updatedDate: '2026-05-17'
 
 ## 2. 整体路线图
 
-下面是带真实地图底图和标注点的路线图。底图来自 OpenStreetMap，蓝线为罗湖主线，橙色虚线为福田/落马洲备选，绿色虚线为尖沙咀到中环的天星小轮体验段。它用于理解跨境顺序和点位关系，不替代当天导航。
+按编号看主线，虚线是备选行程。山径只走第五段的一小段，折返下山后再去旺角。图中距离不按比例，实际路口和山径请查[第 5 节的地图指引](#5-地图指引)。
 
-<figure className="route-map-viewer" data-route-map-viewer>
-	<div className="route-map-toolbar" aria-label="路线图缩放控制">
-		<div className="route-map-status" aria-live="polite">
-			<span className="route-map-status-label">缩放 <span data-map-scale>1.0x</span></span>
-		</div>
-		<div className="route-map-actions">
-			<button type="button" data-map-reset>重置视图</button>
-			<a href="/uploads/hong-kong-one-day-route-map.png" target="_blank" rel="noopener noreferrer">打开原图</a>
-		</div>
-	</div>
-	<div className="route-map-viewport" tabIndex="0" aria-label="可缩放查看的香港一日游路线图，桌面端滚轮缩放，移动端双指缩放，拖拽平移">
-		<img
-			className="route-map-image"
-			src="/uploads/hong-kong-one-day-route-map.png"
-			alt="5.17 深圳宝龙出发香港一日游真实地图路线图，标注宝龙地铁站、罗湖口岸、福田口岸、黄大仙祠、南莲园池、彩虹邨、麦理浩径第五段、旺角信和中心、油麻地庙街、尖沙咀维港、中环天星码头和金钟"
-			loading="lazy"
-			data-route-map-image
-		/>
-	</div>
-	<figcaption style={{ marginTop: '0.65rem', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
-		路线图重点是“先签注，后入港；先山径，后市区；21:00 后优先返程”。桌面端把鼠标移到地图上用滚轮缩放，移动端用双指缩放；放大后可拖拽平移。签注失败时，整条香港路线停止。地图底图 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>。
-	</figcaption>
-</figure>
+<HongKongRoute />
 
 <figure className="classic-photo classic-photo-wide">
 	<img
@@ -90,110 +68,6 @@ updatedDate: '2026-05-17'
 </figure>
 
 <style>{`
-	.route-map-viewer {
-		margin: 1.5rem 0 2rem;
-	}
-
-	.route-map-toolbar {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.65rem;
-		align-items: center;
-		justify-content: space-between;
-		margin-bottom: 0.75rem;
-	}
-
-	.route-map-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.45rem;
-	}
-
-	.route-map-toolbar button,
-	.route-map-toolbar a {
-		box-sizing: border-box;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		border: 1px solid var(--color-accent);
-		border-radius: var(--radius-pill);
-		padding: 0.42rem 0.72rem;
-		background: var(--surface);
-		color: var(--color-text);
-		font: inherit;
-		font-size: 0.9rem;
-		font-weight: 800;
-		line-height: 1;
-		text-decoration: none;
-		cursor: pointer;
-	}
-
-	.route-map-status {
-		box-sizing: border-box;
-		display: inline-flex;
-		align-items: center;
-		border: 1px solid var(--color-card-border);
-		border-radius: var(--radius-pill);
-		padding: 0.42rem 0.72rem;
-		background: var(--surface-soft);
-		color: var(--color-text-muted);
-		font-size: 0.9rem;
-		font-weight: 800;
-		line-height: 1;
-	}
-
-	.route-map-status-label {
-		display: inline-flex;
-		align-items: center;
-	}
-
-	.route-map-status [data-map-scale] {
-		margin-left: 0.35rem;
-		color: var(--color-text);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.route-map-toolbar button:hover,
-	.route-map-toolbar a:hover {
-		background: var(--color-accent);
-		color: var(--color-bg);
-	}
-
-	.route-map-viewport {
-		position: relative;
-		max-width: 100%;
-		aspect-ratio: 2400 / 1664;
-		max-height: 72vh;
-		overflow: hidden;
-		border: 1px solid var(--color-card-border);
-		border-radius: var(--radius-card);
-		background: var(--surface-soft);
-		cursor: grab;
-		touch-action: none;
-		overscroll-behavior: contain;
-	}
-
-	.route-map-viewport[data-is-dragging='true'] {
-		cursor: grabbing;
-	}
-
-	.route-map-viewport:focus-visible {
-		outline: 3px solid var(--color-accent-muted);
-		outline-offset: 3px;
-	}
-
-	.route-map-image {
-		display: block;
-		width: 100%;
-		max-width: none;
-		height: auto;
-		border-radius: 0;
-		transform-origin: 0 0;
-		will-change: transform;
-		user-select: none;
-		-webkit-user-drag: none;
-	}
-
 	.classic-photo {
 		margin: 1.75rem 0;
 	}
@@ -224,192 +98,7 @@ updatedDate: '2026-05-17'
 		color: var(--color-accent);
 	}
 
-	@media (max-width: 720px) {
-		.route-map-viewport {
-			aspect-ratio: auto;
-			height: 360px;
-		}
-
-		.route-map-toolbar {
-			align-items: stretch;
-			flex-direction: column;
-		}
-
-		.route-map-toolbar a,
-		.route-map-toolbar button,
-		.route-map-actions,
-		.route-map-status {
-			width: 100%;
-		}
-
-		.route-map-actions {
-			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
 `}</style>
-
-<script is:inline>{`
-	(() => {
-		const viewer = document.querySelector('[data-route-map-viewer]');
-		if (!viewer) return;
-
-		const viewport = viewer.querySelector('.route-map-viewport');
-		const image = viewer.querySelector('[data-route-map-image]');
-		const scaleLabel = viewer.querySelector('[data-map-scale]');
-		const resetButton = viewer.querySelector('[data-map-reset]');
-		if (!viewport || !image || !scaleLabel || !resetButton) return;
-
-		const minScale = 1;
-		const maxScale = 4;
-		const pointers = new Map();
-		let scale = 1;
-		let x = 0;
-		let y = 0;
-		let dragStart = null;
-		let pinchStart = null;
-
-		const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
-		const clampPan = () => {
-			const viewportRect = viewport.getBoundingClientRect();
-			const imageWidth = image.offsetWidth * scale;
-			const imageHeight = image.offsetHeight * scale;
-			const minX = Math.min(0, viewportRect.width - imageWidth);
-			const minY = Math.min(0, viewportRect.height - imageHeight);
-
-			x = imageWidth <= viewportRect.width ? 0 : clamp(x, minX, 0);
-			y = imageHeight <= viewportRect.height ? 0 : clamp(y, minY, 0);
-		};
-
-		const render = () => {
-			clampPan();
-			image.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + scale + ')';
-			scaleLabel.textContent = scale.toFixed(1) + 'x';
-		};
-
-		const zoomAt = (nextScale, anchorX, anchorY) => {
-			const clampedScale = clamp(nextScale, minScale, maxScale);
-			const contentX = (anchorX - x) / scale;
-			const contentY = (anchorY - y) / scale;
-
-			scale = clampedScale;
-			x = anchorX - contentX * scale;
-			y = anchorY - contentY * scale;
-			render();
-		};
-
-		const viewportPoint = (event) => {
-			const rect = viewport.getBoundingClientRect();
-			return {
-				x: event.clientX - rect.left,
-				y: event.clientY - rect.top,
-			};
-		};
-
-		const pointerCenter = () => {
-			const values = Array.from(pointers.values());
-			const rect = viewport.getBoundingClientRect();
-			const first = values[0];
-			const second = values[1];
-			return {
-				x: (first.clientX + second.clientX) / 2 - rect.left,
-				y: (first.clientY + second.clientY) / 2 - rect.top,
-			};
-		};
-
-		const pointerDistance = () => {
-			const values = Array.from(pointers.values());
-			const first = values[0];
-			const second = values[1];
-			return Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY);
-		};
-
-		viewport.addEventListener('wheel', (event) => {
-			event.preventDefault();
-			const point = viewportPoint(event);
-			const factor = Math.exp(-event.deltaY * 0.0015);
-			zoomAt(scale * factor, point.x, point.y);
-		}, { passive: false });
-
-		viewport.addEventListener('pointerdown', (event) => {
-			pointers.set(event.pointerId, event);
-			viewport.setPointerCapture(event.pointerId);
-
-			if (pointers.size === 1) {
-				dragStart = {
-					clientX: event.clientX,
-					clientY: event.clientY,
-					x,
-					y,
-				};
-				viewport.dataset.isDragging = 'true';
-			}
-
-			if (pointers.size === 2) {
-				pinchStart = {
-					distance: pointerDistance(),
-					scale,
-					center: pointerCenter(),
-				};
-				dragStart = null;
-			}
-		});
-
-		viewport.addEventListener('pointermove', (event) => {
-			if (!pointers.has(event.pointerId)) return;
-			pointers.set(event.pointerId, event);
-
-			if (pointers.size === 2 && pinchStart) {
-				const distance = pointerDistance();
-				const center = pointerCenter();
-				zoomAt(pinchStart.scale * (distance / pinchStart.distance), center.x, center.y);
-				return;
-			}
-
-			if (pointers.size === 1 && dragStart) {
-				x = dragStart.x + event.clientX - dragStart.clientX;
-				y = dragStart.y + event.clientY - dragStart.clientY;
-				render();
-			}
-		});
-
-		const stopPointer = (event) => {
-			pointers.delete(event.pointerId);
-			if (pointers.size === 0) {
-				dragStart = null;
-				pinchStart = null;
-				delete viewport.dataset.isDragging;
-				return;
-			}
-
-			if (pointers.size === 1) {
-				const remaining = Array.from(pointers.values())[0];
-				dragStart = {
-					clientX: remaining.clientX,
-					clientY: remaining.clientY,
-					x,
-					y,
-				};
-				pinchStart = null;
-			}
-		};
-
-		viewport.addEventListener('pointerup', stopPointer);
-		viewport.addEventListener('pointercancel', stopPointer);
-		viewport.addEventListener('lostpointercapture', stopPointer);
-
-		resetButton.addEventListener('click', () => {
-			scale = 1;
-			x = 0;
-			y = 0;
-			render();
-		});
-
-		window.addEventListener('resize', render);
-		render();
-	})();
-`}</script>
 
 ## 3. 过关与交通方式综合推荐
 
@@ -478,7 +167,9 @@ updatedDate: '2026-05-17'
 | 旺角信和中心 | CD、唱片、动漫、模型、二次元/中古文化商场。地址：香港九龙旺角弥敦道 582-592 号 | <a href="https://www.google.com/maps/search/?api=1&query=Sino%20Centre%20582-592%20Nathan%20Road%20Mong%20Kok%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Google Maps</a> / <a href="https://maps.apple.com/?q=Sino%20Centre%20582-592%20Nathan%20Road%20Mong%20Kok%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Apple Maps</a> |
 | 油麻地 / 庙街 | 信和后晚餐或快走经过，可选 | <a href="https://www.google.com/maps/search/?api=1&query=Temple%20Street%20Night%20Market%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Google Maps</a> / <a href="https://maps.apple.com/?q=Temple%20Street%20Night%20Market%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Apple Maps</a> |
 | 尖沙咀星光大道 / 维港 / 钟楼 | 维港夜景、收尾拍照、天星小轮前置点 | <a href="https://www.google.com/maps/search/?api=1&query=Avenue%20of%20Stars%20Tsim%20Sha%20Tsui%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Google Maps</a> / <a href="https://maps.apple.com/?q=Avenue%20of%20Stars%20Tsim%20Sha%20Tsui%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Apple Maps</a> |
-| 中环天星码头 / 金钟 | 天星小轮后接东铁线返深 | <a href="https://www.google.com/maps/search/?api=1&query=Central%20Star%20Ferry%20Pier%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Google Maps</a> / <a href="https://maps.apple.com/?q=Central%20Star%20Ferry%20Pier%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Apple Maps</a> |
+| 尖沙咀天星码头 | 在钟楼旁乘往中环的船。 | <a href="https://www.google.com/maps/search/?api=1&query=Tsim%20Sha%20Tsui%20Star%20Ferry%20Pier%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Google Maps</a> / <a href="https://maps.apple.com/?q=Tsim%20Sha%20Tsui%20Star%20Ferry%20Pier%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Apple Maps</a> |
+| 中环天星码头 | 下船后前往金钟站。 | <a href="https://www.google.com/maps/search/?api=1&query=Central%20Star%20Ferry%20Pier%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Google Maps</a> / <a href="https://maps.apple.com/?q=Central%20Star%20Ferry%20Pier%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Apple Maps</a> |
+| 金钟站 | 搭东铁线返深，留意列车终点是罗湖还是落马洲。 | <a href="https://www.google.com/maps/search/?api=1&query=Admiralty%20MTR%20Station%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Google Maps</a> / <a href="https://maps.apple.com/?q=Admiralty%20MTR%20Station%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Apple Maps</a> |
 
 ## 6. 详细时间线：主路线
 
@@ -541,7 +232,7 @@ updatedDate: '2026-05-17'
 
 ### 12:00-13:20 黄大仙祠 + 九龙东缓冲点
 
-路线目标：从港铁东铁线转到观塘线，先做一个九龙东短停，再决定是否进入山径。
+路线目标：在九龙塘站从东铁线转乘观塘线，先做一个九龙东短停，再决定是否进入山径。
 
 - 必去短停：黄大仙祠，控制在 20-30 分钟。
 - 天气好、时间足：黄大仙站 → 慈云山/沙田坳道 → 麦理浩径第五段方向。
@@ -664,11 +355,11 @@ updatedDate: '2026-05-17'
 
 罗湖方向：
 
-中环/金钟 → 东铁线 → 罗湖 → 深圳
+中环天星码头 → 金钟站 → 东铁线 → 罗湖 → 深圳
 
 福田方向：
 
-中环/金钟 → 东铁线 → 落马洲 → 福田口岸
+中环天星码头 → 金钟站 → 东铁线 → 落马洲 → 福田口岸
 
 强提醒：
 
