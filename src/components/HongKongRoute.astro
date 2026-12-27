@@ -14,29 +14,29 @@ const stops = [
 		<div class="chart">
 			<div class="viewport" tabindex="0" aria-label="香港一日游路线图，可用加减键缩放、方向键平移、数字 0 复位">
 				<svg viewBox="0 0 360 454" role="img" aria-label="宝龙经罗湖到九龙塘，转观塘线到黄大仙，麦理浩径折返后去旺角、尖沙咀，乘船到中环，经金钟返罗湖。福田口岸为备选。">
-					<rect width="360" height="454" fill="#f7f5ed"/>
-					<path fill="#cfe8f2" d="M0 305L42 310 59 328 88 329 97 338 177 339 205 318 240 322 255 303 300 298 360 268V390L267 398 223 419 169 411 151 399 77 402 31 423 0 428Z"/>
-					<path fill="#dcebd6" d="M171 129Q193 69 239 79T311 62L360 58V145L313 157 266 148 232 159Z"/>
-					<path fill="none" stroke="#b5d3d7" stroke-width="3" d="M0 82Q54 72 100 94T206 80T360 46"/>
+					<rect width="360" height="454" fill="var(--map-land)"/>
+					<path fill="var(--map-water)" d="M0 305L42 310 59 328 88 329 97 338 177 339 205 318 240 322 255 303 300 298 360 268V390L267 398 223 419 169 411 151 399 77 402 31 423 0 428Z"/>
+					<path fill="var(--map-park)" d="M171 129Q193 69 239 79T311 62L360 58V145L313 157 266 148 232 159Z"/>
+					<path fill="none" stroke="var(--map-river)" stroke-width="3" d="M0 82Q54 72 100 94T206 80T360 46"/>
 					<g class="district">
 						<text x="26" y="32">深圳</text><text x="47" y="209">九龙</text>
 						<text x="254" y="436">香港岛</text><text x="237" y="366">维多利亚港</text>
 					</g>
 					<g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-						<path stroke="#7745a4" d="M71 397L170 430V445H40Q21 445 21 411V135Q21 122 34 122H87L127 80"/>
-						<path stroke="#b7580b" stroke-dasharray="5 6" d="M177 30H116L62 80 127 138M194 174L232 202H304M106 273L78 290 106 307"/>
-						<path stroke="#1960ad" d="M266 30H177L127 80V138H158L194 174L106 252V327"/>
-						<path stroke="#007766" d="M194 174L249 119H276M106 327L71 397"/>
+						<path stroke="var(--map-return)" d="M71 397L170 430V445H40Q21 445 21 411V135Q21 122 34 122H87L127 80"/>
+						<path stroke="var(--map-optional)" stroke-dasharray="5 6" d="M177 30H116L62 80 127 138M194 174L232 202H304M106 273L78 290 106 307"/>
+						<path stroke="var(--map-main)" d="M266 30H177L127 80V138H158L194 174L106 252V327"/>
+						<path stroke="var(--map-excursion)" d="M194 174L249 119H276M106 327L71 397"/>
 					</g>
-					<g fill="#1960ad">
+					<g fill="var(--map-main)">
 						<path d="M120 106l7 10 7-10ZM147 131l10 7-10 7ZM144 209l-2 12 12-2ZM99 301l7 10 7-10Z"/>
-						<path fill="#007766" d="M85 353l2 12 10-6ZM219 140l11-2-2 11ZM216 161l-11 2 2-11Z"/>
-						<path fill="#7745a4" d="M14 255l7-11 7 11Z"/>
+						<path fill="var(--map-excursion)" d="M85 353l2 12 10-6ZM219 140l11-2-2 11ZM216 161l-11 2 2-11Z"/>
+						<path fill="var(--map-return)" d="M14 255l7-11 7 11Z"/>
 					</g>
-					<g fill="white" stroke-width="3">
-						<circle cx="127" cy="138" r="5" stroke="#1960ad"/>
-						<circle cx="170" cy="430" r="5" stroke="#7745a4"/>
-						{[[62,80],[232,202],[304,202],[78,290]].map(([cx,cy]) => <circle {cx} {cy} r="5" stroke="#b7580b"/>)}
+					<g fill="var(--map-marker-ink)" stroke-width="3">
+						<circle cx="127" cy="138" r="5" stroke="var(--map-main)"/>
+						<circle cx="170" cy="430" r="5" stroke="var(--map-return)"/>
+						{[[62,80],[232,202],[304,202],[78,290]].map(([cx,cy]) => <circle {cx} {cy} r="5" stroke="var(--map-optional)"/>)}
 					</g>
 					<g class="notes">
 						<text x="132" y="20">先办签注</text>
@@ -47,14 +47,14 @@ const stops = [
 						<text x="241" y="147">折返</text>
 						<text x="221" y="223">南莲园池</text><text x="288" y="223">彩虹邨</text>
 						<text x="122" y="295">油麻地 · 庙街</text>
-						<text x="104" y="370" fill="#006559">天星小轮</text>
-						<text x="181" y="435" fill="#6d3999">金钟</text>
-						<text transform="translate(39 318) rotate(-90)" fill="#6d3999">东铁线返深</text>
+						<text x="104" y="370" fill="var(--map-excursion)">天星小轮</text>
+						<text x="181" y="435" fill="var(--map-return)">金钟</text>
+						<text transform="translate(39 318) rotate(-90)" fill="var(--map-return)">东铁线返深</text>
 					</g>
 					{stops.map(({x,y,label}, i) => (
 						<g transform={`translate(${x} ${y})`}>
-							<circle r="12" fill={i === 3 || i === 6 ? '#007766' : '#1960ad'} stroke="white" stroke-width="2"/>
-							<text y="5" text-anchor="middle" fill="white" font-size="14">{i+1}</text>
+							<circle r="12" fill={i === 3 || i === 6 ? 'var(--map-excursion)' : 'var(--map-main)'} stroke="var(--map-marker-ink)" stroke-width="2"/>
+							<text y="5" text-anchor="middle" fill="var(--map-marker-ink)" font-size="14">{i+1}</text>
 							<text class="label" x={i === 3 ? 0 : 17} y={i === 3 ? -19 : 5} text-anchor={i === 3 ? 'middle' : 'start'}>{label}</text>
 						</g>
 					))}
@@ -88,35 +88,62 @@ const stops = [
 </figure>
 
 <style>
-	.journey { margin: 1.5rem 0; container-type: inline-size; }
+	.journey {
+		margin: 1.5rem 0;
+		container-type: inline-size;
+		--map-land: #f7f5ed;
+		--map-water: #cfe8f2;
+		--map-park: #dcebd6;
+		--map-river: #b5d3d7;
+		--map-label: #182f45;
+		--map-district: #486a73;
+		--map-main: #1960ad;
+		--map-optional: #b7580b;
+		--map-excursion: #007766;
+		--map-return: #7745a4;
+		--map-marker-ink: white;
+	}
+	:global([data-theme='dark']) .journey {
+		--map-land: #192330;
+		--map-water: #103955;
+		--map-park: #1d433a;
+		--map-river: #386179;
+		--map-label: #f0f5fc;
+		--map-district: #a5c6d8;
+		--map-main: #74baff;
+		--map-optional: #ffb461;
+		--map-excursion: #52dfbf;
+		--map-return: #c9a1ff;
+		--map-marker-ink: #0c1725;
+	}
 	.layout { display: grid; gap: 18px; align-items: center; }
 	.chart { min-width: 0; }
 	.viewport { border-radius: 18px; overflow: hidden; touch-action: pan-y; user-select: none; }
 	.viewport.zoomed { touch-action: none; cursor: grab; }
 	.viewport.zoomed:active { cursor: grabbing; }
 	svg { display: block; width: 100%; aspect-ratio: 360 / 454; font: 700 16px sans-serif; }
-	.label, .notes { fill: #182f45; paint-order: stroke; stroke: #f7f5ed; stroke-width: 3px; stroke-linejoin: round; }
+	.label, .notes { fill: var(--map-label); paint-order: stroke; stroke: var(--map-land); stroke-width: 3px; stroke-linejoin: round; }
 	.notes { font-size: 14px; font-weight: 600; }
-	.district { font-size: 15px; letter-spacing: 3px; fill: #486a73; }
+	.district { font-size: 15px; letter-spacing: 3px; fill: var(--map-district); }
 	.controls:not([hidden]), .legend { display: flex; align-items: center; justify-content: center; gap: 10px; }
 	.controls { margin-top: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
 	button { height: 44px; min-width: 44px; padding: 0 12px; background: var(--surface-soft); color: var(--color-text); border: 1px solid var(--color-card-border); border-radius: 12px; font: inherit; cursor: pointer; }
 	button:not(:last-child) { font-size: 21px; }
-	button:hover:enabled { color: var(--color-accent); border-color: currentColor; }
+	button:hover:enabled { color: var(--color-accent-text); border-color: currentColor; }
 	button:disabled { opacity: .45; cursor: default; }
 	output { width: 48px; text-align: center; }
 	.schedule, figcaption { color: var(--color-text-muted); font-size: 14px; line-height: 1.55; }
 	strong, .stop a { font-weight: 700; text-underline-offset: 4px; color: var(--color-text); }
 	strong { font-size: 17px; }
-	.stop a:hover, .stop a:focus-visible { color: var(--color-accent); }
+	.stop a:hover, .stop a:focus-visible { color: var(--color-accent-text); }
 	.stop { display: flex; gap: 10px; align-items: baseline; margin-top: 10px; }
-	.stop span { width: 22px; text-align: center; border-radius: 50%; background: var(--color-accent-muted); color: var(--color-accent); font-weight: bold; }
+	.stop span { width: 22px; text-align: center; border-radius: 50%; background: var(--color-accent-muted); color: var(--color-accent-text); font-weight: bold; }
 	figcaption { margin-top: 12px; }
 	.legend { flex-wrap: wrap; margin: 10px 0 0; justify-content: center; font-size: 13px; color: var(--color-text-muted); }
-	.legend span::before { content: ''; display: inline-block; width: 18px; border-top: 3px solid #1960ad; vertical-align: middle; margin-right: 5px; }
-	.legend span:nth-child(2)::before { border-top: 3px dashed #b7580b; }
-	.legend span:nth-child(3)::before { border-color: #007766; }
-	.legend span:nth-child(4)::before { border-color: #7745a4; }
+	.legend span::before { content: ''; display: inline-block; width: 18px; border-top: 3px solid var(--map-main); vertical-align: middle; margin-right: 5px; }
+	.legend span:nth-child(2)::before { border-top: 3px dashed var(--map-optional); }
+	.legend span:nth-child(3)::before { border-color: var(--map-excursion); }
+	.legend span:nth-child(4)::before { border-color: var(--map-return); }
 	@container (min-width: 590px) {
 		.layout { grid-template-columns: 1.5fr 1fr; }
 		.stop { margin-top: 14px; }
