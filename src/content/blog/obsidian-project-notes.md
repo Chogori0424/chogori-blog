@@ -4,6 +4,9 @@ description: '同一天下午，两份排障报告，一份说没测，一份说
 category: 'AI 工具'
 tags: ['Obsidian', 'Codex', 'iCloud', 'GitHub', '知识管理']
 pubDate: '2026-12-27'
+updatedDate: '2026-12-27'
+heroImage: '../../assets/posts/obsidian-cover.webp'
+heroImageAlt: 'Obsidian 示例库中 Mac 外屏的状态页，分别记录重插、重启与未验证的 120Hz'
 ---
 
 如果要试试一个 AI 有没有读懂我的知识库，我会新开一个对话，问它一句：
@@ -14,7 +17,7 @@ pubDate: '2026-12-27'
 
 这题很容易答错。诊断报告里有 120Hz，系统支持这个模式，它和 144Hz 都可以只占用一条显示管线。再往后翻，还有我亲口确认的“重启成功”。这些话单独看都对，拼起来就容易多出一次我根本没做过的测试。
 
-[上回写外屏黑屏](https://chogori.xyz/blog/macbook-air-4k-144hz/)时，我最后用的是 **4K 144Hz，合盖，带扩展坞，保留 HDR**。这个组合重启成功过一次。拔线再插，还是短暂黑过。
+[上回写外屏黑屏](/blog/macbook-air-4k-144hz/)时，我最后用的是 **4K 144Hz，合盖，带扩展坞，保留 HDR**。这个组合重启成功过一次。拔线再插，还是短暂黑过。
 
 写博客写到这里可以收尾。排障却未必结束。过一阵子如果又黑了，我可能在手机上问 ChatGPT，也可能坐回 Mac 前让 Codex 翻报告。到那时，我最想省掉的一步，就是再把这几句话解释一遍。
 
@@ -41,7 +44,7 @@ pubDate: '2026-12-27'
 
 ## 七个项目，共用一套很短的目录
 
-我先把手头反复要查的东西摊开。音乐文件怎么整理、整理完在 Navidrome 里怎么显示，分开记。MoviePilot 负责的自动整理和 Emby 里最终能不能播放，也分开记。再加上家庭服务器、MacBook 和 Surge，一共七个项目。
+我先把手头反复要查的东西摊开。[音乐文件怎么整理](/blog/navidrome-private-music-library/)、整理完在 Navidrome 里怎么显示，分开记。MoviePilot 负责的自动整理和 Emby 里最终能不能播放，也分开记。再加上家庭服务器、MacBook 和 Surge，一共七个项目。
 
 怎么分，拿一张专辑就能说清楚。文件名错了，我要找入库配置。文件名对了，播放器里多出一首歌，我得查曲库扫描记录。放在同一页里，两种问题搜出来全是专辑名。
 
@@ -72,6 +75,11 @@ KnowledgeBase/
 | `DECISIONS.md` | 为什么停掉登录重连脚本？下次能不能自行恢复？ |
 | `TROUBLESHOOTING.md` | 又没信号时先怎么恢复画面？哪些读数容易误判？ |
 | `CHANGELOG.md` | 同一天的“没测”和“成功一次”，哪条在前？ |
+
+<figure class="post-figure">
+<a href="/uploads/posts/obsidian-history.webp"><img src="/uploads/posts/obsidian-history.webp" width="1344" height="756" alt="Obsidian 示例库打开 CHANGELOG，按时间分别记录重插和重启，左侧列出 MacBook 项目的六个文件" loading="lazy" decoding="async" /></a>
+<figcaption>图 1　两份报告怎么并存。封面是 STATUS，图中是 CHANGELOG。两张图均在 Obsidian 1.16.2 中用本文公开内容搭建的示例库截取，未展示私人笔记。</figcaption>
+</figure>
 
 平时我最常用的是前面那张总索引和项目里的两页：入口、状态。入口里的路径相对于原项目根目录，点到这里就知道去哪里查证。状态页尽量短，旧过程移到变更记录里。
 

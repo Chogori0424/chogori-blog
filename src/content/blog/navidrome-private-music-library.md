@@ -1,25 +1,28 @@
 ---
 title: '我的私人音乐库：从 beets 到 115、Navidrome 与 NaviBeat'
-description: '在 SV7 家庭服务器上搭建 Navidrome，将 115 作为音乐资产库、Mac 作为入库工作台，记录 FLAC 标签、发行版本、歌词、封面及远程挂载的实际问题。'
+description: '1,200 张专辑放在 115，Mac 负责整理，SV7 负责索引。记下核对发行版、保留歌词和封面的做法，以及为什么曲目查得到，播放还要等几秒。'
 category: '家庭服务器'
 tags: ['Navidrome', 'NaviBeat', '115', 'beets', 'Codex', 'FLAC', 'SV7', '家庭影音']
 pubDate: '2026-12-16'
-heroImage: 'https://chogori.xyz/uploads/navidrome-music-library-cover.svg'
+updatedDate: '2026-12-27'
+heroImage: '/uploads/navidrome-music-library-cover.svg'
+heroImageAlt: 'Navidrome 私人音乐库，使用 beets、115 和 NaviBeat'
 ---
 
-之前搭建影视库时，我逐渐形成了一个原则：媒体文件和元数据才是长期资产，服务端和播放器都应该可以替换。十二月开始整理本地音乐之后，我发现这个原则同样适用，而且音乐库对元数据的要求甚至比影视库更高。
+Apple Music 仍是我每天听歌用的服务。可我想留下一张专辑时，常常还想留住某次再版、某个混音或一套原声带。只在播放列表里点个收藏，将来未必还能找到同一版。
 
-Apple Music 仍然是我日常使用的流媒体服务。搭建私人音乐库并不是为了取代它，而是希望把自己真正想长期收藏的专辑、不同发行版本和原声带保存下来，不必完全依赖流媒体的版权变化。
+12 月 12 日统计目录时，115 上已经有约 1,200 张专辑、1.2 万首曲目。Mac 和 iPhone 都能通过 NaviBeat 连上 Navidrome。现在更花时间的是分清手里是哪一版、哪些标签应该保留，以及为什么专辑列表立刻就能打开，点播放却还要等几秒。
 
-目前这套系统已经能够通过 Navidrome 浏览和播放 115 上的音乐，Mac 和 iPhone 端则以 NaviBeat 为主要客户端。12 月 12 日的一次目录统计中，音乐库已经达到约 1,200 张专辑、1.2 万首曲目。这个规模下，真正花时间的已经不是安装服务，而是保证每张专辑的信息准确、完整，并且在未来还能继续维护。
-
-## 一、先明确每一层的职责
+## 一、一首歌从 Mac 到 iPhone 要经过哪里？<span id="一先明确每一层的职责"></span>
 
 我的音乐系统依然运行在松下 Let’s note SV7（i5-8250U、8 GB 内存）的 Debian 家庭服务器上，Navidrome 通过 Docker 部署，目前使用 0.65.0。
 
 和之前的 Emby 影视系统不同，音乐库更多依赖文件内的标签。文件名主要用于人工管理，专辑归属、艺人、年份和曲序则需要由正确的元数据表达。
 
-<img src="/uploads/navidrome-music-library-architecture.svg" alt="私人音乐库架构：Mac 本地入库、115 资产层、SV7 Navidrome 服务层与 Apple 客户端" loading="lazy" decoding="async" />
+<figure class="post-figure">
+<a href="/uploads/navidrome-music-library-architecture.svg"><img width="1120" height="440" src="/uploads/navidrome-music-library-architecture.svg" alt="私人音乐库架构：Mac 本地入库、115 资产层、SV7 Navidrome 服务层与 Apple 客户端" loading="lazy" decoding="async" /></a>
+<figcaption>图 1　从入库到播放。Mac 整理文件，115 保存正式副本，SV7 建索引，NaviBeat 用来听歌。</figcaption>
+</figure>
 
 各层职责如下：
 
@@ -31,7 +34,7 @@ Apple Music 仍然是我日常使用的流媒体服务。搭建私人音乐库�
 | SV7 / Navidrome | 扫描索引、检索、播放接口、收藏及播放统计 |
 | NaviBeat | Mac、iPhone 上的日常播放体验 |
 
-这里最重要的一点是：**115 是正式音乐资产库，Navidrome 不是标签的唯一真相源。** 即使未来更换服务端，已经整理好的 FLAC、歌词和封面仍然可以被其他播放器使用。不过收藏、歌单、播放次数等应用状态依旧需要单独备份，不能仅靠音频文件恢复。
+这里最重要的一点是：**我把标签写回 115 上的正式文件。** 即使未来更换服务端，已经整理好的 FLAC、歌词和封面仍然可以被其他播放器使用。不过收藏、歌单、播放次数等应用状态依旧需要单独备份，不能仅靠音频文件恢复。
 
 ## 二、部署：让音乐目录和应用数据彼此独立
 
@@ -57,11 +60,14 @@ services:
 
 我没有把清洗程序放进 Navidrome，也不让它承担远程文件整理的任务。对于需要人工修复的音乐，先在 Mac 本地完成，再同步到正式库。
 
-## 三、真正的核心：Codex + beets 入库流程
+## 三、交给 Codex 和 beets 的工作，哪些要自己核对？<span id="三真正的核心codex--beets-入库流程"></span>
 
 最初我也考虑过使用 Music Tag Web 一类的图形化标签工具，但现在实际使用的方案是以 beets 为基础，由 Codex 在线匹配发行信息并执行入库工作。对于中文音乐以及存在多个发行版本的专辑，单纯依赖自动匹配并不能保证结果正确。
 
-<img src="/uploads/navidrome-music-library-pipeline.svg" alt="音乐入库流水线：本地暂存、发行核对、标签清洗、质量验收、115 上传及增量索引" loading="lazy" decoding="async" />
+<figure class="post-figure">
+<a href="/uploads/navidrome-music-library-pipeline.svg"><img width="1120" height="590" src="/uploads/navidrome-music-library-pipeline.svg" alt="音乐入库流水线：本地暂存、发行核对、标签清洗、质量验收、115 上传及增量索引" loading="lazy" decoding="async" /></a>
+<figcaption>图 2　入库前先核对发行版本和曲目。不能确定的专辑暂留本地，核实后再合并到 115。</figcaption>
+</figure>
 
 每批资源首先进入本地待入库目录。确定对应的发行版本之后，再根据 MusicBrainz、Discogs 等资料核对曲目、碟号、发行年份及专辑类型。自动匹配不确定的项目不应该直接覆盖原有信息，尤其是华语专辑的再版、精选集和演唱会。
 
@@ -94,7 +100,7 @@ Music/
 └── 其他音乐/
 ~~~
 
-单碟专辑采用 01、02 这样的曲号；多碟专辑必须保留碟号信息，避免两张 CD 的第一首发生冲突。合作专辑优先按主要专辑艺人归档，单曲演唱者则由曲目级标签表达。中文显示尽量统一为简体，但不能因此破坏正式发行名称和原始信息。
+单碟第一首写成 `01 - 曲名.flac`，文件里的碟号和总碟数仍填 1。多碟平铺时，两张 CD 的第一首分别写成 `01-01 - 曲名.flac`、`02-01 - 曲名.flac`。合作专辑优先按主要专辑艺人归档，单曲演唱者则由曲目级标签表达。中文显示尽量统一为简体，但不能因此破坏正式发行名称和原始信息。
 
 | 标签 | 用途 |
 | --- | --- |
@@ -125,7 +131,7 @@ Navidrome 可以读取嵌入歌词和外置歌词，但能不能呈现逐字歌�
 
 目前遇到的一个实际问题是，曲目和专辑信息能够正常显示，但有时开始播放需要等待数秒，部分封面甚至要十多秒才出现。
 
-Navidrome 可以在本地数据库里很快返回索引信息，而读取音乐文件或提取封面仍可能触发远端访问。115 挂载层的文件读取延迟是目前优先怀疑的方向，但没有分层测量之前，不能简单断定所有延迟都来自 115。
+Navidrome 可以在本地数据库里很快返回索引信息，而读取音乐文件或提取封面仍可能触发远端访问。115 挂载层的文件读取延迟是目前优先怀疑的方向，但没有分层测量之前，还不能断定所有延迟都来自 115。
 
 我的排查顺序是：
 

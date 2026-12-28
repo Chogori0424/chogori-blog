@@ -1,44 +1,54 @@
 ---
-title: 'Surge 规则维护的工程化思路'
-description: '把代理规则当成小型工程维护：分层、命名、回归检查和变更记录都很重要。'
+title: 'Surge 规则越加越多，怎么判断哪条能删？'
+description: '从一条临时直连规则入手，按命中顺序定位问题，用正反两个请求检查影响范围，再给例外写上撤回条件。'
 category: '网络代理'
 tags: ['Surge', 'Quantumult X', '代理规则']
 pubDate: '2026-05-04'
-heroImage: '../../assets/blog-placeholder-2.jpg'
+updatedDate: '2026-12-27'
+heroImage: '../../assets/posts/surge-cover.webp'
+heroImageAlt: '交换机端口与连接到不同端口的彩色网线'
 ---
 
-Surge 规则写到后期，难点通常不在“能不能匹配”，而在“还能不能维护”。一份规则如果长期叠加例外、临时补丁和重复域名，最后很容易变成只敢追加、不敢整理的配置。
+一条临时直连规则救回了应用登录。几个月后，规则还在，应用已经更新了好几版。现在删掉它，会不会又登不上去？
 
-我的目标是把规则维护当成一个小型工程来处理。
+我希望翻到这条规则时，能直接知道三件事：**它排在这里的原因、当时修好的请求、删掉后该怎么测。**
 
-## 规则先分层
+## 一、先看实际命中，再决定改哪一层
 
-规则不应该只按来源堆在一起，而应该按职责分层：
+在 Surge 的规则模式里，普通规则从上到下匹配，先命中的那条决定请求怎么走。假设有下面两行，域名只作示例：
 
-- 基础直连：局域网、国内常见服务、运营商相关域名
-- 代理分流：需要稳定走代理的服务、区域限定服务
-- 广告与追踪：需要拦截或单独处理的域名
-- 临时例外：带有过期时间或复查说明的规则
+```ini
+DOMAIN-SUFFIX,example.com,DIRECT
+DOMAIN,login.example.com,REJECT
+```
 
-分层的好处是定位问题更快。一次命中异常时，可以先判断它属于哪一层，而不是从几千行规则里盲找。
+访问 `login.example.com` 时，第一行已经匹配，第二行没有机会生效。要让登录域名单独走一条策略，就得把具体域名放到宽泛的后缀之前。实际排障时，我会先打开请求记录，确认域名、命中规则和最终策略。
 
-## 命名要能说明意图
+<figure class="post-figure">
+<a href="/uploads/posts/rule-order.webp"><img src="/uploads/posts/rule-order.webp" width="1062" height="507" alt="Surge 手册说明普通规则的匹配顺序，以及预匹配与全局模式两种例外" loading="lazy" decoding="async" /></a>
+<figcaption>图 1　<a href="https://manual.nssurge.com/rules/overview.html#evaluation-order">Surge 官方手册的匹配顺序说明</a>。带 pre-matching 的规则会优先判断。切到全局直连或全局代理时，普通规则列表不参与判断。</figcaption>
+</figure>
 
-规则文件、策略组和注释都应该说明维护意图。例如 `streaming-global` 比 `proxy2` 更容易让半年后的自己看懂；`temp-direct-for-bank-app-2026-05` 比 `fix` 更适合作为临时例外。
+## 二、按用途整理，按优先级排列<span id="规则先分层"></span>
 
-命名不是装饰，它是维护成本的一部分。
+我把规则分成四类，方便查找。下面是维护时的分类，实际排列仍要看哪些域名会相互覆盖。
 
-## 每次变更都要可回退
+| 用途 | 需要写清的事 |
+| --- | --- |
+| 基础直连 | 哪些局域网或运营商服务必须留在本地网络 |
+| 代理分流 | 哪些服务需要特定出口，策略组失效时怎么处理 |
+| 广告与追踪 | 拦截哪个请求，正常登录、支付或内容加载会不会共用域名 |
+| 临时例外 | 为哪个版本添加，什么时候复查，满足什么条件就删除 |
 
-规则维护最怕“改完好像能用”。更稳的方式是把每次调整拆成小变更，并记录：
+<span id="命名要能说明意图"></span>策略组叫 `streaming-global`，比叫 `proxy2` 容易查。临时规则也一样，`temp-direct-for-bank-app-2026-05` 至少留下了用途和月份。真正要紧的撤回条件，我会写在规则旁边。
 
-- 为什么新增或删除这条规则
-- 影响的 App、域名或策略组
-- 是否需要同步到 Quantumult X
-- 是否需要一周后复查
+## 三、用两个请求检查一次改动<span id="每次变更都要可回退"></span>
 
-Git 对配置文件非常友好。只要规则是文本文件，就可以通过 diff 看见每次变更的真实范围。
+以[限制 iOS 更新的蜂窝下载](/blog/ios-update-cellular-apple-cdn-surge/)为例，只看更新包有没有停下来还不够。我还得在同一张蜂窝网上试一次正常的壁纸下载，再切回 Wi-Fi 看更新能不能继续。
 
-## 后续计划
+- **应该改变的请求**：确认命中了新规则，动作符合预期。
+- **应该保持原样的请求**：确认仍走原策略，尤其要查同一域名后缀下的其他服务。
 
-后面我会把 Surge 和 Quantumult X 的规则维护拆成更多具体文章，包括命名约定、规则转换、策略组拆分、测试方式和常见误判排查。
+<span id="后续计划"></span>我会把一次改动放在一个 Git 提交里，用 `git diff` 核对范围。需要同步到 Quantumult X 时，按它的语法另做验证。到了复查日，先临时停用例外，重新发起请求。如果原来的故障没有复现，正常功能也没受影响，再删除；如果故障回来，就恢复规则，把应用版本和下次复查条件补上。
+
+<small class="photo-credit">封面照片来自 <a href="https://commons.wikimedia.org/wiki/File:EthernetSwitch.jpg">Raysonho @ Open Grid Scheduler / Grid Engine / Wikimedia Commons</a>（<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>），已裁切并压缩。</small>

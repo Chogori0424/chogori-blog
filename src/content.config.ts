@@ -20,9 +20,11 @@ const blog = defineCollection({
 			pinned: z.boolean().default(false),
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
+			heroImageAlt: z.string().optional(),
 			heroImage: z.preprocess(
 				(value) => (value === '' ? undefined : value),
-				z.union([image(), z.string().min(1)]).optional(),
+				// public 下的站内地址直接交给浏览器，只有相对路径需要 Astro 导入。
+				z.union([z.string().startsWith('/'), image(), z.string().min(1)]).optional(),
 			),
 		}),
 });

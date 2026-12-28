@@ -5,6 +5,7 @@ category: '个人日志'
 tags: ['MacBook Air', 'macOS', 'ROG XG27UCS', 'USB-C', '显示器', 'AI 排障']
 pubDate: '2026-12-23'
 heroImage: '../../assets/mac-144hz.svg'
+heroImageAlt: 'MacBook Air 外接 4K 显示器，刷新率从 160 Hz 调至 144 Hz'
 ---
 
 三个月来，我的 Mac 一重启，外屏就可能黑掉。办法是开盖，把刷新率降到 60Hz，亮了再调回 160Hz。同一台屏、同一根线能稳定用一整天，平时休眠唤醒也正常，拔掉线再插回去却可能又没信号。
