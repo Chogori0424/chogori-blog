@@ -15,6 +15,8 @@ export async function GET(context) {
 			description: post.data.description,
 			pubDate: post.data.pubDate,
 			link: `/blog/${post.id}/`,
+			// 订阅地址改为 www，保留历史标识，避免阅读器重复推送旧文章。
+			customData: `<guid isPermaLink="true">https://chogori.xyz/blog/${encodeURIComponent(post.id)}/</guid>`,
 		})),
 	});
 }

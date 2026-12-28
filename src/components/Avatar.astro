@@ -1,5 +1,7 @@
 ---
-import { AUTHOR_AVATAR, AUTHOR_NAME } from '../consts';
+import { getImage } from 'astro:assets';
+import original from '../../public/images/avatar.png';
+import { AUTHOR_NAME } from '../consts';
 
 type AvatarVariant = 'site' | 'hero' | 'about';
 type ImageLoading = 'eager' | 'lazy';
@@ -20,8 +22,8 @@ const {
 	alt = AUTHOR_NAME,
 	class: className = '',
 	loading = 'eager',
-	decoding = 'sync',
-	fetchpriority = 'high',
+	decoding = 'async',
+	fetchpriority = 'auto',
 } = Astro.props;
 
 const dimensions: Record<AvatarVariant, { width: number; height: number }> = {
@@ -30,12 +32,23 @@ const dimensions: Record<AvatarVariant, { width: number; height: number }> = {
 	about: { width: 160, height: 160 },
 };
 const { width, height } = dimensions[variant];
+// 导航和文章署名复用同一组小图，只有点开预览才请求原始 PNG。
+const thumbnail = await getImage({
+	src: original,
+	width: variant === 'about' ? width : 32,
+	densities: [1, 2, 3],
+	format: 'webp',
+	quality: 90,
+});
 const avatarClass = ['avatar', `avatar--${variant}`, className].filter(Boolean).join(' ');
 ---
 
 <img
 	class={avatarClass}
-	src={AUTHOR_AVATAR}
+	src={thumbnail.src}
+	srcset={thumbnail.srcSet.attribute}
+	data-original-width={original.width}
+	data-original-height={original.height}
 	alt={alt}
 	width={width}
 	height={height}

@@ -1,4 +1,8 @@
-<div id="tiantian" hidden>
+---
+import sprite from '../../public/images/tiantian.webp';
+---
+
+<div id="tiantian" data-sprite={sprite.src} hidden>
 	<button class="cat" type="button" aria-label="和甜甜玩" title="点一点甜甜，或拖动换个位置"></button>
 	<button class="hide" type="button" aria-label="隐藏甜甜">×</button>
 	<span role="status" hidden></span>
@@ -60,13 +64,37 @@
 		if (Number.isFinite(x) && Number.isFinite(y)) place(x, y);
 		else place(small.matches ? 8 : 20, innerHeight - pet.offsetHeight - 24);
 	}
+	// 把“希望显示”与“图集已加载”分开，加载期间也能取消或切换屏幕尺寸。
+	let wanted = false;
+	let ready = false;
+	let loading = false;
+	let idle = false;
+	function loadSprite() {
+		if (!wanted || ready || loading || document.hidden) return;
+		loading = true;
+		const image = new Image();
+		image.fetchPriority = 'low';
+		image.onload = () => {
+			ready = true;
+			loading = false;
+			cat.style.backgroundImage = `url("${image.src}")`;
+			show(wanted);
+		};
+		image.onerror = () => {
+			loading = false;
+			show(false);
+		};
+		image.src = pet.dataset.sprite!;
+	}
 	function show(visible: boolean) {
-		pet.hidden = !visible;
+		wanted = visible;
+		pet.hidden = !visible || !ready;
 		bubble.hidden = true;
 		if (toggle) {
 			toggle.hidden = false;
 			toggle.textContent = visible ? '隐藏甜甜' : '显示甜甜';
 		}
+		if (idle) loadSprite();
 		position();
 		play();
 	}
@@ -75,8 +103,10 @@
 		show(value === null ? !small.matches : value === '1');
 	}
 	function switchPet() {
-		save('.visible', pet.hidden ? '1' : '0');
-		show(pet.hidden);
+		save('.visible', wanted ? '0' : '1');
+		show(!wanted);
+		// 用户主动打开时无需等浏览器空闲。
+		loadSprite();
 	}
 	toggle?.addEventListener('click', switchPet);
 	pet.querySelector('.hide')!.addEventListener('click', switchPet);
@@ -128,8 +158,21 @@
 	window.addEventListener('resize', position);
 	small.addEventListener('change', restore);
 	reduce.addEventListener('change', () => play());
-	document.addEventListener('visibilitychange', () => play());
+	document.addEventListener('visibilitychange', () => {
+		if (idle) loadSprite();
+		play();
+	});
 	restore();
+	function deferSprite() {
+		const start = () => {
+			idle = true;
+			loadSprite();
+		};
+		if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 1500 });
+		else setTimeout(start, 200);
+	}
+	if (document.readyState === 'complete') deferSprite();
+	else window.addEventListener('load', deferSprite, { once: true });
 </script>
 
 <style>
@@ -137,7 +180,7 @@
 	button { border: 0; padding: 0; cursor: pointer; }
 	.cat {
 		display: block; width: 100%; height: 100%; touch-action: none;
-		background: transparent url('/images/tiantian.webp') no-repeat 0 0 / 800% 1100%;
+		background: transparent no-repeat 0 0 / 800% 1100%;
 		cursor: grab; filter: drop-shadow(0 3px 3px #40200e20);
 	}
 	.cat:active { cursor: grabbing; }

@@ -16,8 +16,8 @@ async function preview(photo: Photo) {
 		const { default: PhotoSwipe } = await import('photoswipe');
 		const dataSource = group.map(({ image, src }) => ({
 			element: image, src: image.src.startsWith('blob:') ? image.src : src, msrc: image.currentSrc || image.src, alt: image.alt,
-			width: image.naturalWidth || image.width || 1200,
-			height: image.naturalHeight || image.height || 900,
+			width: Number(image.dataset.originalWidth) || image.naturalWidth || image.width || 1200,
+			height: Number(image.dataset.originalHeight) || image.naturalHeight || image.height || 900,
 		}));
 		const viewer = new PhotoSwipe({
 			dataSource, index: group.indexOf(photo), loop: false,

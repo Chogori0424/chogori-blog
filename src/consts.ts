@@ -1,21 +1,20 @@
+import hero from '../public/images/hero-k2.webp';
+import mobileHero from '../public/images/hero-k2-mobile.webp';
+
 // Global site data shared by pages, layouts, RSS, and category views.
 
 export const SITE_TITLE = 'Chogori Blog';
 export const SITE_DESCRIPTION = 'Chogori Lee 的个人技术博客';
 export const SITE_TAGLINE = '把零散的折腾，整理成能长期复用的资料。';
-export const SITE_URL = 'https://chogori.xyz';
+export const SITE_URL = 'https://www.chogori.xyz';
 export const AUTHOR_NAME = 'Chogori Lee';
 export const AUTHOR_ROLE = '模具注塑工艺工程师';
 export const AUTHOR_AVATAR = '/images/avatar.png';
 // 分享卡片继续使用位图，兼容不解析 SVG 的客户端。
 export const SITE_IMAGE = '/images/avatar.webp';
-/**
- * 首页首屏背景照片（例如乔戈里峰实拍），放到 public/images/ 下后填路径，如 '/images/hero-k2.webp'。
- * 留空时使用内置的雪山插画（自动区分浅色/暗色）。
- */
-export const HERO_IMAGE = '/images/hero-k2.webp';
-/** 手机端竖图（可选），屏宽 760px 以下使用；留空则手机也用 HERO_IMAGE */
-export const HERO_IMAGE_MOBILE = '/images/hero-k2-mobile.webp';
+// 以带内容哈希的地址加载背景，原有公开链接继续有效。留空时使用内置插画。
+export const HERO_IMAGE = hero.src;
+export const HERO_IMAGE_MOBILE = mobileHero.src;
 
 /**
  * 分类定义。

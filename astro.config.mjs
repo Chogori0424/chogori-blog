@@ -6,7 +6,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://chogori.xyz',
+	site: 'https://www.chogori.xyz',
 	integrations: [mdx(), sitemap()],
 	markdown: {
 		shikiConfig: {
