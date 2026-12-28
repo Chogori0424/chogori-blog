@@ -1,12 +1,13 @@
 ---
 title: 'CD、QQ 音乐和 Apple Music，听到的是同一份音源吗？'
 description: '15 张专辑、436 份文件。QQ 音乐与 Apple Music 主对照的 109 首里，63 首音乐数据相同。宇多田光的七首 Hi-Res 连一个采样值都不差。'
-category: '音频设备'
+category: '听音随笔'
 tags: ['科学 HiFi', 'CD', 'QQ 音乐', 'Apple Music', '无损音乐', 'XLD']
 pinned: true
 pubDate: '2026-12-20'
 updatedDate: '2026-12-21'
 heroImage: '../../assets/cd-qq-apple-lossless.svg'
+heroImageAlt: '《主旋律》左声道局部波形，CD 抓轨与两家平台的采样位置略有偏移'
 ---
 
 <aside style="margin:1.4em 0;padding:1em 1.2em;border-left:4px solid #279887;background:color-mix(in srgb,#279887 8%,transparent);border-radius:0 10px 10px 0;line-height:1.85"><strong>先说答案</strong><br>三份《山丘》只差首尾静音，音乐完全一样，我留自己抓的 CD。<br>QQ 音乐和 Apple Music 主对照的 109 首歌里，63 首音乐数据相同，其中七首是逐点相同的 24 bit / 96 kHz。<br>补测两张 Hi-Res 专辑共 42 首，Apple Music 全部是 24 bit / 96 kHz，QQ 音乐只有 7 首达到这一规格。<br>我自己保留着三份订阅。如果你只打算订一家，又看重高解析音源，我推荐 Apple Music。</aside>
@@ -441,7 +442,7 @@ Apple Music 拼接版比 CD 多 987,585 帧，按未取整的时长相减是 22.
 <li id="ref-8" style="display:grid;grid-template-columns:2.6em minmax(0,1fr);margin:0;padding:.72em 0;border-bottom:1px solid var(--color-border);scroll-margin-top:105px"><a style="text-decoration:none;font-variant-numeric:tabular-nums" href="#cite-8" title="返回正文引用处" aria-label="返回第 8 处引文">[8]</a><span>James Horner. <a href="https://music.apple.com/us/album/titanic-music-from-the-motion-picture-collectors/507536640" target="_blank" rel="noopener noreferrer">Titanic (Music from the Motion Picture) [Collector’s Anniversary Edition]</a> [EB/OL]. Apple Music，周年收藏版封面及曲目表. [2026-12-21].</span></li>
 <li id="ref-9" style="display:grid;grid-template-columns:2.6em minmax(0,1fr);margin:0;padding:.72em 0;border-bottom:1px solid var(--color-border);scroll-margin-top:105px"><a style="text-decoration:none;font-variant-numeric:tabular-nums" href="#cite-9" title="返回正文引用处" aria-label="返回第 9 处引文">[9]</a><span>IFPI. <a href="https://isrc.ifpi.org/faqs" target="_blank" rel="noopener noreferrer">ISRC FAQ · Changes to existing recordings</a> [EB/OL]. 重制录音的编码规则. [2026-12-21].</span></li>
 <li id="ref-10" style="display:grid;grid-template-columns:2.6em minmax(0,1fr);margin:0;padding:.72em 0;border-bottom:1px solid var(--color-border);scroll-margin-top:105px"><a style="text-decoration:none;font-variant-numeric:tabular-nums" href="#cite-10" title="返回正文引用处" aria-label="返回第 10 处引文">[10]</a><span><a href="https://www.musik-sammler.de/release/u2-the-joshua-tree-cd-533729/" target="_blank" rel="noopener noreferrer">Musik-Sammler. U2 · The Joshua Tree，实物记录 533729</a> [EB/OL]. [2026-12-21].</span></li>
-<li id="ref-11" style="display:grid;grid-template-columns:2.6em minmax(0,1fr);margin:0;padding:.72em 0;border-bottom:1px solid var(--color-border);scroll-margin-top:105px"><a style="text-decoration:none;font-variant-numeric:tabular-nums" href="#cite-11" title="返回正文引用处" aria-label="返回第 11 处引文">[11]</a><span><a href="https://www.vh1.com/news/1kdc2m/friends-20-most-memorable-musical-moments" target="_blank" rel="noopener noreferrer">VH1. The 20 Most Memorable Musical Moments From Friends</a> [EB/OL]. [2026-12-21].</span></li>
+<li id="ref-11" style="display:grid;grid-template-columns:2.6em minmax(0,1fr);margin:0;padding:.72em 0;border-bottom:1px solid var(--color-border);scroll-margin-top:105px"><a style="text-decoration:none;font-variant-numeric:tabular-nums" href="#cite-11" title="返回正文引用处" aria-label="返回第 11 处引文">[11]</a><span><a href="https://www.vh1.com/news/1kdc2m/friends-20-most-memorable-musical-moments" target="_blank" rel="noopener noreferrer">VH1. The 20 Most Memorable Musical Moments From Friends</a> [EB/OL]. [2026-12-21].（原链接现跳转至 VH1 首页。）</span></li>
 <li id="ref-12" style="display:grid;grid-template-columns:2.6em minmax(0,1fr);margin:0;padding:.72em 0;border-bottom:1px solid var(--color-border);scroll-margin-top:105px"><a style="text-decoration:none;font-variant-numeric:tabular-nums" href="#cite-12" title="返回正文引用处" aria-label="返回第 12 处引文">[12]</a><span>王菲. <a href="https://music.apple.com/us/album/%E6%98%AF%E5%90%8D%E7%8E%8B%E8%8F%B2-ep/6844427279" target="_blank" rel="noopener noreferrer">是名王菲 – EP</a> [EB/OL]. Apple Music, 2026-12-15，专辑封面及曲目表. [2026-12-21].</span></li>
 <li id="ref-13" style="display:grid;grid-template-columns:2.6em minmax(0,1fr);margin:0;padding:.72em 0;border-bottom:1px solid var(--color-border);scroll-margin-top:105px"><a style="text-decoration:none;font-variant-numeric:tabular-nums" href="#cite-13" title="返回正文引用处" aria-label="返回第 13 处引文">[13]</a><span>The Beatles. <a href="https://music.apple.com/us/album/abbey-road-remastered/1441164426" target="_blank" rel="noopener noreferrer">Abbey Road (Remastered)</a> [EB/OL]. Apple Music，专辑封面及曲目表. [2026-12-21].</span></li>
 <li id="ref-14" style="display:grid;grid-template-columns:2.6em minmax(0,1fr);margin:0;padding:.72em 0;border-bottom:1px solid var(--color-border);scroll-margin-top:105px"><a style="text-decoration:none;font-variant-numeric:tabular-nums" href="#cite-14" title="返回正文引用处" aria-label="返回第 14 处引文">[14]</a><span>The Beatles. <a href="https://www.thebeatles.com/abbey-road-special-anniversary-editions-2019" target="_blank" rel="noopener noreferrer">Abbey Road – Special Anniversary Editions (2019)</a> [EB/OL]. [2026-12-21].</span></li>
@@ -478,7 +479,7 @@ Apple Music 拼接版比 CD 多 987,585 帧，按未取整的时长相减是 22.
 
 ## 版本修订记录
 
-- **2026 年 12 月 21 日 · 第五版**　补测宇多田光《First Love》和陈奕迅《FEAR and DREAMS》。新增 7 首同规格对照，另列 35 首降采样结果，更新频谱图、复核包及订阅建议。
-- **2026 年 12 月 21 日 · 第四版**　按差异成因重排案例，复核 91 首三方共同样本，补充《等》的频段检查、个人 ABX 经历和实体唱片的收藏价值。
-- **2026 年 12 月 21 日 · 第二、三版**　加入八张专辑的逐轨与整碟比较，复查《山雀》的量化误差和《范特西》的 23 个异常采样值。
-- **2026 年 12 月 20 日 · 初版**　发布首批五张专辑的比较，补测《Titanic》1997 年原声版。
+- **2026 年 12 月 21 日 · 第五版** 补测宇多田光《First Love》和陈奕迅《FEAR and DREAMS》。新增 7 首同规格对照，另列 35 首降采样结果，更新频谱图、复核包及订阅建议。
+- **2026 年 12 月 21 日 · 第四版** 按差异成因重排案例，复核 91 首三方共同样本，补充《等》的频段检查、个人 ABX 经历和实体唱片的收藏价值。
+- **2026 年 12 月 21 日 · 第二、三版** 加入八张专辑的逐轨与整碟比较，复查《山雀》的量化误差和《范特西》的 23 个异常采样值。
+- **2026 年 12 月 20 日 · 初版** 发布首批五张专辑的比较，补测《Titanic》1997 年原声版。

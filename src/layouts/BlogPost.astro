@@ -22,6 +22,7 @@ interface Props {
 	pubDate: Date;
 	updatedDate?: Date;
 	heroImage?: ImageMetadata | string;
+	heroImageAlt?: string;
 	category?: string;
 	tags?: string[];
 	headings?: MarkdownHeading[];
@@ -37,6 +38,7 @@ const {
 	pubDate,
 	updatedDate,
 	heroImage,
+	heroImageAlt,
 	category,
 	tags = [],
 	headings = [],
@@ -192,6 +194,31 @@ const meta = category ? getCategoryByName(category) : undefined;
 				max-width: 100%;
 				border-radius: var(--radius-container);
 			}
+			.prose :global(.post-figure) {
+				margin: 1.8em 0;
+			}
+			.prose :global(.post-figure img) {
+				display: block;
+				height: auto;
+				margin: 0 auto;
+			}
+			.prose :global(.post-figure a:has(> img)) {
+				display: block;
+				width: fit-content;
+				max-width: 100%;
+				margin: auto;
+			}
+			.prose :global(.post-figure.portrait img) {
+				max-width: min(100%, 19rem);
+			}
+			.prose :global(.post-figure figcaption),
+			.prose :global(.photo-credit) {
+				display: block;
+				margin-top: 0.75em;
+				font-size: 0.86em;
+				line-height: 1.7;
+				color: var(--color-text-secondary);
+			}
 			.prose :global(table) {
 				display: block;
 				max-width: 100%;
@@ -331,7 +358,7 @@ const meta = category ? getCategoryByName(category) : undefined;
 
 			{hasCover(heroImage) && (
 				<div class="post-cover">
-					<PostCover image={heroImage} eager />
+					<PostCover image={heroImage} alt={heroImageAlt} eager />
 				</div>
 			)}
 
