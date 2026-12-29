@@ -41,7 +41,7 @@ def line(x1, y1, x2, y2, tone='rule', width=1.5):
 
 
 def position(ms):
-    return 210 + ms * 0.5
+    return 220 + ms * 0.5
 
 
 def point(x, y, kind):
@@ -51,33 +51,32 @@ def point(x, y, kind):
 
 
 first, last = EVENTS[1][0], EVENTS[-1][0]
-label(28, 48, '百度网盘冷启动请求时间线', 31, bold=True)
-label(692, 46, '20:58  /  Surge iOS', 21, 'muted', 'right')
-line(28, 70, 692, 70)
-label(28, 117, '首条广告连接比开屏配置早', 28, bold=True)
-label(380, 117, f'约 {last-first} ms', 32, 'blue', bold=True)
+label(28, 42, '百度网盘冷启动请求时间线', 24, 'muted')
+label(692, 42, 'Surge iOS  ·  20:58', 23, 'muted', 'right')
+label(28, 102, '首条广告连接比开屏配置早', 32, bold=True)
+label(428, 102, f'约 {last - first} ms', 38, 'blue', bold=True)
 
-label(28, 166, '请求', 20, 'muted')
-label(692, 166, '发起 (ms)', 20, 'muted', 'right')
+label(28, 161, '请求', 22, 'muted')
+label(692, 161, '毫秒', 22, 'muted', 'right')
 ticks = range(0, last + 1, 180)
 for ms in ticks:
-    label(position(ms), 166, str(ms), 20, 'muted', 'center')
-line(28, 181, 692, 181)
+    label(position(ms), 161, str(ms), 23, 'muted', 'center')
+line(28, 176, 692, 176)
 for i, (ms, name, host, kind) in enumerate(EVENTS):
-    y = 211 + 74 * i
-    label(28, y + 8, name, 25, bold=True)
-    label(28, y + 36, host, 22, 'muted')
-    label(692, y + 8, str(ms), 25, align='right', bold=True)
+    y = 207 + 75 * i
+    label(28, y + 9, name, 27)
+    label(28, y + 39, host, 23, 'muted')
+    label(692, y + 9, str(ms), 28, align='right', bold=True)
     line(position(0), y, position(last), y, width=2)
     for tick in ticks:
         x = position(tick)
         line(x, y - 5, x, y + 5, 'axis')
     point(position(ms), y, kind)
 line(28, 636, 692, 636)
-label(28, 666, '首次 /xep/getcfg 为零点，精度约 10 ms', 20, 'muted')
-for x, kind, name in [(455, 'config', '网盘配置'), (590, 'ad', '广告连接')]:
+label(28, 666, '以启动配置为零点，精度约 10 ms', 22, 'muted')
+for x, kind, name in [(444, 'config', '网盘配置'), (582, 'ad', '广告连接')]:
     point(x, 659, kind)
-    label(x + 18, 666, name, 20, 'muted')
+    label(x + 18, 666, name, 22, 'muted')
 
 # 保留可选取文字，浏览器使用本地简体中文字体。固定主题由 Astro 路由生成。
 buf = StringIO()
@@ -102,8 +101,21 @@ for node in svg.iter():
         for key, hex_code in color.items():
             style = style.replace(hex_code, f'var(--{key}, {hex_code})')
         node.set('style', style.replace("font-family: 'Noto Sans CJK JP'; ", ''))
+    if node.tag == f'{{{ns}}}text':
+        if node.text in {event[2] for event in EVENTS}:
+            node.set('class', 'host')
+        elif node.text in {event[1] for event in EVENTS}:
+            node.set('class', 'request')
 css = svg.find(f'.//{{{ns}}}style')
-css.text += '\ntext { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; }\n@media (prefers-color-scheme: dark) { svg {\n'
+css.text += """
+text {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.request { font-weight: 500; }
+.host { font-family: "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; }
+@media (prefers-color-scheme: dark) { svg {
+"""
 css.text += ''.join(f'  --{key}: {dark};\n' for key, (_, dark) in PALETTE.items()) + '} }\n'
 ET.indent(svg)
 ET.ElementTree(svg).write(OUT, encoding='utf-8')

@@ -3,7 +3,12 @@
   <desc id="desc">菱形表示网盘配置，圆点表示广告连接。启动配置 0 毫秒，首条广告连接 60 毫秒，穿山甲 90 毫秒，优量汇 120 毫秒，百度广告 340 毫秒，开屏配置 720 毫秒。</desc>
   <defs>
     <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}
-text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; }
+text {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.request { font-weight: 500; }
+.host { font-family: "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; }
 @media (prefers-color-scheme: dark) { svg {
   --paper: #15191f;
   --ink: #f2f5fa;
@@ -20,263 +25,260 @@ text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-s
     </g>
     <g id="axes_1">
       <g id="line2d_1">
-        <path d="M 28 70  L 692 70  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 28 176  L 692 176  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_2">
-        <path d="M 28 181  L 692 181  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 220 207  L 580 207  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 2; stroke-linecap: square" />
       </g>
       <g id="line2d_3">
-        <path d="M 210 211  L 570 211  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 2; stroke-linecap: square" />
+        <path d="M 220 202  L 220 212  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_4">
-        <path d="M 210 206  L 210 216  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 310 202  L 310 212  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_5">
-        <path d="M 300 206  L 300 216  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 400 202  L 400 212  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_6">
-        <path d="M 390 206  L 390 216  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 490 202  L 490 212  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_7">
-        <path d="M 480 206  L 480 216  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 580 202  L 580 212  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_8">
-        <path d="M 570 206  L 570 216  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 220 282  L 580 282  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 2; stroke-linecap: square" />
       </g>
       <g id="line2d_9">
-        <path d="M 210 285  L 570 285  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 2; stroke-linecap: square" />
+        <path d="M 220 277  L 220 287  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_10">
-        <path d="M 210 280  L 210 290  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 310 277  L 310 287  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_11">
-        <path d="M 300 280  L 300 290  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 400 277  L 400 287  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_12">
-        <path d="M 390 280  L 390 290  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 490 277  L 490 287  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_13">
-        <path d="M 480 280  L 480 290  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 580 277  L 580 287  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_14">
-        <path d="M 570 280  L 570 290  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 220 357  L 580 357  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 2; stroke-linecap: square" />
       </g>
       <g id="line2d_15">
-        <path d="M 210 359  L 570 359  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 2; stroke-linecap: square" />
+        <path d="M 220 352  L 220 362  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_16">
-        <path d="M 210 354  L 210 364  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 310 352  L 310 362  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_17">
-        <path d="M 300 354  L 300 364  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 400 352  L 400 362  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_18">
-        <path d="M 390 354  L 390 364  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 490 352  L 490 362  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_19">
-        <path d="M 480 354  L 480 364  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 580 352  L 580 362  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_20">
-        <path d="M 570 354  L 570 364  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 220 432  L 580 432  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 2; stroke-linecap: square" />
       </g>
       <g id="line2d_21">
-        <path d="M 210 433  L 570 433  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 2; stroke-linecap: square" />
+        <path d="M 220 427  L 220 437  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_22">
-        <path d="M 210 428  L 210 438  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 310 427  L 310 437  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_23">
-        <path d="M 300 428  L 300 438  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 400 427  L 400 437  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_24">
-        <path d="M 390 428  L 390 438  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 490 427  L 490 437  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_25">
-        <path d="M 480 428  L 480 438  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 580 427  L 580 437  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_26">
-        <path d="M 570 428  L 570 438  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 220 507  L 580 507  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 2; stroke-linecap: square" />
       </g>
       <g id="line2d_27">
-        <path d="M 210 507  L 570 507  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 2; stroke-linecap: square" />
+        <path d="M 220 502  L 220 512  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_28">
-        <path d="M 210 502  L 210 512  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 310 502  L 310 512  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_29">
-        <path d="M 300 502  L 300 512  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 400 502  L 400 512  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_30">
-        <path d="M 390 502  L 390 512  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 490 502  L 490 512  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_31">
-        <path d="M 480 502  L 480 512  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 580 502  L 580 512  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_32">
-        <path d="M 570 502  L 570 512  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 220 582  L 580 582  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 2; stroke-linecap: square" />
       </g>
       <g id="line2d_33">
-        <path d="M 210 581  L 570 581  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 2; stroke-linecap: square" />
+        <path d="M 220 577  L 220 587  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_34">
-        <path d="M 210 576  L 210 586  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 310 577  L 310 587  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_35">
-        <path d="M 300 576  L 300 586  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 400 577  L 400 587  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_36">
-        <path d="M 390 576  L 390 586  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 490 577  L 490 587  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_37">
-        <path d="M 480 576  L 480 586  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
+        <path d="M 580 577  L 580 587  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="line2d_38">
-        <path d="M 570 576  L 570 586  " style="fill: none; stroke: var(--axis, #8595aa); stroke-width: 1.5; stroke-linecap: square" />
-      </g>
-      <g id="line2d_39">
         <path d="M 28 636  L 692 636  " style="fill: none; stroke: var(--rule, #d6dfe9); stroke-width: 1.5; stroke-linecap: square" />
       </g>
       <g id="text_1">
-        <text style="font-weight: 700; font-size: 31px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="48" transform="rotate(-0 28 48)">百度网盘冷启动请求时间线</text>
+        <text style="font-size: 24px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="42" transform="rotate(-0 28 42)">百度网盘冷启动请求时间线</text>
       </g>
       <g id="text_2">
-        <text style="font-size: 21px; text-anchor: end; fill: var(--muted, #506075)" x="692" y="46" transform="rotate(-0 692 46)">20:58  /  Surge iOS</text>
+        <text style="font-size: 23px; text-anchor: end; fill: var(--muted, #506075)" x="692" y="42" transform="rotate(-0 692 42)">Surge iOS  ·  20:58</text>
       </g>
       <g id="text_3">
-        <text style="font-weight: 700; font-size: 28px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="117" transform="rotate(-0 28 117)">首条广告连接比开屏配置早</text>
+        <text style="font-weight: 700; font-size: 32px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="102" transform="rotate(-0 28 102)">首条广告连接比开屏配置早</text>
       </g>
       <g id="text_4">
-        <text style="font-weight: 700; font-size: 32px; text-anchor: start; fill: var(--blue, #105bc4)" x="380" y="117" transform="rotate(-0 380 117)">约 660 ms</text>
+        <text style="font-weight: 700; font-size: 38px; text-anchor: start; fill: var(--blue, #105bc4)" x="428" y="102" transform="rotate(-0 428 102)">约 660 ms</text>
       </g>
       <g id="text_5">
-        <text style="font-size: 20px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="166" transform="rotate(-0 28 166)">请求</text>
+        <text style="font-size: 22px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="161" transform="rotate(-0 28 161)">请求</text>
       </g>
       <g id="text_6">
-        <text style="font-size: 20px; text-anchor: end; fill: var(--muted, #506075)" x="692" y="166" transform="rotate(-0 692 166)">发起 (ms)</text>
+        <text style="font-size: 22px; text-anchor: end; fill: var(--muted, #506075)" x="692" y="161" transform="rotate(-0 692 161)">毫秒</text>
       </g>
       <g id="text_7">
-        <text style="font-size: 20px; text-anchor: middle; fill: var(--muted, #506075)" x="210" y="166" transform="rotate(-0 210 166)">0</text>
+        <text style="font-size: 23px; text-anchor: middle; fill: var(--muted, #506075)" x="220" y="161" transform="rotate(-0 220 161)">0</text>
       </g>
       <g id="text_8">
-        <text style="font-size: 20px; text-anchor: middle; fill: var(--muted, #506075)" x="300" y="166" transform="rotate(-0 300 166)">180</text>
+        <text style="font-size: 23px; text-anchor: middle; fill: var(--muted, #506075)" x="310" y="161" transform="rotate(-0 310 161)">180</text>
       </g>
       <g id="text_9">
-        <text style="font-size: 20px; text-anchor: middle; fill: var(--muted, #506075)" x="390" y="166" transform="rotate(-0 390 166)">360</text>
+        <text style="font-size: 23px; text-anchor: middle; fill: var(--muted, #506075)" x="400" y="161" transform="rotate(-0 400 161)">360</text>
       </g>
       <g id="text_10">
-        <text style="font-size: 20px; text-anchor: middle; fill: var(--muted, #506075)" x="480" y="166" transform="rotate(-0 480 166)">540</text>
+        <text style="font-size: 23px; text-anchor: middle; fill: var(--muted, #506075)" x="490" y="161" transform="rotate(-0 490 161)">540</text>
       </g>
       <g id="text_11">
-        <text style="font-size: 20px; text-anchor: middle; fill: var(--muted, #506075)" x="570" y="166" transform="rotate(-0 570 166)">720</text>
+        <text style="font-size: 23px; text-anchor: middle; fill: var(--muted, #506075)" x="580" y="161" transform="rotate(-0 580 161)">720</text>
       </g>
       <g id="text_12">
-        <text style="font-weight: 700; font-size: 25px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="219" transform="rotate(-0 28 219)">启动配置</text>
+        <text style="font-size: 27px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="216" transform="rotate(-0 28 216)" class="request">启动配置</text>
       </g>
       <g id="text_13">
-        <text style="font-size: 22px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="247" transform="rotate(-0 28 247)">/xep/getcfg</text>
+        <text style="font-size: 23px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="246" transform="rotate(-0 28 246)" class="host">/xep/getcfg</text>
       </g>
       <g id="text_14">
-        <text style="font-weight: 700; font-size: 25px; text-anchor: end; fill: var(--ink, #162435)" x="692" y="219" transform="rotate(-0 692 219)">0</text>
+        <text style="font-weight: 700; font-size: 28px; text-anchor: end; fill: var(--ink, #162435)" x="692" y="216" transform="rotate(-0 692 216)">0</text>
       </g>
       <g id="PathCollection_1">
         <defs>
           <path id="mf871c6073c" d="M -0 10.606602  L 10.606602 0  L 0 -10.606602  L -10.606602 -0  z " style="stroke: var(--paper, #ffffff); stroke-width: 1.5" />
         </defs>
         <g clip-path="url(#pff13cfb92a)">
-          <use xlink:href="#mf871c6073c" x="210" y="211" style="fill: var(--ink, #162435); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
+          <use xlink:href="#mf871c6073c" x="220" y="207" style="fill: var(--ink, #162435); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
         </g>
       </g>
       <g id="text_15">
-        <text style="font-weight: 700; font-size: 25px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="293" transform="rotate(-0 28 293)">首条广告连接</text>
+        <text style="font-size: 27px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="291" transform="rotate(-0 28 291)" class="request">首条广告连接</text>
       </g>
       <g id="text_16">
-        <text style="font-size: 22px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="321" transform="rotate(-0 28 321)">api-v3.mentamob.com</text>
+        <text style="font-size: 23px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="321" transform="rotate(-0 28 321)" class="host">api-v3.mentamob.com</text>
       </g>
       <g id="text_17">
-        <text style="font-weight: 700; font-size: 25px; text-anchor: end; fill: var(--ink, #162435)" x="692" y="293" transform="rotate(-0 692 293)">60</text>
+        <text style="font-weight: 700; font-size: 28px; text-anchor: end; fill: var(--ink, #162435)" x="692" y="291" transform="rotate(-0 692 291)">60</text>
       </g>
       <g id="PathCollection_2">
         <defs>
           <path id="m6a981debd5" d="M 0 8.660254  C 2.296726 8.660254 4.499694 7.747755 6.123724 6.123724  C 7.747755 4.499694 8.660254 2.296726 8.660254 0  C 8.660254 -2.296726 7.747755 -4.499694 6.123724 -6.123724  C 4.499694 -7.747755 2.296726 -8.660254 0 -8.660254  C -2.296726 -8.660254 -4.499694 -7.747755 -6.123724 -6.123724  C -7.747755 -4.499694 -8.660254 -2.296726 -8.660254 0  C -8.660254 2.296726 -7.747755 4.499694 -6.123724 6.123724  C -4.499694 7.747755 -2.296726 8.660254 0 8.660254  z " style="stroke: var(--paper, #ffffff); stroke-width: 1.5" />
         </defs>
         <g clip-path="url(#pff13cfb92a)">
-          <use xlink:href="#m6a981debd5" x="240" y="285" style="fill: var(--blue, #105bc4); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
+          <use xlink:href="#m6a981debd5" x="250" y="282" style="fill: var(--blue, #105bc4); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
         </g>
       </g>
       <g id="text_18">
-        <text style="font-weight: 700; font-size: 25px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="367" transform="rotate(-0 28 367)">穿山甲</text>
+        <text style="font-size: 27px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="366" transform="rotate(-0 28 366)" class="request">穿山甲</text>
       </g>
       <g id="text_19">
-        <text style="font-size: 22px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="395" transform="rotate(-0 28 395)">api-access.pangolin-sdk-toutiao.com</text>
+        <text style="font-size: 23px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="396" transform="rotate(-0 28 396)" class="host">api-access.pangolin-sdk-toutiao.com</text>
       </g>
       <g id="text_20">
-        <text style="font-weight: 700; font-size: 25px; text-anchor: end; fill: var(--ink, #162435)" x="692" y="367" transform="rotate(-0 692 367)">90</text>
+        <text style="font-weight: 700; font-size: 28px; text-anchor: end; fill: var(--ink, #162435)" x="692" y="366" transform="rotate(-0 692 366)">90</text>
       </g>
       <g id="PathCollection_3">
         <g clip-path="url(#pff13cfb92a)">
-          <use xlink:href="#m6a981debd5" x="255" y="359" style="fill: var(--blue, #105bc4); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
+          <use xlink:href="#m6a981debd5" x="265" y="357" style="fill: var(--blue, #105bc4); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
         </g>
       </g>
       <g id="text_21">
-        <text style="font-weight: 700; font-size: 25px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="441" transform="rotate(-0 28 441)">优量汇</text>
+        <text style="font-size: 27px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="441" transform="rotate(-0 28 441)" class="request">优量汇</text>
       </g>
       <g id="text_22">
-        <text style="font-size: 22px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="469" transform="rotate(-0 28 469)">v2mi.gdt.qq.com</text>
+        <text style="font-size: 23px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="471" transform="rotate(-0 28 471)" class="host">v2mi.gdt.qq.com</text>
       </g>
       <g id="text_23">
-        <text style="font-weight: 700; font-size: 25px; text-anchor: end; fill: var(--ink, #162435)" x="692" y="441" transform="rotate(-0 692 441)">120</text>
+        <text style="font-weight: 700; font-size: 28px; text-anchor: end; fill: var(--ink, #162435)" x="692" y="441" transform="rotate(-0 692 441)">120</text>
       </g>
       <g id="PathCollection_4">
         <g clip-path="url(#pff13cfb92a)">
-          <use xlink:href="#m6a981debd5" x="270" y="433" style="fill: var(--blue, #105bc4); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
+          <use xlink:href="#m6a981debd5" x="280" y="432" style="fill: var(--blue, #105bc4); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
         </g>
       </g>
       <g id="text_24">
-        <text style="font-weight: 700; font-size: 25px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="515" transform="rotate(-0 28 515)">百度广告</text>
+        <text style="font-size: 27px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="516" transform="rotate(-0 28 516)" class="request">百度广告</text>
       </g>
       <g id="text_25">
-        <text style="font-size: 22px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="543" transform="rotate(-0 28 543)">mobads.baidu.com</text>
+        <text style="font-size: 23px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="546" transform="rotate(-0 28 546)" class="host">mobads.baidu.com</text>
       </g>
       <g id="text_26">
-        <text style="font-weight: 700; font-size: 25px; text-anchor: end; fill: var(--ink, #162435)" x="692" y="515" transform="rotate(-0 692 515)">340</text>
+        <text style="font-weight: 700; font-size: 28px; text-anchor: end; fill: var(--ink, #162435)" x="692" y="516" transform="rotate(-0 692 516)">340</text>
       </g>
       <g id="PathCollection_5">
         <g clip-path="url(#pff13cfb92a)">
-          <use xlink:href="#m6a981debd5" x="380" y="507" style="fill: var(--blue, #105bc4); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
+          <use xlink:href="#m6a981debd5" x="390" y="507" style="fill: var(--blue, #105bc4); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
         </g>
       </g>
       <g id="text_27">
-        <text style="font-weight: 700; font-size: 25px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="589" transform="rotate(-0 28 589)">开屏配置</text>
+        <text style="font-size: 27px; text-anchor: start; fill: var(--ink, #162435)" x="28" y="591" transform="rotate(-0 28 591)" class="request">开屏配置</text>
       </g>
       <g id="text_28">
-        <text style="font-size: 22px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="617" transform="rotate(-0 28 617)">/buy/ad/conf</text>
+        <text style="font-size: 23px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="621" transform="rotate(-0 28 621)" class="host">/buy/ad/conf</text>
       </g>
       <g id="text_29">
-        <text style="font-weight: 700; font-size: 25px; text-anchor: end; fill: var(--ink, #162435)" x="692" y="589" transform="rotate(-0 692 589)">720</text>
+        <text style="font-weight: 700; font-size: 28px; text-anchor: end; fill: var(--ink, #162435)" x="692" y="591" transform="rotate(-0 692 591)">720</text>
       </g>
       <g id="PathCollection_6">
         <g clip-path="url(#pff13cfb92a)">
-          <use xlink:href="#mf871c6073c" x="570" y="581" style="fill: var(--ink, #162435); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
+          <use xlink:href="#mf871c6073c" x="580" y="582" style="fill: var(--ink, #162435); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
         </g>
       </g>
       <g id="text_30">
-        <text style="font-size: 20px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="666" transform="rotate(-0 28 666)">首次 /xep/getcfg 为零点，精度约 10 ms</text>
+        <text style="font-size: 22px; text-anchor: start; fill: var(--muted, #506075)" x="28" y="666" transform="rotate(-0 28 666)">以启动配置为零点，精度约 10 ms</text>
       </g>
       <g id="PathCollection_7">
         <g clip-path="url(#pff13cfb92a)">
-          <use xlink:href="#mf871c6073c" x="455" y="659" style="fill: var(--ink, #162435); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
+          <use xlink:href="#mf871c6073c" x="444" y="659" style="fill: var(--ink, #162435); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
         </g>
       </g>
       <g id="text_31">
-        <text style="font-size: 20px; text-anchor: start; fill: var(--muted, #506075)" x="473" y="666" transform="rotate(-0 473 666)">网盘配置</text>
+        <text style="font-size: 22px; text-anchor: start; fill: var(--muted, #506075)" x="462" y="666" transform="rotate(-0 462 666)">网盘配置</text>
       </g>
       <g id="PathCollection_8">
         <g clip-path="url(#pff13cfb92a)">
-          <use xlink:href="#m6a981debd5" x="590" y="659" style="fill: var(--blue, #105bc4); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
+          <use xlink:href="#m6a981debd5" x="582" y="659" style="fill: var(--blue, #105bc4); stroke: var(--paper, #ffffff); stroke-width: 1.5" />
         </g>
       </g>
       <g id="text_32">
-        <text style="font-size: 20px; text-anchor: start; fill: var(--muted, #506075)" x="608" y="666" transform="rotate(-0 608 666)">广告连接</text>
+        <text style="font-size: 22px; text-anchor: start; fill: var(--muted, #506075)" x="600" y="666" transform="rotate(-0 600 666)">广告连接</text>
       </g>
     </g>
   </g>
