@@ -613,6 +613,13 @@ html.preview-open { overflow: hidden; }
 html.has-scrollbar { scrollbar-gutter: stable; }
 .pswp { color-scheme: dark; --pswp-bg: #06070a; }
 html[data-theme="light"] .pswp img[src*=".svg"] { color-scheme: light; }
+/* WebKit 可能先按系统主题渲染外链 SVG。首帧和放大预览都直接使用站点配色。 */
+html[data-theme="dark"] img[src$="/uploads/baidu-pan-splash/timing.svg"] {
+	content: url("/uploads/baidu-pan-splash/timing-dark.svg");
+}
+html[data-theme="light"] img[src$="/uploads/baidu-pan-splash/timing.svg"] {
+	content: url("/uploads/baidu-pan-splash/timing-light.svg");
+}
 .pswp img { border-radius: 0; }
 .pswp .pswp__button {
 	background: #25262a99;
