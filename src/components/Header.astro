@@ -49,7 +49,7 @@ const links = [
 			</button>
 		</div>
 	</nav>
-	<div class="mobile-menu" data-liquid id="mobile-menu" hidden>
+	<div class="mobile-menu" data-liquid id="mobile-menu" inert>
 		{links.map((link) => <HeaderLink href={link.href}>{link.label}</HeaderLink>)}
 	</div>
 </header>
@@ -91,14 +91,25 @@ const links = [
 		restore.inert = !compact;
 	};
 	const expand = () => setCompact(false);
+	const setMenu = (open: boolean) => {
+		if (!menu || !menuButton) return;
+		if (open) expand();
+		menu.inert = !open;
+		header.classList.toggle('menu-open', open);
+		menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+		menuButton.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+	};
 	const syncScrolled = () => {
 		// 排除上下边界的橡皮筋回弹，按当前状态累计有效方向的位移。
 		const limit = document.documentElement.scrollHeight - innerHeight;
-		const y = Math.max(0, Math.min(scrollY, limit) - topInset);
-		const delta = y - lastY;
+		const y = Math.max(0, Math.min(scrollY, limit));
+		if (y === lastY) return;
+		// 菜单在正文开始滚动时就收起，主导航仍保留顶部缓冲距离。
+		if (menu && !menu.inert) setMenu(false);
+		const delta = Math.max(y, topInset) - Math.max(lastY, topInset);
 		lastY = y;
 		if (!delta) return;
-		if (y === 0 || !menu?.hidden || nav.querySelector(':focus-visible')) {
+		if (y <= topInset || nav.querySelector(':focus-visible')) {
 			expand();
 			return;
 		}
@@ -125,18 +136,10 @@ const links = [
 	syncScrolled();
 	window.addEventListener('scroll', syncScrolled, { passive: true });
 
-	const setMenu = (open: boolean) => {
-		if (!menu || !menuButton) return;
-		if (open) expand();
-		menu.hidden = !open;
-		header.classList.toggle('menu-open', open);
-		menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
-		menuButton.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
-	};
 	matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
-	menuButton?.addEventListener('click', () => setMenu(menu?.hidden ?? true));
+	menuButton?.addEventListener('click', () => setMenu(menu?.inert ?? true));
 	document.addEventListener('keydown', (event) => {
-		if (event.key === 'Escape' && menu && !menu.hidden) {
+		if (event.key === 'Escape' && menu && !menu.inert) {
 			setMenu(false);
 			menuButton?.focus();
 		}
@@ -172,7 +175,7 @@ const links = [
 		border-radius: 50%;
 		cursor: pointer;
 	}
-	.nav-restore:not([inert]), .site-nav, .mobile-menu {
+	.nav-restore:not([inert]), .site-nav, .mobile-menu:not([inert]) {
 		pointer-events: auto;
 	}
 	.brand-avatar { position: relative; display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; }
@@ -278,20 +281,18 @@ const links = [
 		padding: 8px;
 		border-radius: var(--radius-card);
 		transform-origin: top right;
-		animation: menu-in 0.38s var(--ease-spring);
+		max-height: calc(100dvh - 88px);
+		overflow-y: auto;
+		visibility: hidden;
+		opacity: 0;
+		transform: translateY(-8px) scale(.94, .8);
+		transition: opacity 150ms ease-out, transform 180ms var(--ease-out), visibility 0s 180ms;
 	}
-	.mobile-menu[hidden] {
-		display: none;
-	}
-	@keyframes menu-in {
-		from {
-			opacity: 0;
-			transform: translateY(-8px) scale(.94, .8);
-		}
-		to {
-			opacity: 1;
-			transform: none;
-		}
+	.menu-open .mobile-menu {
+		visibility: visible;
+		opacity: 1;
+		transform: none;
+		transition: opacity 160ms ease-out, transform 380ms var(--ease-spring);
 	}
 	@media (max-width: 760px) {
 		.site-nav .nav-links { display: none; }
@@ -315,6 +316,7 @@ const links = [
 		.nav-actions,
 		.nav-restore,
 		.mobile-menu,
+		.menu-open .mobile-menu,
 		.menu-button path {
 			transition: none;
 			animation: none;
