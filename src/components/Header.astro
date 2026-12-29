@@ -199,6 +199,8 @@ const links = [
 	}
 	.pulling:not(.compact) .site-nav { transform: scale(.975); }
 	.compact .site-nav {
+		transition-duration: 340ms, 110ms;
+		transition-timing-function: cubic-bezier(.4, 0, .2, 1), ease-out;
 		clip-path: inset(5px calc(100% - 51px) 5px 5px round 23px);
 		pointer-events: none;
 	}
@@ -280,19 +282,30 @@ const links = [
 		margin-top: 8px;
 		padding: 8px;
 		border-radius: var(--radius-card);
-		transform-origin: top right;
+		transform-origin: top center;
 		max-height: calc(100dvh - 88px);
 		overflow-y: auto;
 		visibility: hidden;
 		opacity: 0;
-		transform: translateY(-8px) scale(.94, .8);
-		transition: opacity 150ms ease-out, transform 180ms var(--ease-out), visibility 0s 180ms;
+		/* 从底边向上收拢，保留文字比例，最后一段才淡出。 */
+		--fold: 420ms cubic-bezier(.42, 0, .24, 1);
+		clip-path: inset(0 0 100% round var(--radius-card));
+		transform: translateY(-8px) scale(.9);
+		transition:
+			clip-path var(--fold),
+			transform var(--fold),
+			opacity 160ms ease-in 260ms,
+			visibility 0s 420ms;
 	}
 	.menu-open .mobile-menu {
 		visibility: visible;
 		opacity: 1;
+		clip-path: inset(0 round var(--radius-card));
 		transform: none;
-		transition: opacity 160ms ease-out, transform 380ms var(--ease-spring);
+		transition:
+			clip-path 360ms var(--ease-out),
+			transform 380ms var(--ease-spring),
+			opacity 160ms ease-out;
 	}
 	@media (max-width: 760px) {
 		.site-nav .nav-links { display: none; }
