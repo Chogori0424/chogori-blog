@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1360" viewBox="0 0 720 680" role="img" aria-labelledby="title desc">
+  <title id="title">百度网盘冷启动请求时间线</title>
+  <desc id="desc">以网盘启动配置请求为零点。四个广告服务连接分别始于 60、90、120、340 毫秒，网盘开屏配置请求始于 720 毫秒。</desc>
+  <style>
+    svg {
+      --paper: #f6f9fc; --ink: #10263b; --muted: #495e74;
+      --rail: #dae3ed; --pan: #165bbf; --ad: #a44415;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --paper: #141a22; --ink: #f2f5fa; --muted: #b6c4d6;
+        --rail: #354251; --pan: #82c1ff; --ad: #ffad78;
+      }
+    }
+    .axis, .note { fill: var(--muted); font-size: 20px; }
+    .axis { text-anchor: middle; }
+    .row { fill: currentColor; font-size: 24px; font-weight: 600; color: var(--ad); }
+    .pan { color: var(--pan); }
+    .host { font: 20px ui-monospace, Menlo, Consolas, monospace; fill: var(--muted); }
+    .time { text-anchor: end; }
+    .bar { fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; }
+  </style>
+  <rect width="720" height="680" fill="var(--paper)"/>
+  <text x="32" y="53" font-size="32" font-weight="650" fill="var(--ink)">百度网盘冷启动请求时间线</text>
+  <text x="688" y="51" class="note" text-anchor="end">20:58 抓包</text>
+  <g class="axis" transform="translate(0 107)">
+    <text x="208">0</text>
+    <text x="320">240</text>
+    <text x="432">480</text>
+    <text x="544">720</text>
+    <text x="688" text-anchor="end">毫秒</text>
+  </g>
+  <!-- x = 208 + (336 / 720) * elapsed milliseconds -->
+  <path d="M208 147H544 M208 233H544 M208 319H544 M208 405H544 M208 491H544 M208 577H544"
+        fill="none" stroke="var(--rail)" stroke-width="5" stroke-linecap="round"/>
+  <g class="row pan" transform="translate(0 147)">
+    <text x="32" y="8">网盘启动配置</text>
+    <circle cx="208" r="9"/>
+    <text class="time" x="688" y="8">0 ms</text>
+    <text class="host" x="32" y="40">/xep/getcfg</text>
+  </g>
+  <g class="row" transform="translate(0 233)">
+    <text x="32" y="8">广告请求</text>
+    <path class="bar" d="M208 0H236"/><circle cx="236" r="9"/>
+    <text class="time" x="688" y="8">+60 ms</text>
+    <text class="host" x="32" y="40">api-v3.mentamob.com</text>
+  </g>
+  <g class="row" transform="translate(0 319)">
+    <text x="32" y="8">穿山甲</text>
+    <path class="bar" d="M208 0H250"/><circle cx="250" r="9"/>
+    <text class="time" x="688" y="8">+90 ms</text>
+    <text class="host" x="32" y="40">api-access.pangolin-sdk-toutiao.com</text>
+  </g>
+  <g class="row" transform="translate(0 405)">
+    <text x="32" y="8">优量汇</text>
+    <path class="bar" d="M208 0H264"/><circle cx="264" r="9"/>
+    <text class="time" x="688" y="8">+120 ms</text>
+    <text class="host" x="32" y="40">v2mi.gdt.qq.com</text>
+  </g>
+  <g class="row" transform="translate(0 491)">
+    <text x="32" y="8">百度广告</text>
+    <path class="bar" d="M208 0H366.67"/><circle cx="366.67" r="9"/>
+    <text class="time" x="688" y="8">+340 ms</text>
+    <text class="host" x="32" y="40">mobads.baidu.com</text>
+  </g>
+  <g class="row pan" transform="translate(0 577)">
+    <text x="32" y="8">网盘开屏配置</text>
+    <path class="bar" d="M208 0H544"/><circle cx="544" r="9"/>
+    <text class="time" x="688" y="8">+720 ms</text>
+    <text class="host" x="32" y="40">/buy/ad/conf</text>
+  </g>
+  <path d="M32 636H688" stroke="var(--rail)" stroke-width="2"/>
+  <text class="note" x="32" y="664">Surge iOS 请求记录 · 以首次 /xep/getcfg 为零点，精度约 10 ms</text>
+</svg>

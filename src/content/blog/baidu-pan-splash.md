@@ -36,7 +36,7 @@ heroImageAlt: '同一部 iPhone 上，停用模块时出现美团酒店倒计时
 平时翻 Surge 记录，我习惯先按域名过滤。这次把过滤条件去掉，按请求开始时间排序，才发现漏看了几条很早就发出去的连接。
 
 <figure class="post-figure">
-<a href="/uploads/posts/baidu-pan-timing.webp"><img src="/uploads/posts/baidu-pan-timing.webp" width="1600" height="890" alt="以网盘启动配置请求为零点，约 60 毫秒时已出现广告连接，约 720 毫秒时才发出开屏配置请求" loading="lazy" decoding="async" /></a>
+<a href="/uploads/baidu-pan-splash/timing.svg"><img src="/uploads/baidu-pan-splash/timing.svg" width="1440" height="1360" alt="以网盘启动配置请求为零点，约 60 毫秒时已出现广告连接，约 720 毫秒时才发出开屏配置请求" loading="lazy" decoding="async" /></a>
 <figcaption>图 1　20:58 冷启动时的部分请求。横轴表示各条请求相对第一条 /xep/getcfg 的启动时间，单位为毫秒。</figcaption>
 </figure>
 
